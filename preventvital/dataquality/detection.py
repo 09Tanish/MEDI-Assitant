@@ -90,10 +90,12 @@ def detect(views: list[dict], report_hmac: dict[str, str | None]) -> list[dict]:
             if not all(_same_result(g[0], x)[0] for x in g[1:]):
                 continue  # same file, but the confirmed values now differ (a correction): treated as a conflict
             ids = sorted(x["observation_id"] for x in g)
+            # UX-03: the copy confirmed first is the one that counts, the same one the reports page names
+            first = min(g, key=lambda x: (x["dates"].get("confirmation") or "", x["report_id"]))
             covered.update(x["report_id"] for x in g[1:])
             groups.append({"kind": "duplicate_upload", "test_id": tid, "sample_date": sample,
                            "observation_ids": ids, "report_ids": sorted({x["report_id"] for x in g}),
-                           "reasons": ["same_file_uploaded_again"]})
+                           "reasons": ["same_file_uploaded_again"], "default_kept_observation_id": first["observation_id"]})
         # 2. remaining documents: one representative per report (an uploaded duplicate counts once)
         reps: dict[str, dict] = {}
         for i in sorted(items, key=lambda x: (x["dates"].get("confirmation") or "", x["observation_id"])):
@@ -135,7 +137,7 @@ def effective_exclusions(groups: list[dict], decisions: dict[str, dict], fingerp
             continue
         if g["kind"] in ("duplicate_upload", "duplicate_candidate"):
             keep = d.get("kept_observation_id") if dec == "confirmed_duplicate" else None
-            keep = keep if keep in ids else ids[0]
+            keep = keep if keep in ids else g.get("default_kept_observation_id") or ids[0]
             for i in ids:
                 if i != keep:
                     out.setdefault(i, "duplicate_record")

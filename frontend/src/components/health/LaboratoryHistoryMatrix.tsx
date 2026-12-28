@@ -3,7 +3,10 @@
 import type { ConfirmedObservation } from "@/lib/health"
 import { fmtDate, fmtValue } from "./status"
 
-export function LaboratoryHistoryMatrix({ observations }: { observations: ConfirmedObservation[] }) {
+export function LaboratoryHistoryMatrix({ observations: all }: { observations: ConfirmedObservation[] }) {
+  // UX-03: the same file uploaded again is not a second measurement. The server says which copy counts.
+  const observations = all.filter((o) => o.counted !== false)
+  const repeats = all.length - observations.length
   const dates = [...new Set(observations.map((o) => o.sample_date ?? ""))].sort().reverse()
   const tests = [...new Map(observations.map((o) => [o.test_id ?? o.test_name, o.test_name])).entries()]
     .sort((a, b) => a[1].localeCompare(b[1]))
@@ -11,6 +14,9 @@ export function LaboratoryHistoryMatrix({ observations }: { observations: Confir
     (o.sample_date ?? "") === d)
   if (observations.length === 0) return <p className="text-sm text-muted-foreground">No confirmed results yet.</p>
   return (
+    <div className="flex min-w-0 flex-col gap-2">
+    {repeats > 0 && <p className="text-sm">{repeats} {repeats === 1 ? "value from a repeated upload of the same file is" :
+      "values from repeated uploads of the same file are"} counted once and not shown again. Nothing was deleted.</p>}
     <div className="overflow-x-auto rounded-xl border" tabIndex={0} role="region" aria-label="Laboratory history table">
       <table className="w-full min-w-max text-sm">
         <caption className="sr-only">Confirmed laboratory values by test and sample date, newest first. Flags are the
@@ -39,6 +45,7 @@ export function LaboratoryHistoryMatrix({ observations }: { observations: Confir
           ))}
         </tbody>
       </table>
+    </div>
     </div>
   )
 }

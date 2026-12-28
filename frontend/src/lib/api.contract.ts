@@ -11,6 +11,7 @@ import type { CardioAssessment } from "@/components/health/CardioMethodology"
 import type { DqSummary } from "@/components/health/InputReadiness"
 import type { Comparison } from "@/components/health/ReportCompare"
 import type { DocIntel } from "@/components/labs/DocumentIntelligenceResearch"
+import type { Topic } from "@/components/labs/ResultsByTopic"
 import type { ConsentStatus, Purpose } from "@/components/page"
 import type { Completeness, ConfirmedObservation, LabReport, ReportSummary, ResultCard, ReviewObservation, Trend, VitalTrend } from "@/lib/health"
 import type { ContextPanel, Conversation, Me, SafetyResponse, StoredMessage, VitaResponse, VitaStatus, VitaTool } from "@/lib/types"
@@ -19,7 +20,7 @@ import type { CareItem } from "@/pages/CarePlanPage"
 import type { Catalogue, Goal, Vital } from "@/pages/HealthProfilePage"
 import type { Le8 } from "@/pages/HeartPage"
 import type { Obj } from "@/pages/KnowledgeAdminPage"
-import type { Chunk, Health, KAnswer, Topic, Topics } from "@/pages/KnowledgePage"
+import type { Chunk, Health, KAnswer, Topic as Topic_, Topics } from "@/pages/KnowledgePage"
 import type { Processing } from "@/pages/LabsPage"
 import type { Consents, Enrollment, Readiness } from "@/pages/OverviewPage"
 import type { Catalogue as Catalogue_, Enrollment as Enrollment_, ProgressData, Recs } from "@/pages/ProgramsPage"
@@ -83,6 +84,7 @@ export function check() {
   page<DqSummary>(answer("GET /api/v1/data-quality/summary"))
   pageByKind<Summary>(answer("GET /api/v1/data-quality/summary"))
   page<Systems>(answer("GET /api/v1/experience/body-systems"))
+  page<{ systems: Topic[] }>(answer("GET /api/v1/experience/body-systems"))
   page<Detail>(answer("GET /api/v1/experience/body-systems/{system_id}"))
   page<{ items: CareItem[]; note: string }>(answer("GET /api/v1/experience/care"))
   page<{ items: { id: string; kind: string; title: string; status: string; due_at: string | null; past_due: boolean }[] }>(answer("GET /api/v1/experience/care"))
@@ -104,7 +106,7 @@ export function check() {
   page<Chunk>(answer("GET /api/v1/knowledge/chunks/{chunk_id}"))
   page<Health>(answer("GET /api/v1/knowledge/health"))
   page<Topics>(answer("GET /api/v1/knowledge/topics"))
-  page<Topic>(answer("GET /api/v1/knowledge/topics/{condition_id}"))
+  page<Topic_>(answer("GET /api/v1/knowledge/topics/{condition_id}"))
   page<{ tests: { id: string; name: string }[] }>(answer("GET /api/v1/labs/catalogue"))
   page<{ observations: ConfirmedObservation[] }>(answer("GET /api/v1/labs/observations"))
   page<{ reports: LabReport[] }>(answer("GET /api/v1/labs/reports"))

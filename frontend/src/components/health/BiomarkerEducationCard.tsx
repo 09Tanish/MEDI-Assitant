@@ -27,8 +27,10 @@ const MEANING: Record<string, (o: SummaryObservation) => string> = {
     "the printed range could not be used") + ". Missing information is not treated as a good or a bad result.",
 }
 
-export function BiomarkerEducationCard({ o, card, discuss }: { o: SummaryObservation; card?: ResultCard
-  discuss?: string }) {
+export function BiomarkerEducationCard({ o, card, discuss, embedded }: { o: SummaryObservation; card?: ResultCard
+  discuss?: string
+  /** Inside a value card (UX-03): that card already shows name, value, date and the lab's mark. */
+  embedded?: boolean }) {
   const { view } = usePrefs()
   const [more, setMore] = React.useState(view === "detailed")
   React.useEffect(() => setMore(view === "detailed"), [view])
@@ -36,8 +38,9 @@ export function BiomarkerEducationCard({ o, card, discuss }: { o: SummaryObserva
   const ill = illustrationFor(o.test_id)
   const headingId = `bm-${o.observation_id}`
   return (
-    <article aria-labelledby={headingId} className="flex min-w-0 flex-col gap-4 rounded-2xl border bg-card p-4 sm:p-5">
-      <header className="flex flex-wrap items-start justify-between gap-3">
+    <article aria-labelledby={embedded ? undefined : headingId} aria-label={embedded ? `More about ${o.name}` : undefined}
+      className={embedded ? "flex min-w-0 flex-col gap-3 pt-2" : "flex min-w-0 flex-col gap-4 rounded-2xl border bg-card p-4 sm:p-5"}>
+      {!embedded && <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 id={headingId} className="text-lg font-semibold">{o.name}</h3>
           {o.name_on_report && o.name_on_report !== o.name && (
@@ -51,9 +54,9 @@ export function BiomarkerEducationCard({ o, card, discuss }: { o: SummaryObserva
           {o.printed_flag_text && <span className="text-sm text-muted-foreground"><MedicalGlossaryTooltip id="lab_flag">
             Lab flag</MedicalGlossaryTooltip>: <strong>{o.printed_flag_text}</strong></span>}
         </div>
-      </header>
+      </header>}
 
-      {o.lab_critical && (
+      {!embedded && o.lab_critical && (
         <ToneNote tone="critical" role="alert" title="The laboratory marked this result as critical">
           Contact your doctor or the laboratory promptly. If you feel unwell, call <a className="font-semibold underline"
             href="tel:112">112</a>.</ToneNote>

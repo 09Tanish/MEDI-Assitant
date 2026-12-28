@@ -5,12 +5,12 @@
 import * as React from "react"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import {
-  AlertTriangle, CheckCircle2, ClipboardList, Clock, Eye, FileText, FileUp, Loader2, ListChecks, MessageSquareText,
-  Pencil, Trash2, Download, XCircle,
+  AlertTriangle, CheckCircle2, ClipboardList, Clock, FileText, FileUp, Loader2, ListChecks, MessageSquareText,
+  Trash2, Download, XCircle,
 } from "lucide-react"
 import { AppShell } from "@/components/shell/AppShell"
 import { ConsentGate, EmptyState, ErrorState, Page, PageHeader, Panel, Section } from "@/components/page"
-import { BiomarkerEducationCard } from "@/components/health/BiomarkerEducationCard"
+import { Locked } from "@/components/health"
 import { MedicalGlossaryTooltip } from "@/components/health/MedicalGlossaryTooltip"
 import { MedicalInfographic } from "@/components/health/MedicalInfographic"
 import { ReportDistributionDonut } from "@/components/health/ReportDistributionDonut"
@@ -18,15 +18,14 @@ import { ReportSummaryCards } from "@/components/health/ReportSummaryCards"
 import { StatusBadge, ToneNote, fmtDate, fmtDelta, fmtValue } from "@/components/health/status"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Checkbox } from "@/components/ui/checkbox"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Skeleton } from "@/components/ui/skeleton"
-import { DocumentFindings, SourcePage, VerifyFields, verificationProgress } from "@/components/labs/SourceVerification"
-import { UnreadLines } from "@/components/labs/UnreadLines"
+import { CheckReport } from "@/components/labs/CheckReport"
+import { ResultsByTopic } from "@/components/labs/ResultsByTopic"
 import { api, ApiError } from "@/lib/api"
-import type { LabReport, ReportSummary, ResultCard, ReviewObservation } from "@/lib/health"
+import type { LabReport, ReportSummary, ResultCard } from "@/lib/health"
 import type { User } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
@@ -68,7 +67,7 @@ function UploadPanel({ onUploaded }: { onUploaded: (r: LabReport, notices: strin
     onSuccess: (d) => {
       if (ref.current) ref.current.value = ""
       setMsg(d.report.status === "failed" ? { tone: "error", text: d.report.error_message ?? "The report could not be read." }
-        : d.notices.includes("duplicate_upload") ? { tone: "info", text: "You uploaded this file before." } : null)
+        : d.notices.includes("duplicate_upload") ? { tone: "info", text: "You uploaded this file before. Both copies are kept; the same results are counted once." } : null)
       onUploaded(d.report, d.notices)
     },
     onError: (e) => setMsg({ tone: "error", text: (e as Error).message }) })
@@ -78,7 +77,8 @@ function UploadPanel({ onUploaded }: { onUploaded: (r: LabReport, notices: strin
         <span className="flex size-10 items-center justify-center rounded-xl bg-card text-primary">
           <FileUp className="size-5" aria-hidden="true" /></span>
         <div><h2 className="font-semibold">Upload a lab report</h2>
-          <p className="text-sm text-muted-foreground">Read on this server. You check every value before it is saved.</p></div>
+          <p className="text-sm text-muted-foreground">Read on this server. <strong className="font-semibold text-foreground">You
+            check every value first</strong>, before it is saved.</p></div>
       </div>
       <form className="flex flex-col gap-2" onSubmit={(e) => { e.preventDefault()
         const f = ref.current?.files?.[0]
@@ -88,15 +88,25 @@ function UploadPanel({ onUploaded }: { onUploaded: (r: LabReport, notices: strin
           accept={photos ? ".pdf,.jpg,.jpeg,.png,.heic,application/pdf,image/jpeg,image/png,image/heic"
             : ".pdf,.png,application/pdf,image/png"} />
         <p className="text-sm text-muted-foreground">{photos ? "PDF, JPG, PNG or HEIC, up to 20 MB."
-          : "PDF or PNG, up to 20 MB. Photos of reports (JPG, HEIC) are not supported yet: ask your laboratory for the PDF."}</p>
+          : "PDF or PNG, up to 20 MB."}</p>
         <Button type="submit" className="min-h-11" disabled={up.isPending}>
           {up.isPending ? <><Loader2 className="animate-spin" aria-hidden="true" />Reading the report…</> : "Upload and read"}
         </Button>
       </form>
       {msg && <p role={msg.tone === "error" ? "alert" : "status"} className={cn("text-sm", msg.tone === "error"
         ? "text-status-critical" : "text-muted-foreground")}>{msg.text}</p>}
+      {!photos && <Locked as="h3" name="Reading photos of reports" reason="Photos (JPG, HEIC) are not read reliably
+        enough yet. Ask your laboratory for the PDF." />}
     </Panel>
   )
+}
+
+/** Which of several uploads of one file counts. Nothing is deleted. */
+function sameFileText(r: LabReport, all: LabReport[]): string | null {
+  if (!r.same_file) return null
+  const counted = all.find((x) => x.id === r.same_file!.counted_report_id)
+  return `This file was uploaded ${r.same_file.copies} times. The same results are counted once, from ` +
+    (r.same_file.counted_report_id === r.id ? "this copy." : `the copy uploaded ${fmtDate(counted?.created_at, true)}.`)
 }
 
 function ReportList({ reports, current, onOpen }: { reports: LabReport[]; current: string | null
@@ -118,6 +128,8 @@ function ReportList({ reports, current, onOpen }: { reports: LabReport[]; curren
                 <span className="block truncate font-medium">{r.lab_name || r.original_filename || "Report"}</span>
                 <span className="block text-xs text-muted-foreground">{r.sample_date ? `Sample ${fmtDate(r.sample_date)}`
                   : `Uploaded ${fmtDate(r.created_at)}`} · {r.observation_count} result{r.observation_count === 1 ? "" : "s"}</span>
+                {r.same_file && <span className="block text-sm">{r.same_file.counted_report_id === r.id
+                  ? "Same file uploaded again elsewhere: this copy counts" : "Same file again: counted once, not from this copy"}</span>}
               </span>
               <Badge variant="outline" className="shrink-0">{STATUS_TEXT[r.status] ?? r.status}</Badge>
             </button>
@@ -128,193 +140,21 @@ function ReportList({ reports, current, onOpen }: { reports: LabReport[]; curren
   )
 }
 
-// ---------------------------------------------------------------- review (unchanged workflow, new presentation)
-function CorrectionDialog({ o, reportId, catalogue, onClose }: { o: ReviewObservation | null; reportId: string
-  catalogue: { id: string; name: string }[]; onClose: () => void }) {
-  const qc = useQueryClient()
-  const cur = (f: "value" | "unit" | "reference_range", fb: string | null) => ((o && f in o.corrections ? o.corrections[f] : fb) ?? "")
-  const [form, setForm] = React.useState({ test_id: "", value: "", unit: "", reference_range: "" })
-  React.useEffect(() => {
-    if (o) setForm({ test_id: o.effective.test_id ?? "", value: cur("value", o.raw.value_text),
-      unit: cur("unit", o.raw.unit_text), reference_range: cur("reference_range", o.raw.reference_range_text) })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [o])
-  const save = useMutation({
-    mutationFn: () => {
-      const body: Record<string, string | null> = {}
-      if ((form.test_id || null) !== (o!.effective.test_id || null)) body.test_id = form.test_id || null
-      if (form.value !== cur("value", o!.raw.value_text)) body.value = form.value
-      if (form.unit !== cur("unit", o!.raw.unit_text)) body.unit = form.unit
-      if (form.reference_range !== cur("reference_range", o!.raw.reference_range_text))
-        body.reference_range = form.reference_range
-      if (!Object.keys(body).length) throw new Error("Nothing changed.")
-      return api("PATCH", `/labs/reports/${reportId}/observations/${o!.id}`, body)
-    },
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ["lab-obs", reportId] }); onClose() },
-  })
-  return (
-    <Dialog open={!!o} onOpenChange={(v) => { if (!v) onClose() }}>
-      <DialogContent className="sm:max-w-lg">
-        <DialogHeader>
-          <DialogTitle>Correct this result</DialogTitle>
-          <DialogDescription>The value read from the report is kept; your correction is stored next to it.</DialogDescription>
-        </DialogHeader>
-        {o && <p className="rounded-lg bg-muted p-2 font-mono text-xs break-words">Page {o.source_page}: {o.raw.source_text}</p>}
-        <form id="correct-form" className="grid gap-3" onSubmit={(e) => { e.preventDefault(); save.mutate() }}>
-          <div className="grid gap-1"><Label htmlFor="c-test">Test</Label>
-            <select id="c-test" value={form.test_id} onChange={(e) => setForm({ ...form, test_id: e.target.value })}
-              className="min-h-11 rounded-md border border-input bg-transparent px-3 text-sm">
-              <option value="">Not in the catalogue</option>
-              {catalogue.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
-            </select></div>
-          <div className="grid grid-cols-2 gap-3">
-            <div className="grid gap-1"><Label htmlFor="c-value">Value</Label>
-              <Input id="c-value" className="min-h-11" value={form.value} onChange={(e) => setForm({ ...form, value: e.target.value })} /></div>
-            <div className="grid gap-1"><Label htmlFor="c-unit">Unit</Label>
-              <Input id="c-unit" className="min-h-11" value={form.unit} onChange={(e) => setForm({ ...form, unit: e.target.value })} /></div>
-          </div>
-          <div className="grid gap-1"><Label htmlFor="c-range">Printed range</Label>
-            <Input id="c-range" className="min-h-11" value={form.reference_range}
-              onChange={(e) => setForm({ ...form, reference_range: e.target.value })} /></div>
-          {save.isError && <p role="alert" className="text-sm text-status-critical">{(save.error as Error).message}</p>}
-        </form>
-        <DialogFooter>
-          <Button variant="outline" className="min-h-11" onClick={onClose}>Cancel</Button>
-          <Button type="submit" form="correct-form" className="min-h-11" disabled={save.isPending}>Save correction</Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  )
-}
-
-function ReviewReport({ report, onChanged }: { report: LabReport; onChanged: () => void }) {
-  const qc = useQueryClient()
-  const editable = report.status === "review_required"
-  const obs = useQuery({ queryKey: ["lab-obs", report.id],
-    queryFn: () => api<{ observations: ReviewObservation[] }>("GET", `/labs/reports/${report.id}/observations`) })
-  const cat = useQuery({ queryKey: ["lab-catalogue"],
-    queryFn: () => api<{ tests: { id: string; name: string }[] }>("GET", "/labs/catalogue") })
-  const meta = report.metadata?.effective ?? {}
-  const [sampleDate, setSampleDate] = React.useState(String(meta.sample_date ?? ""))
-  const [labName, setLabName] = React.useState(String(meta.lab_name ?? ""))
-  const [excluded, setExcluded] = React.useState<Set<string>>(new Set())
-  const [editing, setEditing] = React.useState<ReviewObservation | null>(null)
-  const [viewing, setViewing] = React.useState<string | null>(null)
-  const [note, setNote] = React.useState<string | null>(null)
-  const list = obs.data?.observations ?? []
-  const shown = list.find((o) => o.id === viewing) ?? list.find((o) => o.provenance?.bbox) ?? null
-  const hasSource = list.some((o) => o.provenance?.bbox)
-  const progress = verificationProgress(list, excluded)
-  const linesOpen = editable ? report.unread_lines?.open ?? 0 : 0
-  const saveMeta = useMutation({
-    mutationFn: () => api("PATCH", `/labs/reports/${report.id}/metadata`, { ...(sampleDate ? { sample_date: sampleDate } : {}),
-      lab_name: labName }),
-    onSuccess: () => { setNote("Details saved."); qc.invalidateQueries({ queryKey: ["lab-report", report.id] }) },
-    onError: (e) => setNote(e instanceof ApiError && e.code === "no_changes" ? "Nothing changed." : (e as Error).message),
-  })
-  const confirm = useMutation({
-    mutationFn: () => api("POST", `/labs/reports/${report.id}/confirm`, { exclude: [...excluded] }),
-    onSuccess: () => { setNote(null); onChanged() },
-    onError: (e) => setNote(e instanceof ApiError && e.code === "unresolved_warnings"
-      ? "Some results still need a fix or a check (marked “Required” or “Must check”). Correct, verify or untick them, check the lines that were not read, and enter the sample date."
-      : (e as Error).message),
-  })
-  return (
-    <div className="flex flex-col gap-4">
-      <ToneNote tone="info" title="Check every value against your report">
-        Values were read automatically and can be wrong. Correct anything that differs from the paper or PDF, untick results
-        you do not want saved, then confirm. <a className="font-medium underline" href={`/api/v1/labs/reports/${report.id}/file`}
-          target="_blank" rel="noopener noreferrer">Open the original file</a></ToneNote>
-      <Panel>
-        <form className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end" onSubmit={(e) => { e.preventDefault(); saveMeta.mutate() }}>
-          <div className="grid gap-1"><Label htmlFor="r-date">Sample date</Label>
-            <Input id="r-date" type="date" className="min-h-11" value={sampleDate} disabled={!editable}
-              onChange={(e) => setSampleDate(e.target.value)} /></div>
-          <div className="grid gap-1"><Label htmlFor="r-lab">Laboratory</Label>
-            <Input id="r-lab" className="min-h-11" value={labName} disabled={!editable} onChange={(e) => setLabName(e.target.value)} /></div>
-          <Button type="submit" variant="outline" className="min-h-11" disabled={!editable || saveMeta.isPending}>Save details</Button>
-        </form>
-        {(report.warnings ?? []).length > 0 && (
-          <ul className="mt-3 flex flex-col gap-1 text-sm">{report.warnings!.map((w) => (
-            <li key={w.code} className="flex items-center gap-2"><AlertTriangle className="size-4 text-status-outside" aria-hidden="true" />
-              {w.message}{w.blocking && <Badge variant="outline">Required</Badge>}</li>))}</ul>
-        )}
-        {report.document && <div className="mt-3 border-t pt-3"><DocumentFindings doc={report.document} /></div>}
-      </Panel>
-      {obs.isLoading ? <Skeleton className="h-48" /> : obs.isError ? <ErrorState error={obs.error} what="The results" /> : (
-        <div className={cn("grid gap-4", hasSource && "lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-start")}>
-        <div className="flex flex-col gap-2">
-        <p className="text-sm" role="status" aria-live="polite" data-testid="verify-progress">
-          {progress.open === 0 ? (linesOpen ? `All ${progress.total} included results are checked.` : `All ${progress.total} included results are ready to confirm.`)
-            : `${progress.done} of ${progress.total} included results ready; ${progress.open} still need a fix or a check.`}
-          {linesOpen > 0 && ` ${linesOpen} ${linesOpen === 1 ? "line that was not read needs" : "lines that were not read need"} a check below.`}</p>
-        <ul className="flex flex-col gap-2" aria-label="Results read from the report">
-          {obs.data!.observations.map((o) => {
-            const on = !excluded.has(o.id) && o.status !== "rejected"
-            const blocking = o.blocking_warnings.length > 0
-            return (
-              <li key={o.id} className={cn("@container flex flex-col gap-2 rounded-xl border bg-card p-3",
-                blocking && on && "border-status-outside", !on && "opacity-60", shown?.id === o.id && hasSource && "ring-2 ring-primary/40")}>
-                <div className="flex flex-col gap-2 @2xl:flex-row @2xl:items-center">
-                <div className="flex min-w-0 items-center gap-3 @2xl:w-56 @2xl:shrink-0">
-                  <Checkbox id={`inc-${o.id}`} checked={on} disabled={!editable} className="size-5"
-                    aria-label={`Include ${o.effective.test_name ?? o.raw.printed_name}`}
-                    onCheckedChange={(v) => setExcluded((s) => { const n = new Set(s); if (v) n.delete(o.id); else n.add(o.id); return n })} />
-                  <label htmlFor={`inc-${o.id}`} className="min-w-0">
-                    <span className="block truncate font-medium">{o.effective.test_name ?? o.raw.printed_name}</span>
-                    <span className="block truncate text-xs text-muted-foreground">Printed: {o.raw.printed_name}</span>
-                    {o.raw.source === "user_entered" && <Badge variant="outline" className="mt-1">Typed by you</Badge>}
-                  </label>
-                </div>
-                <div className="grid flex-1 grid-cols-3 gap-2 text-sm">
-                  <div><span className="block text-xs text-muted-foreground">Value</span>
-                    <span className="tabular-nums">{fmtValue(o.effective.value, o.effective.comparator, o.effective.unit)}</span>
-                    {"value" in o.corrections && <span className="block text-xs text-muted-foreground">read as {o.raw.value_text}</span>}</div>
-                  <div><span className="block text-xs text-muted-foreground">Printed range</span>
-                    {o.effective.reference_range?.text ?? o.raw.reference_range_text ?? "—"}</div>
-                  <div><span className="block text-xs text-muted-foreground">Lab flag</span>{o.raw.flag_text || "—"}</div>
-                </div>
-                <div className="flex flex-wrap items-center gap-2 @2xl:shrink-0">
-                  {o.provenance?.bbox && <Button variant="ghost" size="sm" className="min-h-11" aria-pressed={shown?.id === o.id}
-                    onClick={() => setViewing(o.id)} aria-label={`Source: where ${o.raw.printed_name} was read`}>
-                    <Eye aria-hidden="true" />Source</Button>}
-                  <Button variant="outline" size="sm" className="min-h-11" disabled={!editable} onClick={() => setEditing(o)}>
-                    <Pencil aria-hidden="true" />Correct</Button>
-                </div>
-                </div>
-                {o.warnings.length > 0 && <p className="text-sm text-status-outside">{o.warnings.map((w) => w.message).join(" ")}
-                  {blocking && " (Required)"}</p>}
-                {on && <VerifyFields reportId={report.id} o={o} editable={editable} onCorrect={() => setEditing(o)} />}
-              </li>
-            )
-          })}
-        </ul>
-        </div>
-        {hasSource && <aside aria-label="Original report" className="lg:sticky lg:top-4"><Panel><SourcePage reportId={report.id} o={shown} /></Panel></aside>}
-        </div>
-      )}
-      <UnreadLines report={report} editable={editable} />
-      {note && <p role="status" className="text-sm">{note}</p>}
-      {editable && <div className="flex flex-wrap gap-2">
-        <Button className="min-h-11" onClick={() => confirm.mutate()} disabled={confirm.isPending}>
-          <CheckCircle2 aria-hidden="true" />Confirm and save {obs.data ? obs.data.observations.filter((o) => !excluded.has(o.id)
-            && o.status !== "rejected").length : ""} results</Button>
-      </div>}
-      <CorrectionDialog o={editing} reportId={report.id} catalogue={cat.data?.tests ?? []} onClose={() => setEditing(null)} />
-    </div>
-  )
-}
-
 // ---------------------------------------------------------------- "Understand Your Report in 2 Minutes"
-export function UnderstandReport({ s, cards }: { s: ReportSummary; cards?: ResultCard[] }) {
+export function UnderstandReport({ s, cards, report }: { s: ReportSummary; cards?: ResultCard[]; report: LabReport }) {
   const byId = new Map(s.observations.map((o) => [o.observation_id, o]))
-  const cardById = new Map((cards ?? []).map((c) => [c.observation_id, c]))
-  const discuss = new Map(s.discussion_points.map((d) => [d.observation_id, d.text]))
   const outside = s.outside_range.map((id) => byId.get(id)!).filter(Boolean)
   const changes = s.observations.filter((o) => o.previous_compatible?.status === "available" && o.previous_compatible.change)
   const critical = s.lab_critical.map((id) => byId.get(id)!).filter(Boolean)
   return (
     <div className="flex flex-col gap-6">
+      {critical.length > 0 && (
+        <ToneNote tone="critical" role="alert" title={`The laboratory marked ${critical.length} result${critical.length > 1
+          ? "s" : ""} as critical`}>
+          {critical.map((o) => o.name).join(", ")}. Contact your doctor or the laboratory promptly. If you feel unwell,
+          call <a className="font-semibold underline" href="tel:112">112</a>.</ToneNote>
+      )}
+      <ResultsByTopic s={s} cards={cards} report={report} />
       <section aria-labelledby="u2m" className="flex flex-col gap-4 rounded-2xl border bg-card p-4 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -326,12 +166,6 @@ export function UnderstandReport({ s, cards }: { s: ReportSummary; cards?: Resul
                 Confirmed by you</MedicalGlossaryTooltip> {fmtDate(s.report.confirmed_at)}</span></p>
           </div>
         </div>
-        {critical.length > 0 && (
-          <ToneNote tone="critical" role="alert" title={`The laboratory marked ${critical.length} result${critical.length > 1
-            ? "s" : ""} as critical`}>
-            {critical.map((o) => o.name).join(", ")}. Contact your doctor or the laboratory promptly. If you feel unwell,
-            call <a className="font-semibold underline" href="tel:112">112</a>.</ToneNote>
-        )}
         <ReportSummaryCards s={s} />
         <div className="grid gap-6 lg:grid-cols-2">
           <div><h3 className="mb-2 font-semibold">Your results against the <MedicalGlossaryTooltip id="printed_range">printed
@@ -389,13 +223,6 @@ export function UnderstandReport({ s, cards }: { s: ReportSummary; cards?: Resul
 
       <MedicalInfographic />
 
-      <Section id="results" title="Every result, explained" description="What each test measures, what your recorded value
-        means against the printed range, and what to discuss with your doctor.">
-        <div className="grid gap-4 xl:grid-cols-2">
-          {s.observations.map((o) => <div key={o.observation_id} id={`bm-${o.observation_id}`} className="scroll-mt-20">
-            <BiomarkerEducationCard o={o} card={cardById.get(o.observation_id)} discuss={discuss.get(o.observation_id)} /></div>)}
-        </div>
-      </Section>
     </div>
   )
 }
@@ -407,7 +234,7 @@ function ConfirmedReport({ report }: { report: LabReport }) {
     queryFn: () => api<{ cards: ResultCard[] }>("GET", `/labs/reports/${report.id}/cards`) })
   if (summary.isLoading) return <Skeleton className="h-96" />
   if (summary.isError) return <ErrorState error={summary.error} what="The report summary" />
-  return <UnderstandReport s={summary.data!} cards={cards.data?.cards} />
+  return <UnderstandReport s={summary.data!} cards={cards.data?.cards} report={report} />
 }
 
 export type Processing = { job_status: string; attempt: number; max_attempts: number; cancel_requested: boolean
@@ -438,7 +265,8 @@ function ProcessingControls({ id, status, onChanged }: { id: string; status: str
   )
 }
 
-function ReportView({ id, onDeleted, onChanged }: { id: string; onDeleted: () => void; onChanged: () => void }) {
+function ReportView({ id, reports, onDeleted, onChanged }: { id: string; reports: LabReport[]; onDeleted: () => void
+  onChanged: () => void }) {
   const r = useQuery({ queryKey: ["lab-report", id], queryFn: () => api<{ report: LabReport }>("GET", `/labs/reports/${id}`),
     refetchInterval: (q) => (["uploaded", "processing"].includes(q.state.data?.report.status ?? "") ? 2000 : false) })
   const [ask, setAsk] = React.useState(false)
@@ -459,12 +287,13 @@ function ReportView({ id, onDeleted, onChanged }: { id: string; onDeleted: () =>
           <Button variant="outline" className="min-h-11 text-status-critical" onClick={() => setAsk(true)}>
             <Trash2 aria-hidden="true" />Delete report</Button></div>
       </div>
+      {report.same_file && <p className="rounded-lg border p-3 text-sm">{sameFileText(report, reports)} No copy is deleted.</p>}
       {report.status === "failed" && <ToneNote tone="missing" title="This report could not be read">{report.error_message}</ToneNote>}
       {["uploaded", "processing"].includes(report.status) && <p role="status" className="flex items-center gap-2 text-sm">
         <Loader2 className="size-4 animate-spin" aria-hidden="true" />Reading the report…</p>}
       {["uploaded", "processing", "failed"].includes(report.status) &&
         <ProcessingControls id={id} status={report.status} onChanged={() => { r.refetch(); onChanged() }} />}
-      {report.status === "review_required" && <ReviewReport report={report} onChanged={onChanged} />}
+      {report.status === "review_required" && <CheckReport report={report} onChanged={onChanged} />}
       {report.status === "confirmed" && <ConfirmedReport report={report} />}
       <Dialog open={ask} onOpenChange={setAsk}>
         <DialogContent>
@@ -501,7 +330,7 @@ function Reports() {
         </Section>
       </div>
       <div className="min-w-0">
-        {current ? <ReportView key={current} id={current} onDeleted={() => { setCurrent(null); refresh() }} onChanged={refresh} />
+        {current ? <ReportView key={current} id={current} reports={list} onDeleted={() => { setCurrent(null); refresh() }} onChanged={refresh} />
           : !reports.isLoading && <EmptyState icon={FileText} title="No reports yet">Upload a PDF of a laboratory report. You
             will check each value before anything is saved.</EmptyState>}
       </div>

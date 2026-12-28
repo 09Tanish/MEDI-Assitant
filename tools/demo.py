@@ -117,6 +117,10 @@ def _reports(me: Person) -> None:
             raise SystemExit(f"report refused: {r.status_code} {r.get_json(silent=True)}")
         rid = r.get_json()["report"]["id"]
         if i < len(REPORT_DAYS) - 1:
+            # the invented values are those of the file just built, so the unsure ones are marked as compared
+            for o in me("GET", f"/labs/reports/{rid}/observations")["observations"]:
+                if o["unsure_fields"]:
+                    me("PATCH", f"/labs/reports/{rid}/observations/{o['id']}", {"verified_fields": o["unsure_fields"]})
             me("POST", f"/labs/reports/{rid}/confirm", {"exclude": []})
 
 

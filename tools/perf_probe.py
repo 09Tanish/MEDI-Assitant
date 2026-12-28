@@ -139,6 +139,9 @@ def main() -> int:
     rid = up[0][1]["report"]["id"]
     obs = c.call("GET", f"/api/v1/labs/reports/{rid}/observations")[1]["observations"]
     c.call("PATCH", f"/api/v1/labs/reports/{rid}/metadata", {"sample_date": "2026-03-12"})
+    for o in obs:
+        if o["unsure_fields"]:
+            c.call("PATCH", f"/api/v1/labs/reports/{rid}/observations/{o['id']}", {"verified_fields": o["unsure_fields"]})
     st, _, ms = c.call("POST", f"/api/v1/labs/reports/{rid}/confirm", {"exclude": []})
     results["lab_confirm"] = {"status": st, "ms": round(ms, 1), "observations": len(obs)}
 

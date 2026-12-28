@@ -7267,6 +7267,7 @@ export interface Answers {
     review_status: string
     systems: Array<{
       id: string
+      lab_tests: Array<string>
       map_region: string
       name: string
       system: string
@@ -8855,6 +8856,7 @@ export interface Answers {
       canonical_value: null | string
       comparator: null
       confirmed_at: string
+      counted: boolean
       loinc: null | string
       observation_id: string
       printed_flag: null | string
@@ -9454,6 +9456,10 @@ export interface Answers {
       original_filename: string
       page_count: number
       processed_at: string
+      same_file: {
+        copies: number
+        counted_report_id: string
+      } | null
       sample_date: string
       size_bytes: number
       status: string
@@ -9527,6 +9533,10 @@ export interface Answers {
       original_filename: string
       page_count: number
       processed_at: string
+      same_file: {
+        copies: number
+        counted_report_id: string
+      } | null
       sample_date: null | string
       size_bytes: number
       stats: {
@@ -9738,7 +9748,9 @@ export interface Answers {
         value: string
       }
       corrections: {
+        printed_name?: null | string
         reference_range?: null | string
+        test_id?: null | string
         unit?: string
         value?: string
         verified_fields?: Array<string>
@@ -9856,6 +9868,7 @@ export interface Answers {
       scorable: boolean
       source_page: number
       status: string
+      unsure_fields: Array<string>
       warnings: Array<{
         blocking: boolean
         code: string
@@ -9950,7 +9963,7 @@ export interface Answers {
         checked: boolean
         lines: Array<{
           bbox: Array<number>
-          decision: string
+          decision: null | string
           id: string
           page: number
           reason: string
@@ -10055,7 +10068,7 @@ export interface Answers {
         checked: boolean
         lines: Array<{
           bbox: Array<number>
-          decision: string
+          decision: null | string
           id: string
           page: number
           reason: string
@@ -10092,6 +10105,9 @@ export interface Answers {
         value: string
       }
       corrections: {
+        printed_name?: null | string
+        reference_range?: null | string
+        test_id?: null | string
         unit?: string
         value?: string
         verified_fields?: Array<string>
@@ -10209,6 +10225,7 @@ export interface Answers {
       scorable: boolean
       source_page: number
       status: string
+      unsure_fields: Array<string>
       warnings: Array<{
         blocking: boolean
         code: string
@@ -10223,7 +10240,13 @@ export interface Answers {
       blocking_warnings: Array<string>
       confidence: number
       confirmed: null
-      corrections: Record<string, never>
+      corrections: {
+        printed_name?: null | string
+        reference_range?: null | string
+        test_id?: null | string
+        unit?: null | string
+        value?: null | string
+      }
       effective: {
         canonical_reference_range: null
         canonical_unit: null | string
@@ -10280,6 +10303,7 @@ export interface Answers {
       scorable: boolean
       source_page: number
       status: string
+      unsure_fields: Array<string>
       warnings: Array<{
         blocking: boolean
         code: string
@@ -10391,6 +10415,7 @@ export interface Answers {
       confidence: number
       confirmed: null
       corrections: {
+        printed_name?: null | string
         reference_range?: null | string
         test_id?: null | string
         unit?: string
@@ -10510,6 +10535,7 @@ export interface Answers {
       scorable: boolean
       source_page: number
       status: string
+      unsure_fields: Array<string>
       warnings: Array<{
         blocking: boolean
         code: string
@@ -10917,7 +10943,7 @@ export interface Answers {
         checked: boolean
         lines: Array<{
           bbox: Array<number>
-          decision: string
+          decision: null | string
           id: string
           page: number
           reason: string
@@ -11194,6 +11220,7 @@ export interface Answers {
         id: string
         kind: string
         record: {
+          default_kept_observation_id?: string
           detector: string
           observation_ids: Array<string>
           reasons: Array<string>
