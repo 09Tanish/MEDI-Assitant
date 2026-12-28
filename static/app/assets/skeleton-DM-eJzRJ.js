@@ -1,1 +1,0 @@
-import{At as e,pn as t}from"./index-Cw_jnQGH.js";var n=t();function r({className:t,...r}){return n.jsx(`div`,{"data-slot":`skeleton`,className:e(`animate-pulse rounded-md bg-accent`,t),...r})}export{r as t};

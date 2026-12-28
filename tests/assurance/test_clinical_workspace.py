@@ -86,6 +86,8 @@ def test_one_person_never_approves_and_the_first_decision_stays_hidden(app, new_
 
     hidden(second)
     hidden(admin)
+    events = admin.get("/api/v1/admin/audit-events?action=assurance.review.decision").get_json()["events"]
+    assert events and all(e["details"]["decision"] == "see the review item" for e in events)      # nor in the audit list
     # Retired before the second review: the same content may come back, so the first decision stays hidden (UX-10).
     assert admin.post(f"{ADMIN}/review-items/{item}/retire", {"reason": "SYNTHETIC"}).status_code == 200
     hidden(second)

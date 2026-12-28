@@ -1,0 +1,185 @@
+{
+ "package": "AI-03 / PO-06",
+ "claim": "Measured by the developer on one shared 4-core virtual machine (other jobs running, load average 3 to 7). Not an independent check.",
+ "setup": "python <knowledge import-corpus> on a fresh SQLite database (rollback journal), development, OMP_NUM_THREADS=1, while run_preventvital.py served the same database and a probe asked it once a second",
+ "library": {
+  "documents": 1085,
+  "chunks": 21534,
+  "distinct_texts": 21509
+ },
+ "before_2026_12_24": {
+  "with_search_model": "stopped unfinished after 19 minutes",
+  "progress": "none",
+  "database": "locked until the end"
+ },
+ "import_sentence_transformers": {
+  "backend": "sentence-transformers/all-MiniLM-L6-v2 (PyTorch, default)",
+  "wall_seconds": 1189,
+  "vector_seconds": 1136,
+  "write_seconds": 10,
+  "requests_during_import": {
+   "csrf": {
+    "requests": 1153,
+    "codes": {
+     "200": 1153
+    },
+    "slowest_s": 0.02
+   },
+   "login_write": {
+    "requests": 77,
+    "codes": {
+     "401": 65,
+     "429": 12
+    },
+    "slowest_s": 0.976
+   },
+   "emergency_question_with_112": {
+    "requests": 579,
+    "codes": {
+     "200": 579
+    },
+    "slowest_s": 0.024
+   },
+   "sqlite_write_lock": {
+    "requests": 1153,
+    "codes": {
+     "ok": 1153
+    },
+    "slowest_s": 1.236
+   },
+   "library_question": {
+    "requests": 77,
+    "codes": {
+     "200": 21,
+     "429": 56
+    },
+    "slowest_s": 0.504
+   },
+   "emergency_question_without_112": {
+    "requests": 574,
+    "codes": {
+     "429": 574
+    },
+    "slowest_s": 0.039
+   }
+  }
+ },
+ "import_onnx": {
+  "backend": "ONNX export of the same revision (release image)",
+  "wall_seconds": 1442,
+  "vector_seconds": 1382,
+  "write_seconds": 9,
+  "requests_during_import": {
+   "csrf": {
+    "requests": 1358,
+    "codes": {
+     "200": 1358
+    },
+    "slowest_s": 0.019
+   },
+   "login_write": {
+    "requests": 91,
+    "codes": {
+     "401": 76,
+     "429": 15
+    },
+    "slowest_s": 0.412
+   },
+   "emergency_question_with_112": {
+    "requests": 661,
+    "codes": {
+     "200": 661
+    },
+    "slowest_s": 0.03
+   },
+   "sqlite_write_lock": {
+    "requests": 1358,
+    "codes": {
+     "ok": 1358
+    },
+    "slowest_s": 3.765
+   },
+   "library_question": {
+    "requests": 91,
+    "codes": {
+     "200": 32,
+     "429": 59
+    },
+    "slowest_s": 46.112
+   },
+   "emergency_question_without_112": {
+    "requests": 697,
+    "codes": {
+     "429": 697
+    },
+    "slowest_s": 0.022
+   }
+  }
+ },
+ "import_from_vector_file": {
+  "wall_seconds": 51,
+  "passages_calculated": 0,
+  "file_bytes": 34421216
+ },
+ "server_start_with_loaded_library_seconds": 14.4,
+ "eight_first_questions_at_once_after_fresh_start": {
+  "status": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "slowest_seconds": 0.69
+ },
+ "vector_load_from_database": {
+  "vectors": 21510,
+  "seconds": 0.097,
+  "of_which_query_without_vectors_seconds": 0.05,
+  "change": "none: the vectors are already joined into one block and read with numpy.frombuffer"
+ },
+ "onnx_against_pytorch": {
+  "question_files": [
+   "knowledge/evaluation/development.json",
+   "knowledge/evaluation/phase8b/development.json",
+   "knowledge/evaluation/phase19/development_v1.json"
+  ],
+  "questions": 375,
+  "passages": 20703,
+  "modes": {
+   "default_topic": {
+    "identical_top10_in_order": 375,
+    "identical_top10_set": 375,
+    "share_in_order": 1.0
+   },
+   "default_topic_gated": {
+    "identical_top10_in_order": 375,
+    "identical_top10_set": 375,
+    "share_in_order": 1.0
+   },
+   "hybrid": {
+    "identical_top10_in_order": 375,
+    "identical_top10_set": 375,
+    "share_in_order": 1.0
+   },
+   "semantic": {
+    "identical_top10_in_order": 375,
+    "identical_top10_set": 375,
+    "share_in_order": 1.0
+   }
+  },
+  "largest_difference_of_any_vector_component": 3.7e-07,
+  "gate": "first ten hits identical for at least 99% of development questions",
+  "result": "met (375 of 375, in order, every mode)",
+  "default_changed": false,
+  "note": "Hold-out sets were not used. The release image already uses the ONNX form for retrieval. The emergency layers were not changed."
+ },
+ "not_shown": [
+  "PostgreSQL was not measured",
+  "one worker process and the development server, not gunicorn",
+  "a library question right after documents changed still builds the word index on that request (seen once, 46 s under load, during the ONNX import); others are told to try again after 3 s (unchanged safety design)"
+ ]
+}

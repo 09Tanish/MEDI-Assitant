@@ -46,8 +46,10 @@ def test_ask_is_rate_limited(make_app, tmp_path):
         RATE_LIMITS={**make_app().extensions["preventvital"].cfg["RATE_LIMITS"], "knowledge_ask": (2, 60)},
     )
     a = Api(app)
-    codes = [a.post("/api/v1/knowledge/ask", {"question": Q}).status_code for _ in range(3)]
-    assert codes == [200, 200, 429]
+    answers = [a.post("/api/v1/knowledge/ask", {"question": Q}) for _ in range(3)]
+    assert [r.status_code for r in answers] == [200, 200, 429]
+    refused = answers[-1].get_json()["error"]          # not read, and it could have been a call for help
+    assert "112" in refused and "14416" in refused and "not read" in refused
 
 
 def test_emergency_over_api(kapi):

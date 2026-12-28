@@ -1,6 +1,11 @@
 {
  "files": [
   {
+   "last_committed": null,
+   "path": "docs/evaluation/ai03_import.json",
+   "sha256": "763177fe1bfcffc3152a47e50ee8efae2875c9f1f4f04ea51cc07d36e5b273c7"
+  },
+  {
    "last_committed": "2026-12-16",
    "path": "docs/evaluation/claim_verification_adversarial_dev_v1_baseline.json",
    "sha256": "21f43f470ab3b90ad1a56c4b524776e7c2b5743a90049fc5699fc31a6ef6dd86"
@@ -316,7 +321,7 @@
    "sha256": "638c2cd9056a4109477468cc6549b2702ac5becbf11a0140cb7f9402c49486c4"
   },
   {
-   "last_committed": null,
+   "last_committed": "2026-12-28",
    "path": "docs/evaluation/vita_wordings_ai01.json",
    "sha256": "c0fc8caafd7d4847848d3b8dbf4337bc831641d8699783d74ccf65570fe21beb"
   },

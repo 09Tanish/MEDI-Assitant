@@ -17,8 +17,8 @@ Roles T01 to T11 are work assignments of an AI system, no people. One coordinato
 | AI-04 | – | PreventVital's half | – | verified before | #47 | – |
 | UX-01 | T03 | Design foundation | – | integrated | 128 page tests, axe 0 on Home, Trends, catalogue | this branch |
 | OPT-01 | T11 | Speed | – | integrated | REQ-223, `PERFORMANCE_OPT01.md`; pages use it with UX-02 | this branch |
-| AI-03 | T07 | Library import, PO-06 | – | running | | |
-| UX-10 | T09 | Clinical workspace | UX-01 | running | | |
+| AI-03 | T07 | Library import, PO-06 | – | integrated | REQ-230; PO-06 measured, entry stays | this branch |
+| UX-10 | T09 | Clinical workspace | UX-01 | integrated | REQ-229; axe 0 on five pages | this branch |
 | UX-02 | T04 | Home, My Data | UX-01, OPT-01 | integrated | REQ-226; Home 2 requests; browser check 95 of 95 | this branch |
 | UX-03 | T04 | Reports | UX-01 | integrated | REQ-227; the server refuses unseen unsure values | this branch |
 | UX-04 | T04 | Trends, timeline | UX-03 | integrated | REQ-228; browser check 61 of 61 | this branch |
@@ -26,8 +26,8 @@ Roles T01 to T11 are work assignments of an AI system, no people. One coordinato
 | UX-06 | T06 | VITA display | UX-01, AI-01 | running | six states | this branch |
 | AI-02 | T07 | Reading reports | – | integrated | engineering part is UX-03: unsure values first. Accuracy needs real reports, which nobody has given | this branch |
 | UX-05 | T05 | Body explorer | UX-01 | running | step 1, flat drawing | this branch |
-| UX-07 | T05 | Heart Health | UX-04 | pending | | |
-| UX-08 | T05 | Care plan, study participation | UX-02 | pending | | |
+| UX-07 | T05 | Heart Health | UX-04 | running | with UX-08 | this branch |
+| UX-08 | T05 | Care plan, study participation | UX-02 | running | with UX-07 | this branch |
 | UX-09, 11 | T09, T10 | Phone, access, languages | pages | pending | | |
 | UX-12, RES-01 | T10 | Final check, comparison | all | pending | | |
 | E06 | T08, T11 | Open technical findings | – | running | REQ-222; no local data in images, base image fixed; cancelled deletions stay cancelled after a restore | this branch |

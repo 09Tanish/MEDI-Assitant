@@ -344,7 +344,7 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 
 ## Final corrections (2026-12-24)
 
-149. Importing the library with the search model shows no progress and keeps a SQLite database locked until it ends (PO-06, deferred by the owner;
+149. **Corrected in code on 2026-12-28 (AI-03), independent check open.** Before: importing the library with the search model shows no progress and keeps a SQLite database locked until it ends (PO-06, deferred by the owner;
      `docs/audit/PERFORMANCE_BACKLOG.md`).
 150. The installation by the README is tested on Linux with Python 3.12 and 3.13 only. The lock file also covers macOS and Windows, untested.
 151. On a tall axis a value directly next to a printed limit cannot be told apart by eye. The words and the table give the exact comparison.
@@ -419,3 +419,6 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 196. PreventVital and MediBot have separate images, versions and release lists (SEP-6), but both images still contain the program code of `preventvital/` and `chatbot/`.
 197. Until 2026-12-28 an image built on a developer's computer also held the folder `database/demo` with the invented demonstration data and its sign-in. CI had no such folder. Images built
      locally before then should be deleted. Now only `medical_knowledge.json` is taken from that folder.
+198. After documents were changed on a running server, the next question about the library builds the word index again (46 seconds seen once). Other such questions are then asked to try again;
+     emergency messages are answered as always.
+199. "Urgent" in the list of reviews (65 of 353) goes by the topic of the source. It also marks some articles about how often something happens. A clinician has to confirm the topics.

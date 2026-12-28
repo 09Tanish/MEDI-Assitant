@@ -15,10 +15,12 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import numpy as np
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..core.db import utcnow
+from . import vectorbank
 from .corpus import (
     CORPUS_DIR,
     FORBIDDEN_MANIFEST_KEYS,
@@ -28,8 +30,10 @@ from .corpus import (
     corpus_files,
     load_manifests,
 )
-from .documents import DocumentError, load_document
+from .documents import DocumentError, LoadedDocument, load_document
+from .embeddings import EmbeddingUnavailable
 from .models import KnowledgeDocument, KnowledgeIngestionError, KnowledgeSource
+from .vectorstore import VectorStoreUnavailable
 
 _ACQ = {
     "acquired": "acquired",
@@ -55,6 +59,7 @@ class ImportReport:
     not_indexed: int = 0
     failed: int = 0
     chunks: int = 0
+    indexed_again: int = 0      # unchanged documents whose vectors were missing (a stop, a model that was not there)
     errors: list[dict] = field(default_factory=list)
 
     def as_dict(self) -> dict:
@@ -142,27 +147,89 @@ def check_import_document(data: dict) -> None:
         )
 
 
-def import_corpus(
-    svc, s: Session, *, paths: list[Path] | None = None, category: str | None = None, actor_user_id: str | None = None
-) -> ImportReport:
-    """Ingest corpus JSON files through the existing pipeline. Unchanged files are skipped (checksum)."""
-    from .lifecycle import load_retired
-
-    report = ImportReport()
-    retired = load_retired()  # Phase 18: retired evidence is never (re)imported
-    files = paths if paths is not None else corpus_files()
-    files = [p for p in files if p.name.split("--", 1)[0] not in retired]
-    if category:
-        files = [p for p in files if p.parent.name == category]
+def read_files(files: list[Path]) -> tuple[list[tuple[str, LoadedDocument]], list[tuple[str, str]]]:
+    """(source_id, document) of each usable corpus file, and (source_id, reason) of each refused one. No database."""
+    good, bad = [], []
     for path in files:
         source_id = path.name.split("--", 1)[0]
         try:
             raw = path.read_bytes()
-            data = json.loads(raw)
-            check_import_document(data)
-            loaded = load_document(raw, path.name, None)
-            out = svc.ingest(s, loaded, actor_user_id=actor_user_id)
+            check_import_document(json.loads(raw))
+            good.append((source_id, load_document(raw, path.name, None)))
         except (DocumentError, ValueError, OSError) as exc:
+            bad.append((source_id, str(exc)))
+    return good, bad
+
+
+def selected_files(paths: list[Path] | None = None, category: str | None = None) -> list[Path]:
+    from .lifecycle import load_retired
+
+    retired = load_retired()  # Phase 18: retired evidence is never (re)imported
+    files = paths if paths is not None else corpus_files()
+    files = [p for p in files if p.name.split("--", 1)[0] not in retired]
+    return [p for p in files if p.parent.name == category] if category else files
+
+
+def _prepare_vectors(svc, s: Session, documents, have: dict[str, np.ndarray], progress) -> vectorbank.Cache | None:
+    """Calculate every vector the import will need, before it writes. Without an index nothing is prepared."""
+    try:
+        svc.store()
+        embedder = svc.embedder
+        texts: dict[str, str] = {}
+        for _source, loaded in documents:
+            current = svc.active(s, loaded.metadata.key())
+            if current is None:
+                texts.update(svc.texts_of(loaded.metadata.title, svc.drafts(loaded)))
+            elif current.checksum != loaded.checksum:
+                texts.update(svc.texts_of(loaded.metadata.title, svc.drafts(loaded)))
+                for k, v in svc.stored_vectors(s, current).items():     # passages that did not change
+                    have.setdefault(k, v)
+            elif not svc.is_indexed(s, current):
+                texts.update(svc.texts_of(current.title, current.chunks))
+        s.commit()      # no transaction is open while the model works
+        if not texts:
+            return None
+        cache = vectorbank.Cache(svc.cfg["KNOWLEDGE_DIR"], vectorbank.Model(embedder))
+        for k, v in cache.load().items():
+            have.setdefault(k, v)
+        vectorbank.fill(embedder, texts, have, cache=cache, progress=progress)
+        return cache
+    except (VectorStoreUnavailable, EmbeddingUnavailable):
+        return None     # the documents are registered without vectors, and the report says so
+
+
+def import_corpus(
+    svc, s: Session, *, paths: list[Path] | None = None, category: str | None = None, actor_user_id: str | None = None,
+    vectors: dict[str, np.ndarray] | None = None, progress: vectorbank.Progress | None = None,
+) -> ImportReport:
+    """Ingest corpus JSON files through the existing pipeline. Unchanged files are skipped (checksum).
+
+    AI-03 (PO-06): vectors are calculated before anything is written, and documents are committed in portions, each with
+    its vectors, so other requests are served meanwhile and a stopped import goes on where it was. This call therefore
+    commits the caller's transaction. `vectors`: from a checked vector file (vectorbank.read).
+    """
+    from .service import WRITE_PORTION
+
+    s.commit()      # what the caller has written may not stay locked while the model works
+    report = ImportReport()
+    documents, refused = read_files(selected_files(paths, category))
+    have = dict(vectors or {})
+    cache = _prepare_vectors(svc, s, documents, have, progress)
+    for source_id, message in refused:
+        report.failed += 1
+        report.errors.append(_record_error(s, "import", "invalid_document", message, source_id=source_id))
+    written = 0
+    for n, (source_id, loaded) in enumerate(documents, start=1):
+        try:
+            current = svc.active(s, loaded.metadata.key())
+            held = None if current is None or current.checksum != loaded.checksum else _indexed(svc, s, current)
+            out = svc.ingest(s, loaded, actor_user_id=actor_user_id, vectors=have)
+            if held is False:       # unchanged, but its vectors are not all there
+                out.indexed, out.index_error = svc.index_again(s, out.document, have)
+                report.indexed_again += out.indexed
+            elif held:
+                out.indexed = True
+        except (DocumentError, ValueError) as exc:
             report.failed += 1
             report.errors.append(_record_error(s, "import", "invalid_document", str(exc), source_id=source_id))
             continue
@@ -181,8 +248,24 @@ def import_corpus(
                     doc_key=out.document.doc_key,
                 )
             )
-    s.flush()
+        if out.outcome != "unchanged" or held is False:
+            written += out.document.chunk_count
+        if written >= WRITE_PORTION or n == len(documents):
+            s.commit()
+            written = 0
+            if progress:
+                progress("documents", n, len(documents))
+    s.commit()
+    if cache and not report.not_indexed:
+        cache.clear()       # the vectors are in the database now
     return report
+
+
+def _indexed(svc, s: Session, doc: KnowledgeDocument) -> bool | None:
+    try:
+        return svc.is_indexed(s, doc)
+    except EmbeddingUnavailable:
+        return None     # nothing can be calculated; ingest says what it knows
 
 
 def corpus_status(s: Session) -> dict:

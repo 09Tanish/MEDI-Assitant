@@ -3431,6 +3431,59 @@
    ],
    "status": "implemented_technically_verified",
    "status_note": "No clinical review."
+  },
+  {
+   "id": "REQ-229",
+   "source_section": "UX-10, master plan section 5",
+   "requirement": "The review list names what an item is, puts emergencies first and filters by kind, topic, state and own part. The first decision stays hidden from the second reviewer, also in the audit list. Staff can stop a function in two steps and hand out invitation codes.",
+   "implementation": [
+    "preventvital/assurance/display.py",
+    "preventvital/assurance/review_list.py",
+    "preventvital/pilot/api.py",
+    "preventvital/api/admin.py",
+    "frontend/src/pages/ReviewPage.tsx",
+    "frontend/src/pages/SuspensionPage.tsx",
+    "frontend/src/pages/InvitationsPage.tsx"
+   ],
+   "verification": [
+    "tests/assurance/test_clinical_workspace.py",
+    "tests/assurance/test_dual_review.py",
+    "frontend/src/test/clinicalWorkspace.test.tsx"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "No clinician has used it. What counts as urgent is by topic of the source and needs a clinician. No participant may be invited."
+  },
+  {
+   "id": "REQ-230",
+   "source_section": "AI-03, PO-06",
+   "requirement": "The library import shows progress, can be continued after a stop, and does not keep other requests waiting. Every start loads the search before the first visitor.",
+   "implementation": [
+    "preventvital/knowledge/corpus_import.py",
+    "preventvital/knowledge/vectorbank.py",
+    "preventvital/knowledge/service.py",
+    "preventvital/server.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_vectorbank.py",
+    "docs/evaluation/ai03_import.json"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Measured by the developer with SQLite on one machine. PostgreSQL and gunicorn not measured. PO-06 stays in the list until somebody else has checked it."
+  },
+  {
+   "id": "REQ-231",
+   "source_section": "E06, open technical findings",
+   "requirement": "When a question to VITA or to Medical Knowledge is refused because too many were sent, the refusal says that it was not read and names 112 and Tele-MANAS 14416.",
+   "implementation": [
+    "preventvital/api/__init__.py",
+    "preventvital/knowledge/api.py",
+    "preventvital/vita/api.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_api.py"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "The page shows both numbers all the time as well."
   }
  ]
 }
