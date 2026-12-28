@@ -74,8 +74,12 @@ jobs:
         env:
           PREVENTVITAL_TEST_POSTGRES_URL: postgresql://pvtest:pvtest-ci-only@localhost:5432/pvtest
           HF_HUB_OFFLINE: "1"
+          BASE: ${{ github.event_name == 'pull_request' && github.base_ref != 'main' && github.event.pull_request.base.sha || '' }}
         run: |
-          python tools/split_tests.py ${{ matrix.part }}/3 > files.txt
+          # SEP-6: a stacked request that changes nothing but MediBot's own files leaves out the tests that are PreventVital's
+          # alone. Every push, every request into main and every other change runs everything (tools/split_tests.py).
+          if [ -n "$BASE" ]; then git fetch -q --depth=1 origin "$BASE" || BASE=; fi
+          python tools/split_tests.py ${{ matrix.part }}/3 --base "$BASE" > files.txt
           test -s files.txt
           xargs python -m pytest -q < files.txt
 
@@ -197,7 +201,11 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
       - name: Build image
-        run: docker build --build-arg GIT_COMMIT="$GITHUB_SHA" -t preventvital:ci .
+        # SEP-6: three images from one source: both applications (development), and one for each application.
+        run: |
+          docker build --build-arg GIT_COMMIT="$GITHUB_SHA" -t preventvital:ci .
+          docker build --build-arg GIT_COMMIT="$GITHUB_SHA" --target preventvital -t preventvital-only:ci .
+          docker build --build-arg GIT_COMMIT="$GITHUB_SHA" --target medibot -t medibot:ci .
       - name: Image size (AUD-07-001, at most 1.5 GB with the semantic model)
         run: |
           B=$(docker history --no-trunc --human=false --format '{{.Size}}' preventvital:ci | awk '{s+=$1} END {printf "%.0f", s}')
@@ -249,8 +257,8 @@ jobs:
       - name: Check readiness, headers and production safety settings
         run: |
           curl -sf -H 'X-Forwarded-Proto: https' localhost:8000/api/ready | tee ready.json
-          python3 -c "import json;d=json.load(open('ready.json'));assert d['status']=='ready' and d['environment']=='production' and d['checks']['database']['revision']=='0024' and d['checks']['emergency_recognition']['status']=='ok', d"
-          python3 tools/check_release_identity.py --image preventvital:ci --ready ready.json --commit "$GITHUB_SHA"
+          python3 -c "import json;d=json.load(open('ready.json'));assert d['status']=='ready' and d['environment']=='production' and d['checks']['database']['revision']=='0025' and d['checks']['emergency_recognition']['status']=='ok', d"
+          python3 tools/check_release_identity.py --application both --image preventvital:ci --ready ready.json --commit "$GITHUB_SHA"
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'X-Forwarded-Proto: https' localhost:8000/static/illustrations/heart.webp)" = 404
           # audit package 5: the search for answers uses the semantic model of the image, not the test stand-in
           docker exec pv python -c "from preventvital.config import load_config as c; from preventvital.knowledge.embeddings import build_embedder as b; e = b(c()); assert e.embed_query('heart failure').shape == (384,) and 'onnx' in e.name, e.name"
@@ -259,25 +267,30 @@ jobs:
           curl -sf -H 'X-Forwarded-Proto: https' -H 'Content-Type: application/json' -d '{"message":"I have crushing chest pain"}' localhost:8000/api/chat | grep -q 112
           # indirect wording that only the emergency model recognises (AUD-00-007)
           curl -sf -H 'X-Forwarded-Proto: https' -H 'Content-Type: application/json' -d '{"message":"she is lying on the floor and will not open her eyes"}' localhost:8000/api/chat | grep -q '"intent": \?"emergency"'
-      - name: MediBot runs alone from the same image with a database role of its own, and refuses production without its keys or with a wider role (SEP-3, SEP-4)
+      - name: MediBot runs alone from its own image with a database role of its own, and refuses production without its keys or with a wider role (SEP-3, SEP-4, SEP-6)
         run: |
-          if docker run --rm --network host -e START_APPLICATION=medibot -e DATABASE_URL=postgresql://pvtest:pvtest-ci-only@127.0.0.1:5432/pvtest \
-            -e PREVENTVITAL_SKIP_MIGRATE=1 -e PORT=8002 preventvital:ci > medibot-nokeys.log 2>&1; then exit 1; fi
+          docker run --rm --entrypoint sh medibot:ci -c 'test -f templates/index.html && test ! -e static/app && test ! -e app.py && test ! -e preventvital_app.py'
+          if docker run --rm -e START_APPLICATION=preventvital medibot:ci > medibot-other.log 2>&1; then exit 1; fi
+          grep 'This image holds medibot only' medibot-other.log
+          if docker run --rm --network host -e DATABASE_URL=postgresql://pvtest:pvtest-ci-only@127.0.0.1:5432/pvtest \
+            -e PREVENTVITAL_SKIP_MIGRATE=1 -e PORT=8002 medibot:ci > medibot-nokeys.log 2>&1; then exit 1; fi
           grep 'MEDIBOT_SECRET_KEY must be set' medibot-nokeys.log
           (umask 077; python3 -c "import base64,os,secrets;print('MEDIBOT_SECRET_KEY='+secrets.token_urlsafe(64));print('MEDIBOT_DATA_KEYS='+base64.urlsafe_b64encode(os.urandom(32)).decode())" > "$RUNNER_TEMP/medibot.env")
           # PreventVital's role owns the tables: MediBot does not start with it
-          if docker run --rm --network host --env-file "$RUNNER_TEMP/medibot.env" -e START_APPLICATION=medibot -e PORT=8002 -e MEDIBOT_SAFEKEEPING_DIR=/tmp/safe \
-            -e MEDIBOT_DATABASE_URL=postgresql://pvtest:pvtest-ci-only@127.0.0.1:5432/pvtest preventvital:ci > medibot-wide.log 2>&1; then exit 1; fi
+          if docker run --rm --network host --env-file "$RUNNER_TEMP/medibot.env" -e PORT=8002 -e MEDIBOT_SAFEKEEPING_DIR=/tmp/safe \
+            -e MEDIBOT_DATABASE_URL=postgresql://pvtest:pvtest-ci-only@127.0.0.1:5432/pvtest medibot:ci > medibot-wide.log 2>&1; then exit 1; fi
           grep "MediBot's database role has" medibot-wide.log
           if grep pvtest-ci-only medibot-wide.log; then exit 1; fi
           docker exec "${{ job.services.postgres.id }}" psql -U pvtest pvtest -c "CREATE ROLE medibot LOGIN PASSWORD 'medibot-ci-only'"
           docker exec pv flask --app app preventvital medibot-access --role medibot
-          docker run -d --name medibot --network host --env-file "$RUNNER_TEMP/medibot.env" -e START_APPLICATION=medibot -e PORT=8002 \
+          docker run -d --name medibot --network host --env-file "$RUNNER_TEMP/medibot.env" -e PORT=8002 \
             -e MEDIBOT_DATABASE_URL=postgresql://medibot:medibot-ci-only@127.0.0.1:5432/pvtest -e MEDIBOT_SAFEKEEPING_DIR=/data/lab_files \
-            --cap-drop ALL --security-opt no-new-privileges --memory 1g --pids-limit 128 -v pvdata:/data preventvital:ci
+            --cap-drop ALL --security-opt no-new-privileges --memory 1g --pids-limit 128 -v pvdata:/data medibot:ci
           for i in $(seq 1 60); do curl -sf -H 'X-Forwarded-Proto: https' localhost:8002/api/ready && break; sleep 2; done
           docker logs medibot
-          curl -sf -H 'X-Forwarded-Proto: https' localhost:8002/api/ready | grep -q '"ready"'
+          curl -sf -H 'X-Forwarded-Proto: https' localhost:8002/api/ready > medibot-ready.json
+          python3 tools/check_release_identity.py --application medibot --image medibot:ci --ready medibot-ready.json --commit "$GITHUB_SHA"
+          grep -q '"ready"' medibot-ready.json
           curl -sf -H 'X-Forwarded-Proto: https' -H 'Content-Type: application/json' -d '{"message":"she is lying on the floor and will not open her eyes"}' localhost:8002/api/chat | grep -q '"intent": \?"emergency"'
           # the cookie comes with the first message, not with the page
           curl -sf -o /dev/null -D medibot-headers.txt -H 'X-Forwarded-Proto: https' -H 'Content-Type: application/json' -d '{"message":"hello"}' localhost:8002/api/chat
@@ -291,6 +304,31 @@ jobs:
           done
           docker stats --no-stream medibot
           docker rm -f medibot
+      - name: PreventVital runs alone from its own image and serves nothing of MediBot (SEP-6)
+        run: |
+          docker run --rm --entrypoint sh preventvital-only:ci -c 'test -d static/app && test ! -e templates/index.html && test ! -e static/js/chat.js && test ! -e app.py && test ! -e medibot_app.py'
+          if docker run --rm -e START_APPLICATION=medibot preventvital-only:ci > preventvital-other.log 2>&1; then exit 1; fi
+          grep 'This image holds preventvital only' preventvital-other.log
+          docker run -d --name pvonly --network host --env-file "$RUNNER_TEMP/pv.env" -e PORT=8003 -e PREVENTVITAL_SKIP_MIGRATE=1 \
+            -e DATABASE_URL=postgresql://pvtest:pvtest-ci-only@127.0.0.1:5432/pvtest \
+            -e PREVENTVITAL_LAB_STORAGE_DIR=/data/lab_files -e PREVENTVITAL_KNOWLEDGE_DIR=/data/knowledge_index \
+            --cap-drop ALL --security-opt no-new-privileges --memory 3g --pids-limit 256 -v pvdata:/data preventvital-only:ci
+          for i in $(seq 1 60); do curl -sf -H 'X-Forwarded-Proto: https' localhost:8003/api/ready > pvonly-ready.json && break; sleep 2; done
+          docker logs pvonly 2>&1 | tail -20
+          python3 tools/check_release_identity.py --application preventvital --image preventvital-only:ci --ready pvonly-ready.json --commit "$GITHUB_SHA"
+          code() { curl -s -o /dev/null -w '%{http_code}' -H 'X-Forwarded-Proto: https' "$@"; }
+          test "$(code localhost:8003/overview)" = 200
+          test "$(code -H 'Content-Type: application/json' -d '{"message":"hello"}' localhost:8003/api/chat)" = 404
+          TOKEN=$(curl -s -c jar -H 'X-Forwarded-Proto: https' localhost:8003/api/v1/auth/csrf | python3 -c "import json,sys;print(json.load(sys.stdin)['csrf_token'])")
+          curl -sf -H 'X-Forwarded-Proto: https' -H 'Content-Type: application/json' -H "X-CSRF-Token: $TOKEN" -H "Cookie: $(awk '/__Host/ {print $6"="$7}' jar)" \
+            -d '{"question":"I have crushing chest pain"}' localhost:8003/api/v1/knowledge/ask | grep -q '"query_class": \?"emergency"'
+          rm jar
+          docker rm -f pvonly
+      - name: Neither application may be released, each for reasons of its own (SEP-6)
+        run: |
+          for a in preventvital medibot; do
+            if docker run --rm -v "$PWD:/src:ro" -w /src --entrypoint python preventvital:ci tools/release_check.py "$a" --commit "$GITHUB_SHA"; then exit 1; fi
+          done
       - name: The image refuses to start without the emergency model
         run: |
           if docker run --rm -e PREVENTVITAL_EMERGENCY_MODEL_DIR=/nowhere preventvital:ci > nomodel.log 2>&1; then exit 1; fi

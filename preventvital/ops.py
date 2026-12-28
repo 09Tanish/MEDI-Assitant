@@ -21,8 +21,8 @@ from flask import Flask, g, jsonify, request
 from sqlalchemy import func, inspect, select, text
 from sqlalchemy.exc import SQLAlchemyError
 
+from . import version
 from .config import MEDIBOT
-from .version import RELEASE, VERSION, commit
 
 log = logging.getLogger("preventvital.ops")
 access_log = logging.getLogger("preventvital.access")
@@ -137,8 +137,9 @@ def readiness(app: Flask) -> tuple[bool, dict]:
     if ext.cfg["APPLICATION"] == MEDIBOT and ext.cfg["ENV_NAME"] == "production":
         checks["database_access"] = _access_check(app)
     ready = all(c["status"] in ("ok", "disabled") for c in checks.values())
+    number, release = version.of(ext.cfg["APPLICATION"])         # SEP-6: each application has its own
     return ready, {"status": "ready" if ready else "not_ready", "environment": ext.cfg["ENV_NAME"],
-                   "version": VERSION, "release": RELEASE, "commit": commit(), "checks": checks}
+                   "version": number, "release": release, "commit": version.commit(), "checks": checks}
 
 
 class JsonFormatter(logging.Formatter):

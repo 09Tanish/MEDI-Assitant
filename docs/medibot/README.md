@@ -42,4 +42,4 @@ flask --app medibot_app medibot rotate-encryption
 
 encrypts old chats with MediBot's own key. Without it they end by themselves: unsaved ones after six hours, saved ones after 365 days.
 
-**Still together with PreventVital:** one database (with a role of its own and [few rights](../../governance/database_access.json)), one backup, service stop, version and image (steps SEP-5 and SEP-6).
+**Still together with PreventVital:** one database (with a role of its own and [few rights](../../governance/database_access.json)), one backup. Service stop, release gates, image and version are MediBot's own since SEP-5 and SEP-6.

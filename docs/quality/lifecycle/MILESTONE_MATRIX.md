@@ -52,7 +52,7 @@ Written by `python tools/build_lifecycle_docs.py`; edit `governance/lifecycle_as
 | Audit problems | 58 |
 | Audit target met | 30 |
 | Audit open | 28 |
-| Requirements | 220 |
+| Requirements | 221 |
 | Regulatory blockers | 15 |
 | Pilot prerequisites met | 0 |
 | Locked functions | 13 |

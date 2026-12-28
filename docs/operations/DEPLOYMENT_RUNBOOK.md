@@ -192,10 +192,16 @@ reads `0.13.0 R1-rc.1` until the owner names a release. The commit tells builds 
 it as `commit` (Render sets it by itself). `null` there means the build did not name it.
 
 ```bash
-docker build --build-arg GIT_COMMIT=$(git rev-parse HEAD) -t preventvital:release .
+docker build --target preventvital --build-arg GIT_COMMIT=$(git rev-parse HEAD) -t preventvital:release .
 ```
 
-`python tools/check_release_identity.py` compares the label of the image, the health page, the commit and a tag on it. Then follow
+```bash
+docker build --target medibot --build-arg GIT_COMMIT=$(git rev-parse HEAD) -t medibot:release .
+```
+
+Each application is released on its own (SEP-6): own image, own version in `preventvital/version.py`, own tag, own list in
+`governance/release_eligibility.json`. `python tools/release_check.py <application> --commit <sha>` must print no reason first; today
+it prints eleven for each. `python tools/check_release_identity.py --application <application>` compares the label of the image, the health page, the commit and a tag on it. Then follow
 sections 3 to 5.
 
 **Rollback.**

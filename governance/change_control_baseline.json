@@ -16,7 +16,7 @@
   "preventvital/knowledge/emergency_examples.json": "2756d3c5400ad4619f71d4dc9c461171b988e155674ba83d416cf2deb538f500",
   "preventvital/knowledge/emergency_model.py": "8e0b4819278bee6be7d74010a23f9739d9022f3b817fcaeae93f8b153f5d7bed",
   "preventvital/knowledge/emergency_model.json": "726e4e46ecfad9a057d0161cb8eb77808e1ecaff8b760e849a26702fa9e41eec",
-  "deploy/entrypoint.sh": "f2acb1517bbda277188648e359c10048fcbe8947e999315841ba7371a1b03cda",
+  "deploy/entrypoint.sh": "abca31676da3ce85cf5fae04a432f9a6b91e7238f091bfb6fdd0c845dd5a8e3a",
   "evaluation/emergency_safety/holdout_v1.manifest.json": "69f247538c6c47facacf0248fe1372cae37b5eafe13fdb19cdf6ad9af5f094e5",
   "evaluation/emergency_safety/holdout_v2.manifest.json": "88564c5188cca7f7c1660634352ed0ded4d136477ad4f95be08a94bf9f5146f4",
   "evaluation/emergency_safety/holdout_v3.manifest.json": "60eef7a65a84da52161a7eb0f6a82c1a3ea0c8a00aae129f7ac3f610dece1806",
@@ -68,11 +68,11 @@
   "preventvital/vita/conversations.py": "6e5d3382e4ee5224f88f320095f1f2c7ce4905c18987422ed1c32cfad5ebb595",
   "preventvital/labs/files.py": "6278c9021bdb1cfa912f13896057095b450e9f19de0c4e3e2cb72fe1e7251d7f",
   "preventvital/labs/textract.py": "5232378d41b5526f8c9552b524e4717f8e5adce1a6a344d3e6942b1d86b31b4c",
-  "preventvital/ops.py": "ee8478c9c60685953ec794eef2e3bf0d1e6988d947f8a28d02a3a956d2d5b868",
+  "preventvital/ops.py": "0e1a0e45474dab47375747195cb8088ac823bf6f28c3f95a657b79b2c42be879",
   "tools/backup.py": "b533dec76bbe4a4d8543597a28b5da1f5d7ffedf2b2e546fb11a56324cd0fcf4",
-  "preventvital/__init__.py": "5ebf1493a4c35e454e0cfcc3a9e26b58bd50f348b1c0afcac22fbda5d3474bf3",
+  "preventvital/__init__.py": "89319779b93ba02ca1f4ce3d527f9f4a20e3ed133234e7630b36b16d50b62406",
   "governance/vita_generation.json": "ef19efbe112540663bc606b2fa8e1e2a7ee69860042baf53204f338c4344abb9",
-  "frontend/src/components/vita/EmergencyPanel.tsx": "0e19869c83daadb49694b5cf0aa54f042d944111fd61443edf2e7f8d38667c5d",
+  "frontend/src/components/vita/EmergencyPanel.tsx": "e4a7ffa1f8320d39c3909365cbd8600bd75cdb9d6507334f4e1215b7ed1cd511",
   "preventvital/vita/tools.py": "fa179872f82d324ff55ceb9a6fc0be0ff01dffde0c0675d7305f84b88ff4bcbd",
   "preventvital/vita/verify.py": "6de83af539153ffd00111449547590ecc57c8f503e9a9da78b546fba2ae2569a",
   "preventvital/vita/orchestrator.py": "7f69ccdc2a1cff66004ec81494c761c124782973c9f07592e0d6f651b8100b04",
@@ -85,7 +85,7 @@
   "governance/claims.json": "d02524466873c18b12b894bee8b83b96ba7a7f6b5fb2ae569bfd56bf9cebdd94",
   "governance/hazards.json": "ea72a0b2148c1b244f96369dea42568c9b0139ccf180bb58137ade50bb2f7615",
   "governance/datasets.json": "29d975d614de8e35a9d84c1dd4956959ce02f081ef9e5e2cf592c9bb0330af57",
-  "governance/requirements.json": "28363c006f12ca181b6527fe2effba03b5cff174498c50612695ea4c52d07e31",
+  "governance/requirements.json": "0efa1e2a4616eb28b20d3421d19a057ccc2665c1cd186d322d0cc1dcddd0a5ee",
   "evaluation/emergency/independent_v1.manifest.json": "301a783fe62e167ccab069c4a12fb8eea324e870d84a5783839fa279f8ae5cf9",
   "evaluation/emergency/independent_v2.manifest.json": "5551010d7ff2c3eeabc15e471ddc89a208b425da1df4e196c9b15a493643104a",
   "evaluation/claim_verification/manifest.json": "1b7827c0194e4bc07a8929ca3bb66b86b057f359ace980615e5fb3e380a1c325",
@@ -2752,6 +2752,42 @@
     "governance/requirements.json": {
      "previous": "116589ebc49a67c8e5e8bd237b1584b2dda3745beb4e29b679eaf307516a4d6e",
      "new": "28363c006f12ca181b6527fe2effba03b5cff174498c50612695ea4c52d07e31"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-059",
+   "date": "2026-12-28",
+   "summary": "SEP-6: own image, version, tag, test group and release list for each application",
+   "rationale": "Owner's separation requirement: a release of one application must not authorize the other.",
+   "regression_evidence": [
+    "tests/assurance/test_two_releases.py,tests/assurance/test_ci_workflow.py,tests/integration/test_operations.py"
+   ],
+   "hazards": [
+    "HAZ-040"
+   ],
+   "artifacts": {
+    "deploy/entrypoint.sh": {
+     "previous": "f2acb1517bbda277188648e359c10048fcbe8947e999315841ba7371a1b03cda",
+     "new": "abca31676da3ce85cf5fae04a432f9a6b91e7238f091bfb6fdd0c845dd5a8e3a"
+    },
+    "preventvital/ops.py": {
+     "previous": "ee8478c9c60685953ec794eef2e3bf0d1e6988d947f8a28d02a3a956d2d5b868",
+     "new": "0e1a0e45474dab47375747195cb8088ac823bf6f28c3f95a657b79b2c42be879"
+    },
+    "preventvital/__init__.py": {
+     "previous": "5ebf1493a4c35e454e0cfcc3a9e26b58bd50f348b1c0afcac22fbda5d3474bf3",
+     "new": "89319779b93ba02ca1f4ce3d527f9f4a20e3ed133234e7630b36b16d50b62406"
+    },
+    "frontend/src/components/vita/EmergencyPanel.tsx": {
+     "previous": "0e19869c83daadb49694b5cf0aa54f042d944111fd61443edf2e7f8d38667c5d",
+     "new": "e4a7ffa1f8320d39c3909365cbd8600bd75cdb9d6507334f4e1215b7ed1cd511"
+    },
+    "governance/requirements.json": {
+     "previous": "28363c006f12ca181b6527fe2effba03b5cff174498c50612695ea4c52d07e31",
+     "new": "0efa1e2a4616eb28b20d3421d19a057ccc2665c1cd186d322d0cc1dcddd0a5ee"
     }
    },
    "approval_status": "pending_review",

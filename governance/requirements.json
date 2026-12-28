@@ -3288,6 +3288,28 @@
    ],
    "status": "implemented_technically_verified",
    "status_note": "Older measurements were made with the entries; the measuring tools still include them, so that results stay comparable."
+  },
+  {
+   "id": "REQ-221",
+   "source_section": "Separation step SEP-6, authorized by the owner on 2026-12-28",
+   "requirement": "Each application has its own image, version, tag, test group and release list. An image of one never starts the other, and a release of one leaves the other locked. Shared changes run every test.",
+   "implementation": [
+    "Dockerfile",
+    "deploy/entrypoint.sh",
+    "preventvital/version.py",
+    "tools/one_application.py",
+    "tools/release_check.py",
+    "tools/check_release_identity.py",
+    "tools/split_tests.py",
+    "governance/release_eligibility.json",
+    ".github/workflows/tests.yml"
+   ],
+   "verification": [
+    "tests/assurance/test_two_releases.py",
+    "tests/assurance/test_ci_workflow.py"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Nothing is released. Both lists have open blockers and no authorization."
   }
  ]
 }
