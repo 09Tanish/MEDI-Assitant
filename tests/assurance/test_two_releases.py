@@ -110,3 +110,14 @@ def test_an_image_of_one_application_never_starts_the_other(image, start, refuse
         pytest.skip("the container starts on Linux only")
     run = subprocess.run(["sh", "deploy/entrypoint.sh", "nothing"], cwd=ROOT, env=env, capture_output=True, text=True)
     assert run.returncode == 2 and f"holds {image} only" in run.stderr
+
+
+def test_no_local_data_goes_into_an_image():
+    lines = (ROOT / ".dockerignore").read_text(encoding="utf-8").splitlines()
+    assert "database/*" in lines and [x for x in lines if x.startswith("!database")] == ["!database/medical_knowledge.json"]
+    assert {".env", ".env.*", "*.key", "*.pem", ".git"} <= set(lines)
+
+
+def test_the_base_image_is_fixed_by_its_checksum():
+    first = next(x for x in (ROOT / "Dockerfile").read_text(encoding="utf-8").splitlines() if x.startswith("FROM "))
+    assert "@sha256:" in first

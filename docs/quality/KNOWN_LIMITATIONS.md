@@ -391,8 +391,8 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 177. The names of the two people in a recovery are typed in and not checked. After a restore, cancelled deletion requests, changed addresses and corrections are as in the backup; approvals withdrawn since then
      count again until a person withdraws them, so clinical functions stay stopped.
 178. No backup, copy of the list of deletions, alert or exercise runs anywhere: no host, storage, schedule or person on duty exists. Limits for lost data and time are proposals (24 and 4 hours).
-179. A rebuilt image has the newest system updates, a running one ages. Flaws without an update and the two PostgreSQL programs in the image are not listed by any check. The base image is not
-     fixed by its checksum and no image is signed.
+179. A rebuilt image has the newest system updates, a running one ages. Flaws without an update and the two PostgreSQL programs in the image are not listed by any check. No image is signed.
+     The base image is fixed by its checksum since 2026-12-28 (E06); a person has to renew it.
 180. **Corrected on 2026-12-28 (E06).** In production `maintenance` reports an unencrypted connection to a database on another computer. It reports it and does not refuse to start.
      Earlier text: The program does not check whether the connection to the database is encrypted.
 181. Prices in the cost comparison were read through a search service; some could not be confirmed at the provider ([comparison](../operations/phase17/HOSTING_AND_COSTS.md)).
@@ -417,3 +417,5 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
      between the two loses nothing. **HAZ-079 stays open:** when the database and the file are lost together, the deletions since the newest encrypted copy are lost.
      Such copies must lie elsewhere, and no such place exists yet (178).
 196. PreventVital and MediBot have separate images, versions and release lists (SEP-6), but both images still contain the program code of `preventvital/` and `chatbot/`.
+197. Until 2026-12-28 an image built on a developer's computer also held the folder `database/demo` with the invented demonstration data and its sign-in. CI had no such folder. Images built
+     locally before then should be deleted. Now only `medical_knowledge.json` is taken from that folder.
