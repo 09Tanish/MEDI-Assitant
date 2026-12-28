@@ -10,6 +10,7 @@ import {
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { api, ApiError } from "@/lib/api"
+import { allowedLanguages, LANGUAGES, useI18n } from "@/lib/i18n"
 import { type Theme, useTheme } from "@/lib/theme"
 import type { User } from "@/lib/types"
 import { type ViewMode, usePrefs } from "@/lib/prefs"
@@ -22,6 +23,30 @@ export interface MyConsents { status: Record<string, { granted: boolean; current
 
 const SHOWN = ["health_data_storage", "personalized_ai", "conversation_memory", "health_tracking",
   "medical_history_storage", "lab_report_processing", "care_planning"]
+
+/** The same choice as in the header menu; here so that it can be found by its heading (U-11). */
+function LanguageCard() {
+  const { t } = useTexts(settings)
+  const { lang, setLang, t: menu } = useI18n()
+  const allowed = allowedLanguages()
+  return (
+    <Card>
+      <CardHeader><CardTitle><h2>{t("language")}</h2></CardTitle></CardHeader>
+      <CardContent className="text-sm">
+        {allowed.length < 2 ? <p className="text-muted-foreground">{t("englishOnly")}</p> : <>
+          <fieldset className="flex flex-wrap gap-2">
+            <legend className="sr-only">{menu("lang.title")}</legend>
+            {allowed.map((l) => <Button key={l} variant={lang === l ? "default" : "outline"} className="min-h-11" aria-pressed={lang === l}
+              onClick={() => setLang(l)}><span lang={l}>{LANGUAGES[l].name}</span>
+              {l !== "en" && <span className="text-xs">({LANGUAGES[l].english}, {menu("lang.draft")})</span>}</Button>)}
+          </fieldset>
+          {/* The limits of a translation stay visible, not behind a click. */}
+          <p className="mt-2 text-muted-foreground" lang={lang}>{menu("lang.notice")}</p>
+        </>}
+      </CardContent>
+    </Card>
+  )
+}
 
 export function SettingsPage({ user }: { user: User }) {
   const { t } = useTexts(settings)
@@ -92,6 +117,7 @@ export function SettingsPage({ user }: { user: User }) {
             </div>
           </CardContent>
         </Card>
+        <LanguageCard />
         <Card>
           <CardHeader>
             <CardTitle><h2>{t("consents")}</h2></CardTitle>
