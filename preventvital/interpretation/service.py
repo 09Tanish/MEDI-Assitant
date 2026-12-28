@@ -13,9 +13,10 @@ import hmac
 import json
 import logging
 import re
+from contextlib import contextmanager
 from decimal import ROUND_HALF_UP, Decimal
 
-from flask import current_app
+from flask import current_app, g
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
@@ -265,7 +266,8 @@ def education(s: Session, test_id: str | None, test_name: str | None) -> dict:
 
 
 # ------------------------------------------------------------------ cards
-def card(s: Session, cfg: dict, user_id: str, observation_id: str, *, with_education: bool = True) -> dict:
+def card(s: Session, cfg: dict, user_id: str, observation_id: str, *, with_education: bool = True,
+         with_history: bool = True) -> dict:
     interp = interpret_observation(s, cfg, user_id, observation_id)
     inp = interp["inputs"]
     cat = get_catalogue()
@@ -300,7 +302,7 @@ def card(s: Session, cfg: dict, user_id: str, observation_id: str, *, with_educa
         "critical_screening": result["clinical_rules"]["critical_value"],
         "clinical_rules_applied": rules,
         "education": edu,
-        "history": trend(s, user_id, inp["test_id"], limit=6)["points"] if test else [],
+        "history": trend(s, user_id, inp["test_id"], limit=6)["points"] if test and with_history else [],
         "limitations": result["limitations"],
         "clinical_review_status": {
             "comparison": "deterministic arithmetic against the laboratory's printed range; not clinically validated",
@@ -316,12 +318,16 @@ def card(s: Session, cfg: dict, user_id: str, observation_id: str, *, with_educa
     }
 
 
-def report_cards(s: Session, cfg: dict, user_id: str, report_id: str) -> list[dict]:
+def report_cards(s: Session, cfg: dict, user_id: str, report_id: str, *, extras: bool = True) -> list[dict]:
+    """`extras=False`: without the education and the history of each card, for callers that show neither (OPT-01)."""
     rows = [r for r in labs.confirmed_history(s, user_id) if r["report_id"] == report_id]
     edu_cache: dict = {}
     out = []
     for r in sorted(rows, key=lambda r: r.get("test_name") or ""):
-        c = card(s, cfg, user_id, r["observation_id"], with_education=False)
+        c = card(s, cfg, user_id, r["observation_id"], with_education=False, with_history=extras)
+        if not extras:
+            out.append(c)
+            continue
         tid = r.get("test_id")
         if tid not in edu_cache:
             edu_cache[tid] = education(s, tid, r.get("test_name"))
@@ -334,6 +340,33 @@ def report_cards(s: Session, cfg: dict, user_id: str, report_id: str) -> list[di
 
 
 # ------------------------------------------------------------------ trends
+@contextmanager
+def one_read():
+    """Inside it, a person's confirmed results are read and checked for duplicates once, however many trends are built
+    (OPT-01). For code that reads; a change to results inside it would not be seen."""
+    outer = g.get("_pv_lab_data")
+    if outer is None:
+        g._pv_lab_data = {}
+    try:
+        yield
+    finally:
+        if outer is None:
+            g.pop("_pv_lab_data", None)
+
+
+def _lab_data(s: Session, user_id: str) -> tuple[list[dict], dict[str, str]]:
+    """The data-quality views of the confirmed results and what to leave out of charts."""
+    from ..dataquality import service as dq
+    memo = g.get("_pv_lab_data") if g else None
+    if memo is not None and user_id in memo:
+        return memo[user_id]
+    views, hmacs = dq.lab_views(s, user_id, confirmed_only=True)
+    data = views, dq.groups_and_exclusions(s, user_id, views, hmacs)[1]
+    if memo is not None:
+        memo[user_id] = data
+    return data
+
+
 def percent_change(prev, cur, unit: str | None) -> dict:
     """Percentage change, or why it is not shown. Never for a unit that is itself a percentage: '6.0 % to 6.6 %' could be
     read as 0.6 or as 10, so only the absolute difference is given."""
@@ -362,13 +395,12 @@ def trend(s: Session, user_id: str, test_id: str, *, limit: int | None = None) -
     in another unit only after an exact UCUM-derived conversion (never the catalogue's unverified analyte factors),
     duplicate records count once and unresolved conflicting records are not plotted. Each point keeps the range
     printed on its own report; no change is labelled as improvement or deterioration."""
-    from ..dataquality import compatibility, service as dq
+    from ..dataquality import compatibility
     cat = get_catalogue()
     test = cat.tests.get(test_id)
     if test is None:
         raise ApiError(404, "unknown_test", "Unknown test.")
-    views, hmacs = dq.lab_views(s, user_id, confirmed_only=True)
-    _groups, exclusions = dq.groups_and_exclusions(s, user_id, views, hmacs)
+    views, exclusions = _lab_data(s, user_id)
     ser = compatibility.series([v for v in views if v["identity"]["test_id"] == test_id], exclusions=exclusions,
                                preferred_unit=test.canonical_unit)
     plot_unit = ser["plot_unit"]
@@ -509,7 +541,12 @@ def report_summary(s: Session, cfg: dict, user_id: str, report: labs.LabReport) 
     (a user correction replaces the extracted value in the same row, it is never a second row).
     No clinical calculation, threshold or severity is added here.
     """
-    cards = report_cards(s, cfg, user_id, report.id)
+    with one_read():
+        return _summary(s, cfg, user_id, report)
+
+
+def _summary(s: Session, cfg: dict, user_id: str, report: labs.LabReport) -> dict:
+    cards = report_cards(s, cfg, user_id, report.id, extras=False)
     meta = labs.effective_metadata(report)
     counts = {k: 0 for k in _BUCKET_LABELS}
     items, outside, unavailable, critical, flagged, discuss = [], [], [], [], [], []

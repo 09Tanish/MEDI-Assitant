@@ -1,0 +1,144 @@
+{
+ "task": "OPT-01",
+ "base_commit": "80c9f2a",
+ "data": "the local demonstration (tools/demo.py setup), synthetic only; SQLite; development server on one 4-core machine shared with other work",
+ "method": {
+  "server_timings": "Flask test client in one process, median of 3 to 7 requests after one warm-up request (report summary: 7)",
+  "browser": "headless Chromium against tools/demo.py start, signed in as the invented patient; requests until the network was idle, then 6 s more; bytes are response bodies as sent. The pages are the same before and after: they do not call the new addresses yet"
+ },
+ "before": {
+  "server": {
+   "report_summary": {
+    "status": 200,
+    "median_seconds": 1.199,
+    "bytes": 17695
+   },
+   "review_items_all": {
+    "status": 200,
+    "median_seconds": 0.089,
+    "bytes": 239802
+   },
+   "workspace_full": {
+    "status": 200,
+    "median_seconds": 0.237,
+    "bytes": 204629
+   },
+   "documents_pending_all": {
+    "status": 200,
+    "median_seconds": 0.054,
+    "bytes": 1022467
+   }
+  },
+  "browser": {
+   "home_first_visit": {
+    "api_requests": 13,
+    "static_requests_from_server": 21,
+    "js_bytes": 842302,
+    "static_bytes": 1094538
+   },
+   "home_second_visit": {
+    "api_requests": 13,
+    "static_requests_from_server": 21,
+    "js_bytes": 0,
+    "static_bytes": 0
+   },
+   "trends": {
+    "api_requests": 16,
+    "static_requests_from_server": 24,
+    "js_bytes": 228209,
+    "static_bytes": 273665
+   },
+   "heart": {
+    "api_requests": 13,
+    "static_requests_from_server": 22,
+    "js_bytes": 18847,
+    "static_bytes": 18847
+   }
+  }
+ },
+ "after": {
+  "server": {
+   "report_summary": {
+    "status": 200,
+    "median_seconds": 0.038,
+    "bytes": 17695
+   },
+   "review_items_all": {
+    "status": 200,
+    "median_seconds": 0.012,
+    "bytes": 239802
+   },
+   "workspace_full": {
+    "status": 200,
+    "median_seconds": 0.262,
+    "bytes": 204629
+   },
+   "documents_pending_all": {
+    "status": 200,
+    "median_seconds": 0.068,
+    "bytes": 1022467
+   },
+   "review_items_page_25": {
+    "status": 200,
+    "median_seconds": 0.009,
+    "bytes": 20322
+   },
+   "workspace_summary_page_25": {
+    "status": 200,
+    "median_seconds": 0.158,
+    "bytes": 19225
+   },
+   "documents_pending_page_25": {
+    "status": 200,
+    "median_seconds": 0.036,
+    "bytes": 23379
+   },
+   "me_home": {
+    "status": 200,
+    "median_seconds": 0.148,
+    "bytes": 36112
+   },
+   "me_trends": {
+    "status": 200,
+    "median_seconds": 0.066,
+    "bytes": 25081
+   },
+   "home_single_requests": {
+    "requests": 12,
+    "median_seconds_one_after_another": 0.126,
+    "bytes": 42939
+   },
+   "trends_single_requests": {
+    "requests": 12,
+    "median_seconds_one_after_another": 0.137,
+    "bytes": 12156
+   }
+  },
+  "browser": {
+   "home_first_visit": {
+    "api_requests": 13,
+    "static_requests_from_server": 21,
+    "js_bytes": 260128,
+    "static_bytes": 443240
+   },
+   "home_second_visit": {
+    "api_requests": 13,
+    "static_requests_from_server": 2,
+    "js_bytes": 0,
+    "static_bytes": 0
+   },
+   "trends": {
+    "api_requests": 16,
+    "static_requests_from_server": 11,
+    "js_bytes": 49988,
+    "static_bytes": 95444
+   },
+   "heart": {
+    "api_requests": 13,
+    "static_requests_from_server": 6,
+    "js_bytes": 7615,
+    "static_bytes": 7615
+   }
+  }
+ }
+}

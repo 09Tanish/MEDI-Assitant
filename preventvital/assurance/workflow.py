@@ -159,8 +159,11 @@ def check_assignment(s, item: ReviewItem, user_id: str) -> None:
         raise ApiError(403, "not_assigned", "This item is assigned to other reviewers.")
 
 
-def workflow_state(s, item: ReviewItem, rows: list[ReviewDecision] | None = None) -> str:
-    events = s.scalars(select(ReviewItemEvent.event).where(ReviewItemEvent.item_id == item.id)).all()
+def workflow_state(s, item: ReviewItem, rows: list[ReviewDecision] | None = None, *,
+                   events: list[str] | None = None, assigned: bool | None = None) -> str:
+    """`events` and `assigned`: what a list has already read for all its items; else read here."""
+    if events is None:
+        events = s.scalars(select(ReviewItemEvent.event).where(ReviewItemEvent.item_id == item.id)).all()
     if "retired" in events:
         return "retired"
     rows = rows if rows is not None else decisions(s, item.id)
@@ -175,8 +178,9 @@ def workflow_state(s, item: ReviewItem, rows: list[ReviewDecision] | None = None
         return "revision_required"
     if rows:
         return "under_review"
-    assigned = s.scalar(select(ReviewAssignment.id).where(ReviewAssignment.item_id == item.id,
-                                                          ReviewAssignment.active.is_(True)))
+    if assigned is None:
+        assigned = bool(s.scalar(select(ReviewAssignment.id).where(ReviewAssignment.item_id == item.id,
+                                                                   ReviewAssignment.active.is_(True))))
     return "assigned" if assigned else "pending"
 
 

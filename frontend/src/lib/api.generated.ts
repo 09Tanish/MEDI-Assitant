@@ -864,6 +864,7 @@ export interface Answers {
     page?: number
     per_page?: number
     total?: number
+    page_size?: number
   }
   "PATCH /api/v1/admin/assurance/incidents/{incident_id}": {
     incident: {
@@ -944,10 +945,21 @@ export interface Answers {
       status: string
       title: string
       version: number
+      display_title?: string
+      workflow_state?: string
+      topic?: string | null
+      urgent?: boolean
+      assigned_to_me?: boolean
     }>
     page?: number
     per_page?: number
     total?: number
+    page_size?: number
+    facets?: {
+      state: Record<string, number>
+      kind: Record<string, number>
+      topic: Record<string, number>
+    }
   }
   "POST /api/v1/admin/assurance/review-items": {
     item: {
@@ -2236,6 +2248,9 @@ export interface Answers {
         title: string
       }>
       total: number
+      page?: number
+      per_page?: number
+      page_size?: number
     }
   }
   "GET /api/v1/admin/knowledge/claims": {
@@ -2655,6 +2670,7 @@ export interface Answers {
     page?: number
     per_page?: number
     total?: number
+    page_size?: number
   }
   "POST /api/v1/admin/knowledge/documents": {
     document: {
@@ -8073,6 +8089,7 @@ export interface Answers {
     page?: number
     per_page?: number
     total?: number
+    page_size?: number
   }
   "POST /api/v1/health/vitals": {
     emergency?: {
@@ -8814,6 +8831,7 @@ export interface Answers {
     page?: number
     per_page?: number
     total?: number
+    page_size?: number
   }
   "GET /api/v1/labs/observations/{obs_id}/card": {
     basis: string
@@ -9401,6 +9419,7 @@ export interface Answers {
       status: string
     }>
     total?: number
+    page_size?: number
   }
   "GET /api/v1/labs/reports/{report_id}": {
     report: {
@@ -11597,6 +11616,57 @@ export interface Answers {
       }>
     }
   }
+  "GET /api/v1/me/home": {
+    consents: {
+      status: number
+      body: unknown
+    }
+    reports: {
+      status: number
+      body: unknown
+    }
+    goals: {
+      status: number
+      body: unknown
+    }
+    enrollments: {
+      status: number
+      body: unknown
+    }
+    care: {
+      status: number
+      body: unknown
+    }
+    data_quality: {
+      status: number
+      body: unknown
+    }
+    vita: {
+      status: number
+      body: unknown
+    }
+    score_readiness: {
+      status: number
+      body: unknown
+    }
+    risk_readiness: {
+      status: number
+      body: unknown
+    }
+    program_readiness: {
+      status: number
+      body: unknown
+    }
+    vitals: {
+      status: number
+      body: unknown
+    }
+    latest_report: {
+      report_id: string
+      status: number
+      body: unknown
+    } | null
+  }
   "GET /api/v1/me/profile": {
     profile: {
       age_status?: string
@@ -11634,6 +11704,20 @@ export interface Answers {
       health: null
       language: null
     }
+  }
+  "GET /api/v1/me/trends": {
+    list: {
+      status: number
+      body: unknown
+    }
+    labs: Record<string, {
+      status: number
+      body: unknown
+    }>
+    vitals: Record<string, {
+      status: number
+      body: unknown
+    }>
   }
   "POST /api/v1/pilot/enrolment": {
     participation: string
@@ -12631,6 +12715,7 @@ export interface Answers {
     page?: number
     per_page?: number
     total?: number
+    page_size?: number
   }
   "POST /api/v1/vita/conversations": {
     created_at: string

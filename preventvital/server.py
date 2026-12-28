@@ -23,6 +23,7 @@ from . import local_only
 from .config import BASE_DIR, BOTH, ENV_VAR, MEDIBOT, PREVENTVITAL, ConfigError, resolve_environment, signing_key
 from .core.crypto import keep_first
 from .core.security import static_file
+from .core.staticfiles import init_static
 from .ops import DEMO_NOTICE, EMERGENCY_REDUCED, emergency_layer_works
 
 log = logging.getLogger("preventvital.server")
@@ -69,6 +70,7 @@ def new_app(import_name: str, application: str, secret: str) -> Flask:
         MAX_CONTENT_LENGTH=64 * 1024,
         JSON_SORT_KEYS=False,
     )
+    init_static(app)
     if this.files:
         @app.before_request
         def _own_files_only():

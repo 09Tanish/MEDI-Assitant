@@ -23,7 +23,9 @@ def _json(rel: str) -> dict | None:
     return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else None
 
 
-def overview(s: Session, cfg: dict) -> dict:
+def overview(s: Session, cfg: dict, *, brief: bool = False, page=None) -> dict:
+    """`brief`: without the tables of the OCR benchmark, which are the bulk of the answer and are also given by the document
+    intelligence route. `page`: the rows of the weakness register that are asked for (OPT-01)."""
     from ..cardio import registry as cardio
     from ..cardio import service as cardio_svc
     from ..dataquality.models import DataQualityReviewItem
@@ -39,6 +41,14 @@ def overview(s: Session, cfg: dict) -> dict:
     approved, _refused = cardio_svc.approved_models(s, cfg)
     assets = (ill or {}).get("assets", [])
     doc_intel = dashboard.document_intelligence(s)
+    extraction = doc_intel["synthetic"]
+    if brief:
+        extraction = {k: v for k, v in extraction.items() if k in ("status", "source", "dataset", "note")}
+    items = [] if weak is None else [{"id": w["id"], "title": w["title"], "severity": w["severity"], "status": w["status"],
+                                      "phases": [str(a["phase"]) for a in w["assigned"] if a.get("phase")]}
+                                     for w in weak["weaknesses"]]
+    if page is not None:
+        items = list(page.cut(items))
     return {
         "note": "Counts and recorded results only. Nothing here approves content or releases a capability.",
         "operational": {
@@ -52,7 +62,7 @@ def overview(s: Session, cfg: dict) -> dict:
         "evaluation": {
             "note": "Recorded results on synthetic or developer-written sets. They are not clinical validation and do not "
                     "describe real patients.",
-            "extraction": doc_intel["synthetic"],
+            "extraction": extraction,
             "emergency": dashboard.emergency_results(),
             "lab_extraction": dashboard.lab_results(),
             "source": "docs/evaluation/",
@@ -67,8 +77,7 @@ def overview(s: Session, cfg: dict) -> dict:
                           "policy": cfg["ILLUSTRATION_POLICY"]},
         "weaknesses": None if weak is None else {
             "total": len(weak["weaknesses"]), "by_status": dict(Counter(w["status"] for w in weak["weaknesses"])),
-            "items": [{"id": w["id"], "title": w["title"], "severity": w["severity"], "status": w["status"],
-                       "phases": [str(a["phase"]) for a in w["assigned"] if a.get("phase")]} for w in weak["weaknesses"]]},
+            "items": items, **(page.info() if page is not None else {})},
         "safety": {"hazards": len(reg.hazards), "open": sum(h["status"] == "open" for h in reg.hazards),
                    "capabilities": dashboard.status_levels(s)},
     }

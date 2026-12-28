@@ -101,6 +101,7 @@ def _register_pages(app: Flask) -> None:
         # The only CSP difference from every other page: a per-response nonce for the scroll-lock <style> element
         # that the interface's dialogs and menus insert. Scripts stay 'self' only; no 'unsafe-inline' anywhere.
         resp.headers["Content-Security-Policy"] = CSP.replace("style-src 'self'", f"style-src 'self' 'nonce-{nonce}'")
+        resp.headers["Cache-Control"] = "no-store"       # a page is never kept: it is per response (nonce) and notices
         return resp
 
     def _ui_languages() -> str:
@@ -170,6 +171,7 @@ def _account_routes() -> None:
     from .dataexport import api as _dataexport_api  # noqa: F401  (everything about one person, for that person)
     from .pilot import api as _pilot_api  # noqa: F401  (invitations, enrolment, withdrawal, emergency stop; off by default)
     from .operations import api as _operations_api  # noqa: F401  (security status for administrators)
+    from .experience import combined  # noqa: F401  (one answer for Home and for Trends; uses the views above)
 
 
 def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None = None,
