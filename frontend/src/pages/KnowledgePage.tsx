@@ -3,10 +3,12 @@
 // server (which checks for emergencies before retrieval) and are always shown first and in full.
 import { AnswerNotes, RelatedSources } from "@/components/AnswerNotes"
 import { AnswerText } from "@/components/AnswerText"
+import { ExternalSource } from "@/components/ExternalSource"
+import { useI18n } from "@/lib/i18n"
 import type { Abstention, RelatedSource } from "@/lib/types"
 import * as React from "react"
 import { useMutation, useQuery } from "@tanstack/react-query"
-import { BookOpenText, ExternalLink, Phone, Search, Siren } from "lucide-react"
+import { BadgeCheck, BookOpenText, CircleSlash, FileClock, Phone, Search, Siren } from "lucide-react"
 import { AppShell } from "@/components/shell/AppShell"
 import { EmptyState, ErrorState, Page, PageHeader, Panel } from "@/components/page"
 import { ResponseBlocks } from "@/components/vita/ResponseBlocks"
@@ -32,15 +34,15 @@ export interface KAnswer { status: string; answer?: { sentences: { text: string;
 export interface Chunk { source: { title: string; organization?: string; publication_date?: string | null; guideline_version?: string | null
   version: number; review_status: string; source_url?: string | null; license: string; cited_sources?: { title: string; url?: string | null }[] | null }
   chunk: { text: string; section?: string | null; page?: number | null } }
-export interface Topics { categories: { category: string; conditions: { condition_id: string; name: string; sources: number }[] }[] }
+export interface Topics { categories: { category: string; conditions: { condition_id: string; name: string; sources: number
+  approved_sources?: number }[] }[] }
 export interface Topic { name: string; applicability_note?: string | null; counts?: Record<string, number>; missing_note?: string
-  dimensions?: Record<string, { status: string }>; sources?: { title: string; source_url?: string | null; organization?: string
+  dimensions?: Record<string, { status: string; sections?: (string | null)[] }>; sources?: { title: string; source_url?: string | null; organization?: string
     publication_date?: string | null; retrieval_date?: string | null; geography?: string[]; population?: string[]
     review_status: string; limitations?: string[] }[] }
 export interface Health { ready: boolean; documents?: { approved?: number; pending_review?: number }; unreviewed_allowed?: boolean
   semantic_model?: boolean }
 
-const safeUrl = (u?: string | null) => (u && /^https?:\/\//i.test(u) ? u : null)
 const reviewText = (s: string) => (s === "approved" ? "Reviewer-approved source" : "NOT clinically reviewed (development only)")
 
 function SourcePassage({ chunkId }: { chunkId: string }) {
@@ -48,18 +50,15 @@ function SourcePassage({ chunkId }: { chunkId: string }) {
   if (q.isLoading) return <Skeleton className="h-20" />
   if (q.isError) return <p className="text-sm text-muted-foreground">Source unavailable: {(q.error as Error).message}</p>
   const { source: s, chunk: c } = q.data!
-  const url = safeUrl(s.source_url)
   return (
     <div className="mt-2 flex flex-col gap-2 text-sm">
       <p className="text-sm text-muted-foreground">{[s.organization, s.publication_date && `published ${s.publication_date}`,
         s.guideline_version && `version ${s.guideline_version}`, `document v${s.version}`, c.section && `section: ${c.section}`,
         c.page && `page ${c.page}`, `review status: ${s.review_status}`].filter(Boolean).join(" · ")}</p>
       <blockquote className="border-l-2 border-primary/40 pl-3 leading-relaxed whitespace-pre-line">{c.text}</blockquote>
-      {url && <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 font-medium
-        text-primary hover:underline">Open the original source<ExternalLink className="size-3.5" aria-label="(opens in a new tab)" /></a>}
+      <ExternalSource url={s.source_url} title={s.title} />
       {!!s.cited_sources?.length && <><p className="text-sm">This summary cites:</p><ul className="list-disc pl-5 text-sm">
-        {s.cited_sources.map((x, i) => <li key={i}>{safeUrl(x.url) ? <a className="underline" href={safeUrl(x.url)!} target="_blank"
-          rel="noopener noreferrer">{x.title}</a> : x.title}</li>)}</ul></>}
+        {s.cited_sources.map((x, i) => <li key={i}>{x.title}<ExternalSource url={x.url} title={x.title} /></li>)}</ul></>}
       <p className="text-sm text-muted-foreground">Licence: {s.license}</p>
     </div>
   )
@@ -132,7 +131,21 @@ function Result({ d }: { d: KAnswer }) {
   )
 }
 
+/** How many sources a topic has and whether they are reviewed, in words with an icon. */
+function TopicState({ sources, approved }: { sources: number; approved?: number }) {
+  const { t } = useI18n()
+  const reviewed = Math.min(approved ?? 0, sources)
+  const Icon = !sources ? CircleSlash : reviewed === sources ? BadgeCheck : FileClock
+  return (
+    <span className="flex items-center gap-1 text-xs text-muted-foreground"><Icon className="size-3.5 shrink-0" aria-hidden="true" />
+      {!sources ? t("knowledge.topic.none") : <>{t("knowledge.topic.sources", { count: sources })} · {reviewed === sources
+        ? t("knowledge.topic.reviewed") : reviewed ? t("knowledge.topic.part", { count: reviewed }) : t("knowledge.topic.unreviewed")}</>}
+    </span>
+  )
+}
+
 function TopicDetail({ id }: { id: string }) {
+  const { t: word } = useI18n()
   const q = useQuery({ queryKey: ["topic", id], queryFn: () => api<Topic>("GET", `/knowledge/topics/${encodeURIComponent(id)}`) })
   if (q.isLoading) return <Skeleton className="h-40" />
   if (q.isError) return <ErrorState error={q.error} what="This topic" />
@@ -150,16 +163,24 @@ function TopicDetail({ id }: { id: string }) {
       <ul className="flex flex-wrap gap-1.5">{Object.entries(t.dimensions ?? {}).map(([k, v]) => (
         <li key={k}><Badge variant={v.status === "complete" ? "secondary" : "outline"} className={cn(v.status === "missing" && "text-muted-foreground")}>
           {k.replace(/_/g, " ")}: {v.status}</Badge></li>))}</ul>
+      {Object.entries(t.dimensions ?? {}).some(([, v]) => v.sections?.some(Boolean)) && (
+        <details className="rounded-lg border px-3 text-sm">
+          <summary className="flex min-h-11 cursor-pointer items-center font-medium">{word("knowledge.sections",
+            { count: new Set(Object.values(t.dimensions ?? {}).flatMap((v) => v.sections ?? []).filter(Boolean)).size })}</summary>
+          <dl className="mb-2 flex flex-col gap-1.5">{Object.entries(t.dimensions ?? {}).filter(([, v]) => v.sections?.some(Boolean)).map(([k, v]) => (
+            <div key={k}><dt className="font-medium capitalize">{k.replace(/_/g, " ")}</dt>
+              <dd className="text-muted-foreground">{[...new Set(v.sections?.filter(Boolean))].join("; ")}</dd></div>))}</dl>
+        </details>)}
       {t.missing_note && <p className="text-xs text-muted-foreground">{t.missing_note}</p>}
       {!t.sources?.length ? <p className="rounded-xl bg-status-missing-soft p-3 text-sm">No source for this condition is
         available in this deployment.</p> : (
         <ol className="flex list-decimal flex-col gap-2 pl-5 text-sm">{t.sources.map((s, i) => (
-          <li key={i}>{safeUrl(s.source_url) ? <a className="font-medium text-primary underline-offset-2 hover:underline"
-            href={safeUrl(s.source_url)!} target="_blank" rel="noopener noreferrer">{s.title}</a> : <span className="font-medium">{s.title}</span>}
+          <li key={i}><span className="font-medium">{s.title}</span>
             <span className="block text-sm text-muted-foreground">{[s.organization, s.publication_date && `dated ${s.publication_date}`,
               s.retrieval_date && `retrieved ${s.retrieval_date}`, s.geography?.length ? `geography: ${s.geography.join(", ")}` : null,
               s.population?.length ? `population: ${s.population.join(", ")}` : null, reviewText(s.review_status)].filter(Boolean).join(" · ")}</span>
             {(s.limitations ?? []).map((l, j) => <span key={j} className="block text-sm text-muted-foreground italic">Limitation: {l}</span>)}
+            <ExternalSource url={s.source_url} title={s.title} />
           </li>))}</ol>)}
     </div>
   )
@@ -169,6 +190,7 @@ function Topics() {
   const q = useQuery({ queryKey: ["topics"], queryFn: () => api<Topics>("GET", "/knowledge/topics") })
   const [filter, setFilter] = React.useState("")
   const [chosen, setChosen] = React.useState<string | null>(null)
+  const { t } = useI18n()
   if (q.isLoading) return <Skeleton className="h-60" />
   if (q.isError) return <ErrorState error={q.error} what="Topics" />
   const f = filter.trim().toLowerCase()
@@ -178,7 +200,7 @@ function Topics() {
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
       <Panel className="flex max-h-[36rem] flex-col gap-3">
         <div className="relative"><Search className="absolute top-3 left-3 size-4 text-muted-foreground" aria-hidden="true" />
-          <Input aria-label="Filter topics" placeholder="Filter topics" value={filter} onChange={(e) => setFilter(e.target.value)}
+          <Input type="search" aria-label={t("knowledge.search")} placeholder={t("knowledge.search")} value={filter} onChange={(e) => setFilter(e.target.value)}
             className="min-h-11 pl-9" /></div>
         <div className="flex-1 overflow-y-auto pr-1">{cats.map((c) => (
           <div key={c.category} className="mb-3"><h3 className="mb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
@@ -186,8 +208,8 @@ function Topics() {
             <ul className="flex flex-wrap gap-1.5">{c.conditions.map((x) => (
               <li key={x.condition_id}><button type="button" onClick={() => { setChosen(x.condition_id); requestAnimationFrame(() =>
                 document.getElementById("topic-detail")?.scrollIntoView({ block: "start", behavior: "smooth" })) }} aria-pressed={chosen === x.condition_id}
-                className={cn("min-h-11 rounded-full border px-3 text-sm", chosen === x.condition_id ? "border-primary bg-brand-lavender text-primary"
-                  : "hover:bg-muted", !x.sources && "text-muted-foreground")}>{x.name} <span className="text-xs">({x.sources})</span></button></li>))}</ul>
+                className={cn("flex min-h-11 flex-col items-start justify-center rounded-xl border px-3 py-1 text-left text-sm", chosen === x.condition_id ? "border-primary bg-brand-lavender text-primary"
+                  : "hover:bg-muted", !x.sources && "text-muted-foreground")}>{x.name} <TopicState sources={x.sources} approved={x.approved_sources} /></button></li>))}</ul>
           </div>))}
           {!cats.length && <p className="text-sm text-muted-foreground">No topic matches.</p>}</div>
         <p className="text-sm text-muted-foreground">The number is how many sources cover the topic in this deployment.</p>

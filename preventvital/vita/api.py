@@ -35,6 +35,7 @@ from ..knowledge.service import get_service
 from . import context as vctx
 from . import conversations as conv
 from . import generation, orchestrator, tools
+from .states import answer_state
 from . import service as vita
 
 log = logging.getLogger(__name__)
@@ -176,6 +177,10 @@ def vita_conversation(conv_id: str):
         c = conv.get(s, user.id, conv_id)
         out = {**conv.conversation_json(c), "messages": stored_vita_messages(
             s, _cfg(), current_app.extensions["medical_safety"], conv.messages(s, user.id, conv_id))}
+    for m in out["messages"]:  # answers saved before UX-06 get their state now; a withheld one is named as it is shown
+        r = m.get("response")
+        if isinstance(r, dict) and ("answer_state" not in r or r.get("status") == "content_withheld"):
+            m["response"] = {**r, "answer_state": answer_state(r)}
     return jsonify(out)
 
 

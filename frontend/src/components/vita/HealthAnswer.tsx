@@ -45,9 +45,11 @@ function BodyPlaceCard({ place }: { place: BodyPlace }) {
   )
 }
 
-export function HealthAnswer({ title, sentences, parts = [], body, readAs = [], cite }: {
+export function HealthAnswer({ title, sentences, parts = [], body, readAs = [], cite, after }: {
   title?: string | null; sentences: Sentence[]; parts?: AnswerPart[]; body?: BodyPlace | null
   readAs?: { typed: string; read: string }[]; cite: (n: number) => React.ReactNode
+  /** shown directly under the short answer, before the topics */
+  after?: React.ReactNode
 }) {
   const id = React.useId()
   const [open, setOpen] = React.useState<string | null>(null)
@@ -68,6 +70,7 @@ export function HealthAnswer({ title, sentences, parts = [], body, readAs = [], 
               {first.citations.map((n) => <React.Fragment key={n}>{cite(n)}</React.Fragment>)}</p>
             <AnswerText className="mt-2 flex flex-col gap-2 text-sm leading-relaxed" sentences={rest} cite={cite} /></>
             : <AnswerText className="flex flex-col gap-2 text-[15px] leading-relaxed" sentences={sentences} cite={cite} />}
+          {after && <div className="mt-3">{after}</div>}
         </div>
         {body && <BodyPlaceCard place={body} />}
       </div>

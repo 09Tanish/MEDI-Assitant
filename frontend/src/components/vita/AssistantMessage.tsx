@@ -2,9 +2,11 @@ import { AnswerNotes, RelatedSources } from "@/components/AnswerNotes"
 import * as React from "react"
 import { AlertTriangle, Check, Copy, Info, Lock, RotateCcw, Sparkles } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
+import { useI18n } from "@/lib/i18n"
 import { Button } from "@/components/ui/button"
 import type { Block, PersonalItem, VitaResponse } from "@/lib/types"
 import { cn } from "@/lib/utils"
+import { AnswerState } from "./AnswerState"
 import { CiteMark, CitationList } from "./Citations"
 import { HealthAnswer } from "./HealthAnswer"
 import { EmergencyPanel } from "./EmergencyPanel"
@@ -16,12 +18,6 @@ const VERIFY: Record<string, string> = {
   not_verified: "Not clinically verified", clinician_recorded: "Recorded by a clinician",
   copied_from_report_confirmed_by_user: "From your lab report, confirmed by you",
   user_reported_not_a_confirmed_diagnosis: "Reported by you; not a confirmed diagnosis",
-}
-
-const MODE_LABEL: Record<string, string> = {
-  general_education: "General information", preventive_education: "Prevention information",
-  personal_explanation: "Your records", health_history: "Your history", profile_gaps: "Your profile",
-  unavailable_assessment: "Assessment status", emergency: "Emergency", refused: "Not answered",
 }
 
 // AI-04: a question about taking, changing or stopping a medicine is not answered; this says who can answer it.
@@ -91,8 +87,8 @@ function ValueRow({ i }: { i: PersonalItem }) {
   )
 }
 
-function BlockView({ b, idPrefix, openCite, onAsk }: { b: Block; idPrefix: string; openCite: (n: number) => void
-  onAsk?: (text: string) => void }) {
+function BlockView({ b, idPrefix, openCite, onAsk, after }: { b: Block; idPrefix: string; openCite: (n: number) => void
+  onAsk?: (text: string) => void; after?: React.ReactNode }) {
   switch (b.type) {
     case "conversation":
       return (
@@ -113,13 +109,13 @@ function BlockView({ b, idPrefix, openCite, onAsk }: { b: Block; idPrefix: strin
           {b.title && <h3 className="mb-1 text-sm font-semibold">{b.title}</h3>}
           {b.response?.blocks && !b.sentences.length ? <ResponseBlocks blocks={b.response.blocks} /> : (
             <HealthAnswer title={b.subject} sentences={b.sentences} parts={b.parts} body={b.body} readAs={b.read_as}
-              cite={(n) => <CiteMark n={n} idPrefix={idPrefix} onOpen={openCite} />} />
+              cite={(n) => <CiteMark n={n} idPrefix={idPrefix} onOpen={openCite} />} after={after} />
           )}
           <AnswerNotes premise={b.premise_notice} limitations={b.limitations} abstention={b.abstention} />
           {b.notice && <p className="mt-2 text-sm text-muted-foreground">{b.notice}</p>}
-          {b.evidence_notes?.length ? (
+          {b.topic_notices?.length || b.evidence_notes?.length ? (
             <ul className="mt-2 list-disc space-y-0.5 pl-5 text-sm text-muted-foreground">
-              {b.evidence_notes.map((n, i) => <li key={i}>{n}</li>)}
+              {[...(b.topic_notices ?? []).map(String), ...(b.evidence_notes ?? [])].map((n, i) => <li key={i}>{n}</li>)}
             </ul>
           ) : null}
         </div>
@@ -222,6 +218,7 @@ export function AssistantMessage({ r, idPrefix, onRetry, onAsk }: { r: VitaRespo
   onAsk?: (text: string) => void }) {
   const [openN, setOpenN] = React.useState<number | null>(null)
   const [copied, setCopied] = React.useState(false)
+  const { t } = useI18n()
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(plainText(r))
@@ -229,36 +226,45 @@ export function AssistantMessage({ r, idPrefix, onRetry, onAsk }: { r: VitaRespo
       setTimeout(() => setCopied(false), 1500)
     } catch { /* clipboard unavailable */ }
   }
+  const talk = r.mode === "conversation"
+  // The state follows the short answer: after the fixed response text, else inside or after the first block.
+  const state = <AnswerState state={r.answer_state} />
+  const fixed = !r.emergency && !!r.response?.blocks
+  const first = r.blocks[0]
+  const inside = !fixed && !r.emergency && first?.type === "answer" && !(first.response?.blocks && !first.sentences.length)
+  const view = (b: Block, i: number) => <BlockView key={i} b={b} idPrefix={idPrefix} openCite={setOpenN} onAsk={onAsk}
+    after={inside && i === 0 && r.answer_state ? state : undefined} />
   return (
     <article className="flex gap-3" aria-label="VITA response">
       <span className="mt-1 hidden size-8 shrink-0 items-center justify-center rounded-full bg-brand-gradient text-white
         sm:flex" aria-hidden="true"><Sparkles className="size-4" /></span>
       <div className="min-w-0 flex-1">
         {r.emergency && <EmergencyPanel info={r.emergency} response={r.response} />}
-        {!r.emergency && r.mode !== "conversation" && (
-          <div className="mb-2 flex flex-wrap items-center gap-1.5">
-            <Badge variant="secondary">{MODE_LABEL[r.mode] ?? r.mode}</Badge>
-            {r.personal_context_used && <Badge variant="outline" className="gap-1"><Lock className="size-3"
-              aria-hidden="true" />Used your records</Badge>}
-            {r.citations.length > 0 && <Badge variant="outline">Quoted from {r.citations.length} source
-              {r.citations.length > 1 ? "s" : ""}</Badge>}
-            {r.unreviewed && <Badge variant="outline">Includes unreviewed sources (development)</Badge>}
-          </div>
-        )}
-        {r.emergency_banner && <Notice tone="warning" text={r.emergency_banner} />}
+        {r.emergency && <div className="mt-2">{state}</div>}
+        {r.emergency_banner && <div className="mb-2"><Notice tone="warning" text={r.emergency_banner} /></div>}
         {!r.emergency && r.response?.blocks && (
           <div className="rounded-lg border bg-card p-3">
             {r.response.title && <h3 className="mb-2 text-sm font-semibold">{r.response.title}</h3>}
-            <ResponseBlocks blocks={r.response.blocks} />
+            <ResponseBlocks blocks={r.response!.blocks} />
           </div>
         )}
+        {fixed && <div className="my-2">{state}</div>}
         {r.mode === "refused" && MEDICINE_REFUSALS.has(r.refusal?.reason ?? "") && <MedicineNextStep />}
         <div className="flex flex-col gap-3">
-          {r.blocks.map((b, i) => <BlockView key={i} b={b} idPrefix={idPrefix} openCite={setOpenN} onAsk={onAsk} />)}
+          {first && view(first, 0)}
+          {!fixed && !r.emergency && !inside && state}
+          {r.blocks.slice(1).map((b, i) => view(b, i + 1))}
         </div>
-        <RelatedSources items={r.related_sources} note={r.related_sources_note} />
-        <CitationList citations={r.citations} idPrefix={idPrefix} openN={openN} setOpenN={setOpenN} />
-        {!r.emergency && r.mode !== "conversation" && <RecordsUsed records={r.records_used} tools={r.tools_used} />}
+        {!talk && <RelatedSources items={r.related_sources} note={r.related_sources_note} />}
+        {!talk && <CitationList citations={r.citations} idPrefix={idPrefix} openN={openN} setOpenN={setOpenN} />}
+        {!r.emergency && !talk && <RecordsUsed records={r.records_used} tools={r.tools_used} />}
+        {!r.emergency && !talk && (r.unreviewed || r.disclaimer) && (
+          <div role="note" aria-label="Limits of this answer" className="mt-3 text-sm text-muted-foreground">
+            {r.unreviewed && <p className="flex gap-2 font-medium text-foreground"><AlertTriangle className="mt-0.5 size-4 shrink-0"
+              aria-hidden="true" />{t("vita.unreviewed")}</p>}
+            {r.disclaimer && <p>{r.disclaimer}</p>}
+          </div>
+        )}
         <div className="mt-2 flex items-center gap-1 text-muted-foreground">
           <Button variant="ghost" size="sm" className="min-h-9" onClick={copy} aria-label="Copy response">
             {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}{copied ? "Copied" : "Copy"}

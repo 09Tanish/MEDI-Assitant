@@ -59064,6 +59064,12 @@
                  "response": {
                   "type": "object",
                   "properties": {
+                   "answer_state": {
+                    "type": [
+                     "null",
+                     "string"
+                    ]
+                   },
                    "assistant": {
                     "type": "object",
                     "properties": {
@@ -65185,6 +65191,12 @@
              "response": {
               "type": "object",
               "properties": {
+               "answer_state": {
+                "type": [
+                 "null",
+                 "string"
+                ]
+               },
                "assistant": {
                 "type": "object",
                 "properties": {
@@ -65977,6 +65989,12 @@
         "schema": {
          "type": "object",
          "properties": {
+          "answer_state": {
+           "type": [
+            "null",
+            "string"
+           ]
+          },
           "assistant": {
            "type": "object",
            "properties": {
@@ -66803,6 +66821,7 @@
           }
          },
          "required": [
+          "answer_state",
           "assistant",
           "blocks",
           "citations",

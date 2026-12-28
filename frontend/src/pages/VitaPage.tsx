@@ -5,11 +5,13 @@ import { AppShell } from "@/components/shell/AppShell"
 import { HelpNow, helpStays } from "@/components/HelpNow"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
+import { stateOf, STATES } from "@/components/vita/AnswerState"
 import { AssistantMessage } from "@/components/vita/AssistantMessage"
-import { Composer } from "@/components/vita/Composer"
+import { Composer, MAX_CHARS } from "@/components/vita/Composer"
 import { ContextPanel } from "@/components/vita/ContextPanel"
 import { ConversationList } from "@/components/vita/ConversationList"
 import { api, ApiError } from "@/lib/api"
+import { useI18n } from "@/lib/i18n"
 import type { ContextPanel as Ctx, Conversation, StoredMessage, User, VitaResponse, VitaStatus, VitaTool }
   from "@/lib/types"
 import { cn } from "@/lib/utils"
@@ -24,10 +26,19 @@ const sourcesText = (s?: VitaStatus["sources"]) => s?.unreviewed_allowed
     : "Answers quote only sources that a clinician has approved."
 
 let seq = 0
-// Phase 12 contextual actions link here as /vita?ask=<question>. The text is only placed in the composer.
+// Contextual actions link here as /vita?ask=<question> (?q= means the same). The text is only placed in the composer: the person
+// sends it, and from there it takes the same path as a typed question. It is not cut shorter than a typed one may be (UX-06):
+// a cut could drop the words that make it an emergency. One character over the limit keeps "too long" visible.
 const askParam = () => {
-  try { return (new URLSearchParams(window.location.search).get("ask") ?? "").slice(0, 400) } catch { return "" }
+  try {
+    const p = new URLSearchParams(window.location.search)
+    return (p.get("ask") ?? p.get("q") ?? "").slice(0, MAX_CHARS + 1)
+  } catch { return "" }
 }
+// "Use my records" switched off stays off on this browser until switched on again, so a link (a new page load) never turns it
+// back on by itself (UX-06). Only the choice is kept, never a question or a value.
+const offKey = (id: string) => `pv-vita-records-off:${id}`
+const recordsOn = (id: string) => { try { return localStorage.getItem(offKey(id)) !== "1" } catch { return true } }
 const key = () => `m${++seq}`
 
 function UserBubble({ text }: { text: string }) {
@@ -84,6 +95,7 @@ function Welcome({ status, onPick }: { status?: VitaStatus; onPick: (t: string) 
 
 export function VitaPage({ user }: { user: User }) {
   const qc = useQueryClient()
+  const { t } = useI18n()
   const status = useQuery({ queryKey: ["vita-status"], queryFn: () => api<VitaStatus>("GET", "/vita/status") })
   const memory = status.data?.memory.available ?? false
   const personalAvailable = status.data?.personal.available ?? false
@@ -97,7 +109,14 @@ export function VitaPage({ user }: { user: User }) {
     queryFn: () => api<{ tools: VitaTool[] }>("GET", "/vita/tools") })
   const [messages, setMessages] = React.useState<Msg[]>([])
   const [active, setActive] = React.useState<string | null>(null)
-  const [personal, setPersonal] = React.useState(true)
+  const [personal, setPersonalState] = React.useState(() => recordsOn(user.id))
+  const setPersonal = (on: boolean) => {
+    setPersonalState(on)
+    try {
+      if (on) localStorage.removeItem(offKey(user.id))
+      else localStorage.setItem(offKey(user.id), "1")
+    } catch { /* storage unavailable: the choice lasts as long as the page */ }
+  }
   const [historyDrawer, setHistoryDrawer] = React.useState(false)
   const [ctxDrawer, setCtxDrawer] = React.useState(false)
   const [announce, setAnnounce] = React.useState("")
@@ -123,7 +142,8 @@ export function VitaPage({ user }: { user: User }) {
 
   const send = useMutation({
     mutationFn: (q: { text: string; pendingKey: string }) => api<VitaResponse>("POST", "/vita/messages", {
-      message: q.text, use_personal_context: personal && personalAvailable,
+      // before the status has arrived, the person's own choice is sent; the server checks consent and gates in any case
+      message: q.text, use_personal_context: personal && (status.data ? personalAvailable : true),
       ...(active ? { conversation_id: active } : {}),
     }),
     onSuccess: (r, q) => {
@@ -133,7 +153,9 @@ export function VitaPage({ user }: { user: User }) {
         setActive(r.conversation.id)
         qc.invalidateQueries({ queryKey: ["vita-conversations"] })
       }
-      setAnnounce(r.mode === "emergency" ? "Emergency information shown. Call 112." : "VITA answered.")
+      const state = stateOf(r.answer_state)
+      setAnnounce(r.mode === "emergency" ? "Emergency information shown. Call 112."
+        : state ? t("vita.announce", { state: t(STATES[state].key) }) : "VITA answered.")
     },
     onError: (e, q) => {
       const msg = e instanceof ApiError && e.status === 429 ? "Too many messages. Please wait a moment. In an emergency call 112."

@@ -30,6 +30,7 @@ from ..knowledge import answer as kanswer
 from ..knowledge import phrasing, safety
 from . import generation
 from .router import PERSONAL_MODES, Route, route
+from .states import answer_state
 
 EMERGENCY = {"call": "112", "call_label": "India emergency number (ambulance, police, fire)",
              "mental_health": {"name": "Tele-MANAS", "number": "14416", "alt_number": "1-800-891-4416",
@@ -221,6 +222,7 @@ def _personal_explanation(svc, s, safety_part, cfg, uid: str, r: Route, out: dic
     if r.report or r.test_ids:
         labs = hi.own_lab_results(s, uid)
         if labs["status"] == "no_consent":
+            out["_closed"] = True
             out["blocks"].append(_notice("Your lab results can't be shown: the lab report consents (health data "
                                          "storage and lab report processing) are not given.", "warning"))
         else:
@@ -249,6 +251,7 @@ def _personal_explanation(svc, s, safety_part, cfg, uid: str, r: Route, out: dic
     if r.kind:
         series = hi.own_series(s, uid, r.kind, limit=1)
         if series["status"] == "no_consent":
+            out["_closed"] = True
             out["blocks"].append(_notice("Your measurements can't be shown: the health tracking consent is not "
                                          "given.", "warning"))
         elif series["readings"]:
@@ -305,6 +308,7 @@ def _health_history(s, uid: str, r: Route, out: dict) -> None:
         series = hi.own_series(s, uid, r.kind, limit=20)
         label = _kind_label(r.kind)
         if series["status"] == "no_consent":
+            out["_closed"] = True
             out["blocks"].append(_notice("Your measurements can't be shown: the health tracking consent is not "
                                          "given.", "warning"))
         elif not series["readings"]:
@@ -330,6 +334,7 @@ def _health_history(s, uid: str, r: Route, out: dict) -> None:
     for t in r.test_ids[:2]:
         labs = hi.own_lab_results(s, uid, test_id=t)
         if labs["status"] != "ok":
+            out["_closed"] = True
             out["blocks"].append(_notice("Your lab results can't be shown: the lab report consents are not given.",
                                          "warning"))
             continue
@@ -401,6 +406,7 @@ def _unavailable_assessment(s, cfg, uid: str | None, r: Route, out: dict, person
             out["personal_context_used"] = True
             items = [{"label": "Usual model inputs not recorded",
                       "value": ", ".join(k.replace("_", " ") for k in rd["inputs_missing"]) or "none"}]
+    out["_closed"] = rd["status"] != "available"
     if gate:
         items.append({"label": "Release gate", "value": gate})
     out["blocks"].append({"type": "assessment_status", "title": title, "assessment": which, "text": text,
@@ -429,6 +435,12 @@ def _profile_gaps(s, uid: str, out: dict) -> None:
 
 # ------------------------------------------------------------------------------------------------ entry point
 def respond(svc, s: Session, cfg: dict, safety_part, user_id: str | None, question: str, *, use_personal: bool = True) -> dict:
+    out = _respond(svc, s, cfg, safety_part, user_id, question, use_personal=use_personal)
+    out["answer_state"] = answer_state(out, closed=out.pop("_closed", None))
+    return out
+
+
+def _respond(svc, s: Session, cfg: dict, safety_part, user_id: str | None, question: str, *, use_personal: bool) -> dict:
     question = (question or "").strip()[: int(cfg["VITA_MAX_MESSAGE_CHARS"])]
     decision = safety.precheck(safety_part, question)  # 1. emergency first, before anything else
     if decision.status == "emergency":
