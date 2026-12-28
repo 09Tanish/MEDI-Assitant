@@ -15,13 +15,13 @@ Roles T01 to T11 are work assignments of an AI system, no people. One coordinato
 | F11 | T08 | VITA never uses MediBot's 78 entries | – | verified | REQ-220, `test_content_release_policy.py`; the test found and closed a direct way to a passage | this branch |
 | MB-01 | T08 | MediBot's half of AI-04 | – | pending | | |
 | AI-04 | – | PreventVital's half | – | verified before | #47 | – |
-| UX-01 | T03 | Design foundation | – | running | | |
+| UX-01 | T03 | Design foundation | – | integrated | 128 page tests, axe 0 on Home, Trends, catalogue | this branch |
 | OPT-01 | T11 | Speed | – | running | | |
 | AI-03 | T07 | Library import, PO-06 | – | running | | |
-| UX-10 | T09 | Clinical workspace | UX-01 | pending | | |
+| UX-10 | T09 | Clinical workspace | UX-01 | running | | |
 | UX-02 | T04 | Home, My Data | UX-01, OPT-01 | pending | | |
-| UX-03 | T04 | Reports | UX-01 | pending | | |
-| UX-04 | T04 | Trends, timeline | UX-03 | pending | | |
+| UX-03 | T04 | Reports | UX-01 | running | | |
+| UX-04 | T04 | Trends, timeline | UX-03 | running | | |
 | AI-01 | T06 | Answers of VITA | F11, AI-03 | pending | | |
 | UX-06 | T06 | VITA display | UX-01, AI-01 | pending | | |
 | AI-02 | T07 | Reading reports | – | pending | | |
