@@ -2,6 +2,7 @@
 // (src/illustrations/registry.json, documented in docs/design/MEDICAL_ILLUSTRATION_REGISTRY.md) with its licence and
 // attribution. Anatomical or procedural images that are not clinically reviewed are labelled as such and are never
 // presented as approved medical education.
+import * as React from "react"
 import registry from "@/illustrations/registry.json"
 import { cn } from "@/lib/utils"
 
@@ -28,8 +29,15 @@ export function illustrationFor(testOrTopic: string | null | undefined): string 
   return a?.id ?? null
 }
 
-export function MedicalIllustration({ id, size = "md", className, caption }: { id: string; size?: "sm" | "md" | "lg"
-  className?: string; caption?: string }) {
+/** Whether this build may show the drawing at all (registered, and reviewed or allowed as research material). */
+export function illustrationShown(id: string): boolean {
+  const a = BY_ID.get(id)
+  return !!a && (a.clinical_review_status !== "not_reviewed" || unreviewedIllustrationsAllowed())
+}
+
+// `overlay` (UX-05) is placed over the whole image, so that positions in percent of the drawing stay right at any width.
+export function MedicalIllustration({ id, size = "md", className, caption, overlay, onError }: { id: string; size?: "sm" | "md" | "lg"
+  className?: string; caption?: string; overlay?: React.ReactNode; onError?: () => void }) {
   const a = BY_ID.get(id)
   if (!a) return null
   const decorative = a.kind === "decorative" || a.kind === "icon"
@@ -42,7 +50,9 @@ export function MedicalIllustration({ id, size = "md", className, caption }: { i
   if (!reviewed && !unreviewedIllustrationsAllowed()) return null
   return (
     <figure className={cn("flex flex-col gap-1.5 rounded-xl bg-brand-pale-blue p-3", className)}>
-      <img src={a.path} alt={a.alt} className={cn("mx-auto w-auto object-contain", box)} loading="lazy" decoding="async" />
+      {overlay ? <div className="relative mx-auto w-full max-w-lg rounded-lg bg-white">
+        <img src={a.path} alt={a.alt} className="block h-auto w-full rounded-lg" decoding="async" onError={onError} />{overlay}</div>
+        : <img src={a.path} alt={a.alt} className={cn("mx-auto w-auto object-contain", box)} loading="lazy" decoding="async" />}
       <figcaption className="text-sm text-muted-foreground">
         {caption && <span className="block text-foreground">{caption}</span>}
         {!reviewed && <span className="mr-1 inline-flex rounded-full border border-status-missing/30 bg-status-missing-soft

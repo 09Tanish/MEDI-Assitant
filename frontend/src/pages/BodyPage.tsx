@@ -2,7 +2,8 @@
 // person sees the same page. Function text is quoted from stored sources; the drawing is a schematic made for this app.
 import * as React from "react"
 import { useQuery } from "@tanstack/react-query"
-import { BookOpenText, FlaskConical, HeartPulse, MessageCircleQuestion } from "lucide-react"
+import { BookOpenText, Check, FlaskConical, HeartPulse, MessageCircleQuestion } from "lucide-react"
+import { AnatomyExplorer, type Anatomy } from "@/components/health/AnatomyExplorer"
 import { AppShell } from "@/components/shell/AppShell"
 import { ErrorState, Page, PageHeader, Panel, Section } from "@/components/page"
 import { BodyMap, type Sys } from "@/components/health/BodyMap"
@@ -20,9 +21,10 @@ export interface Detail { id: string; name: string; system: string; function_sta
     publication_date: string | null; license: string | null } }[]
   conditions: { condition_id: string; name: string; sources: number; prevention_sections: number }[]
   lab_tests: { test_id: string; name: string }[]; measurements: { kind: string; label: string }[]
-  illustrations: string[]; vita_questions: string[] }
+  illustrations: string[]; vita_questions: string[]; anatomy: Anatomy | null }
 
 export function SystemDetail({ d }: { d: Detail }) {
+  const more = d.illustrations.filter((i) => i !== d.anatomy?.drawing)  // the explorer already shows that one
   return (
     <div className="flex min-w-0 flex-col gap-4">
       <div><h2 id="system-title" className="text-xl font-bold" tabIndex={-1}>{d.name}</h2>
@@ -39,8 +41,9 @@ export function SystemDetail({ d }: { d: Detail }) {
               {f.source.review_status !== "approved" && " Not yet reviewed by a clinician for PreventVital."}</figcaption>
           </figure>))}
       </Panel>
-      {d.illustrations.length > 0 && <div className="grid gap-3 empty:hidden sm:grid-cols-2">
-        {d.illustrations.map((i) => <MedicalIllustration key={i} id={i} size="md" />)}</div>}
+      <AnatomyExplorer key={d.id} anatomy={d.anatomy} />
+      {more.length > 0 && <div className="grid gap-3 empty:hidden sm:grid-cols-2">
+        {more.map((i) => <MedicalIllustration key={i} id={i} size="md" />)}</div>}
       <div className="grid gap-4 md:grid-cols-2">
         <Panel><h3 className="flex items-center gap-2 font-semibold"><BookOpenText className="size-4 text-primary" aria-hidden="true" />Conditions
           you can read about</h3>
@@ -88,12 +91,14 @@ export function BodyPage({ user }: { user: User | null }) {
             <Section title="Choose a body part" id="parts">
               <Panel className="flex flex-col gap-3">
                 {list.isLoading ? <Skeleton className="h-96" /> : <>
-                  <BodyMap systems={list.data!.systems} current={current} onPick={pick} />
+                  <BodyMap systems={list.data!.systems} current={current} onPick={pick} numbered />
                   <ul className="grid grid-cols-1 gap-1 min-[420px]:grid-cols-2 lg:grid-cols-1" aria-label="Body parts">
-                    {list.data!.systems.map((s) => (
+                    {list.data!.systems.map((s, i) => (
                       <li key={s.id}><button type="button" aria-pressed={s.id === current} onClick={() => pick(s.id)}
-                        className={cn("min-h-11 w-full rounded-lg border px-3 py-2 text-left text-sm font-medium hover:border-primary/50",
-                          s.id === current ? "border-primary bg-accent text-accent-foreground" : "border-transparent")}>{s.name}</button></li>))}
+                        className={cn("flex min-h-11 w-full items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm font-medium hover:border-primary/50",
+                          s.id === current ? "border-primary bg-accent font-bold text-accent-foreground" : "border-transparent")}>
+                        <span aria-hidden="true" className="w-5 shrink-0 tabular-nums">{i + 1}.</span><span className="min-w-0 flex-1">{s.name}</span>
+                        {s.id === current && <Check className="size-4 shrink-0" aria-hidden="true" />}</button></li>))}
                   </ul></>}
               </Panel>
             </Section>

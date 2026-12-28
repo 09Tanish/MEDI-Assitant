@@ -46,6 +46,10 @@ export const ui = {
   "state.loading": "Loading", "state.empty": "Nothing here yet", "state.error": "Could not be loaded", "state.offline": "No connection",
   "disclosure.details": "Details", "value.name": "Details of {name}", "value.date": "Sample date", "value.source": "Source",
   "value.confirmation": "Confirmation",
+  "body.places.title": "Parts on the drawing",
+  "body.places.hint": "Choose a number on the drawing or a name in the list. Arrow keys move between them; Escape closes.",
+  "body.places.drawing": "Numbered places on the drawing", "body.places.list": "Numbered parts", "body.places.close": "Close",
+  "body.places.noDrawing": "The drawing is not available. The numbered list still works.",
 }
 export const medical = {
   "health.bucket.within": "Within the printed range", "health.bucket.within.short": "Within range",
@@ -68,4 +72,9 @@ export const medical = {
   "health.range.unusable": "The printed range cannot be drawn: {range}",
   "health.range.notNumber": "No marker is drawn: the result is not a number.",
   "health.value.confirmed": "Confirmed by you", "health.value.unconfirmed": "Not confirmed yet",
+  "body.places.unchecked": "The places and names on this drawing have not been checked by an anatomist.",
+  "body.places.none": "No explanation is stored for this part yet.",
+  "body.places.noSource": "No reviewed source is available for this yet, so nothing is shown.",
+  "body.places.sourceUnreviewed": "Not yet reviewed by a clinician for PreventVital.",
+  "body.places.notDelivered": "Numbered places on a drawing are not shown, because none has been reviewed.",
 }
