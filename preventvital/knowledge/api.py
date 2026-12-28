@@ -23,7 +23,8 @@ from flask import current_app, jsonify, request
 from sqlalchemy import func, select
 from werkzeug.exceptions import RequestEntityTooLarge
 
-from ..api import bp, client_ip, rate_limit
+from ..api import TOO_MANY_QUESTIONS, bp, client_ip, rate_limit
+from ..assurance import display
 from ..assurance import dual_review
 from . import content_policy
 from ..consent.service import has_consent
@@ -35,7 +36,7 @@ from ..core.paging import Page
 from ..core.models import ROLE_ADMIN, ROLE_CLINICIAN
 from . import answer, unanswered
 from .documents import DocumentError, load_document
-from .models import MEDIBOT_PREFIX, KnowledgeChunk, KnowledgeDocument, own_library
+from .models import MEDIBOT_PREFIX, KnowledgeChunk, KnowledgeDocument, KnowledgeSource, own_library
 from .retrieval import MODES
 from .service import KnowledgeError, get_service
 from .vectorstore import VectorStoreUnavailable
@@ -110,9 +111,15 @@ def source_json(d: KnowledgeDocument, *, admin: bool = False) -> dict:
 
 
 # ------------------------------------------------------------------ public
+@display.on_sources
+def _source_register(s):
+    """For the review list (UX-10): the real title and the source of an item."""
+    return s.scalars(select(KnowledgeSource))
+
+
 @bp.post("/knowledge/ask")
 def knowledge_ask():
-    rate_limit("knowledge_ask", client_ip())
+    rate_limit("knowledge_ask", client_ip(), TOO_MANY_QUESTIONS)
     data = json_body({"question", "mode", "category"}, {"question"})
     question = data.get("question")
     if not isinstance(question, str) or not question.strip():

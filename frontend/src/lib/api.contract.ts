@@ -21,6 +21,7 @@ import type { Detail, Systems } from "@/pages/BodyPage"
 import type { CareItem } from "@/pages/CarePlanPage"
 import type { Catalogue, Goal, Vital } from "@/pages/HealthProfilePage"
 import type { Le8 } from "@/pages/HeartPage"
+import type { Invitation, Pilot } from "@/pages/InvitationsPage"
 import type { Obj } from "@/pages/KnowledgeAdminPage"
 import type { Chunk, Health, KAnswer, Topic as Topic_, Topics } from "@/pages/KnowledgePage"
 import type { Processing } from "@/pages/LabsPage"
@@ -31,6 +32,7 @@ import type { Corpus, Coverage, Evaluation, Overview, Release, VitaStatus } from
 import type { Item, ItemSummary } from "@/pages/ReviewPage"
 import type { Risks } from "@/pages/RisksPage"
 import type { MyConsents } from "@/pages/SettingsPage"
+import type { Functions, Suspension } from "@/pages/SuspensionPage"
 import type { History, Score } from "@/pages/VitalScorePage"
 import type { Workspace } from "@/pages/WorkspacePage"
 
@@ -51,18 +53,19 @@ type Flat<T> = T extends Array<infer U> ? Flat<U>[] : [T] extends [object | null
 
 export function check() {
   page<DocIntel>(answer("GET /api/v1/admin/assurance/document-intelligence"))
+  page<{ total?: number }>(answer("GET /api/v1/admin/assurance/incidents"))
   page<Overview>(answer("GET /api/v1/admin/assurance/research-overview"))
   page<{ items: ItemSummary[] }>(answer("GET /api/v1/admin/assurance/review-items"))
-  page<{ items: { consensus: { state: string } }[] }>(answer("GET /api/v1/admin/assurance/review-items"))
   page<{ item: Item }>(answer("GET /api/v1/admin/assurance/review-items/{item_id}"))
+  page<{ items: number; by_state: Record<string, number> }>(answer("GET /api/v1/admin/assurance/review-queue"))
   page<Workspace>(answer("GET /api/v1/admin/experience/workspace"))
   page<{ claims: Obj[] }>(answer("GET /api/v1/admin/knowledge/claims"))
   page<Corpus>(answer("GET /api/v1/admin/knowledge/corpus"))
   page<Obj & { health: Obj; sources_total: number; corpus_files: number }>(answer("GET /api/v1/admin/knowledge/corpus"))
   page<Coverage>(answer("GET /api/v1/admin/knowledge/coverage"))
   page<{ profile_counts: Record<string, { complete: number; partial: number; missing: number }> }>(answer("GET /api/v1/admin/knowledge/coverage"))
-  page<{ count: number }>(answer("GET /api/v1/admin/knowledge/documents"))
   page<{ count: number; documents: Obj[] }>(answer("GET /api/v1/admin/knowledge/documents"))
+  page<{ total?: number }>(answer("GET /api/v1/admin/knowledge/documents"))
   page<{ count: number; note?: string; duplicate_groups: { text_sha: string; chunks: { doc_key: string; section?: string }[] }[] }>(answer("GET /api/v1/admin/knowledge/duplicates"))
   page<{ errors: Obj[] }>(answer("GET /api/v1/admin/knowledge/errors"))
   page<Evaluation>(answer("GET /api/v1/admin/knowledge/evaluation"))
@@ -72,7 +75,11 @@ export function check() {
   page<{ blocked_or_failed_sources: Obj[]; requested_not_acquired?: unknown; least_covered_conditions?: { name: string
       counts: { complete: number; partial: number; missing: number } }[] }>(answer("GET /api/v1/admin/knowledge/gaps"))
   page<{ sources: Obj[] }>(answer("GET /api/v1/admin/knowledge/register"))
+  page<Pilot>(answer("GET /api/v1/admin/pilot"))
+  page<{ invitations: Invitation[]; total?: number }>(answer("GET /api/v1/admin/pilot/invitations"))
+  page<Suspension>(answer("GET /api/v1/admin/service/suspension"))
   page<Dashboard>(answer("GET /api/v1/assurance/dashboard"))
+  page<Functions>(answer("GET /api/v1/assurance/release-status"))
   page<Release>(answer("GET /api/v1/assurance/release-status"))
   page<{ csrf_token: string }>(answer("GET /api/v1/auth/csrf"))
   page<Me>(answer("GET /api/v1/auth/me"))
@@ -143,6 +150,8 @@ export function check() {
   page<ToolReadiness>(answer("GET /api/v1/vital-score/readiness"))
   page<{ result: unknown }>(answer("POST /api/v1/admin/knowledge/corpus/import"))
   page<{ note: string; source_id: string }>(answer("POST /api/v1/admin/knowledge/source-candidates"))
+  page<{ invitation: { code: string; study_number: string; expires_at: string } }>(answer("POST /api/v1/admin/pilot/invitations"))
+  page<Suspension>(answer("POST /api/v1/admin/service/suspension"))
   page<{ note: string; emergency?: SafetyResponse }>(answer("POST /api/v1/assurance/incidents"))
   page<{ second_factor_needed: boolean }>(answer("POST /api/v1/auth/password/reset"))
   page<{ recovery_codes: string[] }>(answer("POST /api/v1/auth/second-factor/recovery-codes"))

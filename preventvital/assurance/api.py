@@ -51,7 +51,7 @@ from ..core.db import get_session, transaction
 from ..core.errors import ApiError, json_body
 from ..core.paging import Page
 from ..core.models import ROLE_ADMIN, ROLE_CLINICIAN
-from . import dashboard, dual_review
+from . import dashboard, display, dual_review
 from . import registry as reg
 from . import service
 from .gates import capability_status, record_decision
@@ -97,7 +97,7 @@ def assurance_release_status():
         st = capability_status(s, cid, cfg=_cfg())
         for g in st["gates"]:
             g.pop("decision", None)
-        out.append(st)
+        out.append(st | {"application": reg.get().application_of(cid)})
     s.rollback()
     return jsonify({"environment": _cfg()["ENV_NAME"], "capabilities": out,
                     "note": "Passing automated tests never passes a gate. Capabilities under runtime release gates "
@@ -268,7 +268,9 @@ def admin_review_item(item_id: str):
     item = s.get(ReviewItem, item_id)
     if item is None:
         raise ApiError(404, "not_found", "Not found.")
-    out = service.item_json(item, service.decisions(s, item_id), full=True, viewer=require_user().id)
+    viewer = require_user().id
+    out = service.item_json(item, service.decisions(s, item_id), full=True, viewer=viewer)
+    out |= display.describe(s, [item], viewer)[item.id]
     s.rollback()
     return jsonify({"item": out})
 

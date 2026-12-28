@@ -4,9 +4,13 @@ import { useQuery } from "@tanstack/react-query"
 import { AppShell } from "@/components/shell/AppShell"
 import { ErrorState, Page, PageHeader, Panel, Section } from "@/components/page"
 import { ToneNote } from "@/components/health/status"
+import { Disclosure } from "@/components/health"
+import { DataTable, EmergencyTable, LabTable, NotProven, type Dashboard } from "@/components/evidence"
 import { Skeleton } from "@/components/ui/skeleton"
+import type { Functions, Suspension } from "@/pages/SuspensionPage"
 import { api } from "@/lib/api"
 import type { User } from "@/lib/types"
+import { cn } from "@/lib/utils"
 
 type Json = string | number | boolean | null | undefined | Json[] | { [k: string]: Json }
 export interface Workspace {
@@ -36,30 +40,60 @@ function Facts({ v, depth = 0 }: { v: Json; depth?: number }) {
   )
 }
 
-function Cards({ d }: { d: Record<string, Json> }) {
-  return <div className="grid gap-4 md:grid-cols-2">{Object.entries(d).filter(([k]) => k !== "note").map(([k, v]) => (
-    <Panel key={k} className="text-sm"><h3 className="mb-2 font-semibold">{words(k)}</h3><Facts v={v} /></Panel>))}</div>
+function Cards({ d, skip }: { d: Record<string, Json>; skip: string[] }) {
+  return <div className="grid gap-4 md:grid-cols-2">{Object.entries(d).filter(([k]) => !skip.includes(k)).map(([k, v]) => (
+    <Panel key={k} className="text-sm"><h3 className="mb-2 font-semibold">{CARD_TITLES[k] ?? words(k)}</h3><Facts v={v} /></Panel>))}</div>
+}
+const CARD_TITLES: Record<string, string> = { evidence_documents: "Library documents", data_quality_groups: "Data quality questions",
+  extraction: "Report reading" }
+const link = "inline-flex min-h-11 items-center text-primary underline"
+
+/** What waits for a person, said in words, before any count. */
+function Waiting({ d, incidents, functions, stop }: { d: Workspace; incidents?: number; functions?: Functions; stop?: Suspension }) {
+  const by = (d.operational.review_queue as { by_state?: Record<string, number> } | undefined)?.by_state ?? {}
+  const open = (by.pending ?? 0) + (by.assigned ?? 0) + (by.under_review ?? 0)
+  const locked = functions?.capabilities.filter((c) => !c.all_passed) ?? []
+  return (
+    <div className="grid gap-3 md:grid-cols-3">
+      <Panel><h3 className="font-semibold">Open reviews</h3>
+        <p className="mt-1 text-sm">{open ? `${open} items wait for review.` : "No item waits for review."}</p>
+        <a className={link} href="/review">Open the review queue</a></Panel>
+      <Panel><h3 className="font-semibold">Incidents</h3>
+        <p className="mt-1 text-sm">{incidents === undefined ? "Only administrators see incident reports."
+          : incidents ? `${incidents} new incident reports wait to be sorted.` : "No new incident report."}</p>
+        <a className={link} href="/validation">Report a safety concern</a></Panel>
+      <Panel><h3 className="font-semibold">Locks</h3>
+        <p className="mt-1 text-sm">{!stop ? "The state of the emergency stop is not known." : stop.suspended
+          ? "The service or a part of it is switched off." : "Nothing is switched off by the emergency stop."}</p>
+        <p className="text-sm">{!functions ? "The release state is not known." : `${locked.length} of ${functions.capabilities.length} functions have not passed their release gates and are closed in production.`}</p>
+        {!!locked.length && <Disclosure label="Which functions">
+          <ul className="list-disc pl-5 text-sm">{locked.map((c) => <li key={c.capability}>{c.name}</li>)}</ul></Disclosure>}
+        <a className={link} href="/suspension">Open the emergency stop</a></Panel>
+    </div>
+  )
 }
 
-export function WorkspaceView({ d }: { d: Workspace }) {
+export function WorkspaceView({ d, incidents, functions, stop }: { d: Workspace; incidents?: number; functions?: Functions; stop?: Suspension }) {
+  const results = d.evaluation as unknown as Partial<Dashboard>
   return (
     <div className="flex flex-col gap-8">
-      <Section title="Work waiting" id="work" description={d.operational.note}><Cards d={d.operational} />
-        <p className="flex flex-wrap gap-4 text-sm"><a className="inline-flex min-h-11 items-center text-primary underline" href="/review">Open the review queue</a>
-          <a className="inline-flex min-h-11 items-center text-primary underline" href="/knowledge/admin">Open evidence review</a></p></Section>
-      <Section title="Recorded test results" id="evaluation" description={d.evaluation.note}><Cards d={d.evaluation} />
-        <p><a className="inline-flex min-h-11 items-center text-sm text-primary underline" href="/validation">Open validation status</a></p></Section>
-      <Section title="Heart-risk methods" id="cardio" description={`${d.cardio_methods.registered} registered, ${d.cardio_methods.approved} approved.`}>
-        <Panel><ul className="flex flex-col divide-y text-sm">{d.cardio_methods.methods.map((m) => <li key={m.model_id} className="flex flex-wrap justify-between gap-2 py-2">
-          <span>{m.name}</span><span className="text-muted-foreground">{m.approved ? "Approved" : "Not approved"} · {words(m.implementation)}</span></li>)}</ul></Panel></Section>
-      <Section title="Illustrations" id="illustrations"><Panel className="text-sm"><Facts v={d.illustrations} /></Panel></Section>
-      <Section title="Open weaknesses and hazards" id="weaknesses" description={`${d.safety.open} of ${d.safety.hazards} hazards are open.`}>
-        {!d.weaknesses ? <p className="text-sm">The weakness register is not available.</p> : (
-          <div className="overflow-x-auto rounded-xl border" tabIndex={0} role="region" aria-label="Weakness register"><table className="w-full min-w-[40rem] text-left text-sm">
-            <caption className="sr-only">Weakness register</caption>
-            <thead className="bg-muted/60 text-xs text-muted-foreground"><tr>{["Id", "Weakness", "Severity", "Status", "Phase"].map((h) => <th key={h} scope="col" className="px-3 py-2">{h}</th>)}</tr></thead>
-            <tbody>{d.weaknesses.items.map((w) => <tr key={w.id} className="border-t"><th scope="row" className="px-3 py-2">{w.id}</th><td className="px-3 py-2">{w.title}</td>
-              <td className="px-3 py-2">{w.severity}</td><td className="px-3 py-2">{words(w.status)}</td><td className="px-3 py-2">{w.phases.join(", ") || "Not assigned"}</td></tr>)}</tbody></table></div>)}
+      <Section title="Work waiting" id="work" description={d.operational.note}>
+        <Waiting d={d} incidents={incidents} functions={functions} stop={stop} />
+        <Disclosure label="All counts"><Cards d={d.operational} skip={["note"]} /></Disclosure>
+        <p><a className={cn(link, "text-sm")} href="/knowledge/admin">Open evidence review</a></p></Section>
+      <Section title="Test results and their limits" id="evaluation">
+        <NotProven><p>{d.evaluation.note}</p><p>The sets were not labelled by clinicians, and no study with patients or users has been done.</p></NotProven>
+        {results.emergency && <><h3 className="font-semibold">Emergency detection</h3><EmergencyTable d={results as Dashboard} /></>}
+        {results.lab_extraction && <><h3 className="font-semibold">Reading of laboratory reports</h3><LabTable d={results as Dashboard} /></>}
+        <p><a className={cn(link, "text-sm")} href="/validation">Open validation status</a></p></Section>
+      <Section title="Registers" id="registers" description={`${d.safety.open} of ${d.safety.hazards} hazards are open. ${d.cardio_methods.approved} of ${d.cardio_methods.registered} heart-risk methods are approved.`}>
+        <Disclosure label="Heart-risk methods"><ul className="flex flex-col divide-y text-sm">{d.cardio_methods.methods.map((m) => <li key={m.model_id} className="flex flex-wrap justify-between gap-2 py-2">
+          <span>{m.name}</span><span className="text-muted-foreground">{m.approved ? "Approved" : "Not approved"} · {words(m.implementation)}</span></li>)}</ul></Disclosure>
+        <Disclosure label="Drawings"><div className="text-sm"><Facts v={d.illustrations} /></div></Disclosure>
+        <Disclosure label="Known weaknesses">
+          {!d.weaknesses ? <p className="text-sm">The weakness register is not available.</p> : <DataTable caption="Weakness register"
+            head={["Id", "Weakness", "Severity", "Status"]} rows={d.weaknesses.items.map((w) => [w.id, w.title, w.severity, words(w.status)])} />}
+        </Disclosure>
       </Section>
     </div>
   )
@@ -68,14 +102,16 @@ export function WorkspaceView({ d }: { d: Workspace }) {
 export function WorkspacePage({ user }: { user: User }) {
   const staff = user.roles.some((r) => r === "clinician" || r === "admin")
   const q = useQuery({ queryKey: ["workspace"], enabled: staff, queryFn: ({ signal }) => api<Workspace>("GET", "/admin/experience/workspace", undefined, signal) })
+  const incidents = useQuery({ queryKey: ["workspace", "incidents"], enabled: user.roles.includes("admin"),
+    queryFn: () => api<{ total?: number }>("GET", "/admin/assurance/incidents?status=new&page=1&per_page=1") })
+  const functions = useQuery({ queryKey: ["release-status"], enabled: staff, queryFn: () => api<Functions>("GET", "/assurance/release-status") })
+  const stop = useQuery({ queryKey: ["suspension"], enabled: staff, queryFn: () => api<Suspension>("GET", "/admin/service/suspension") })
   return (
     <AppShell current="workspace" title="Staff Workspace" user={user}>
       <Page wide>
-        <PageHeader eyebrow="Clinical assurance" title="Staff Workspace" description="Review work, recorded evaluations and safety status in one place." />
+        <PageHeader eyebrow="Clinical assurance" title="Staff Workspace" description="What waits for a person, what is locked, and what has been tested." />
         {!staff ? <ToneNote tone="missing" title="For clinicians and administrators">Your account does not have access to this page.</ToneNote> : <>
-          <ToneNote tone="info" title="Test results are not patient outcomes">Recorded evaluations use synthetic or developer-written material. They are kept
-            separate from the live counts.</ToneNote>
-          {q.isLoading ? <Skeleton className="h-96" /> : q.isError ? <ErrorState error={q.error} what="The workspace" /> : <WorkspaceView d={q.data!} />}</>}
+          {q.isLoading ? <Skeleton className="h-96" /> : q.isError ? <ErrorState error={q.error} what="The workspace" /> : <WorkspaceView d={q.data!} incidents={incidents.data?.total} functions={functions.data} stop={stop.data} />}</>}
       </Page>
     </AppShell>
   )

@@ -4813,22 +4813,79 @@
              "version": {
               "type": "integer"
              },
-             "display_title": {
-              "type": "string"
-             },
              "workflow_state": {
               "type": "string"
              },
-             "topic": {
-              "type": [
-               "string",
-               "null"
+             "heading": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "mine": {
+              "type": "object",
+              "properties": {
+               "assigned": {
+                "type": "boolean"
+               },
+               "decided": {
+                "type": "boolean"
+               }
+              },
+              "required": [
+               "assigned",
+               "decided"
               ]
              },
-             "urgent": {
-              "type": "boolean"
+             "source": {
+              "type": [
+               "null",
+               "object"
+              ],
+              "properties": {
+               "guideline_version": {
+                "type": "null"
+               },
+               "license": {
+                "type": "null"
+               },
+               "organization": {
+                "type": "string"
+               },
+               "publication_date": {
+                "type": "null"
+               },
+               "retrieval_date": {
+                "type": "null"
+               },
+               "source_id": {
+                "type": "string"
+               },
+               "title": {
+                "type": "string"
+               },
+               "url": {
+                "type": "null"
+               }
+              },
+              "required": [
+               "guideline_version",
+               "license",
+               "organization",
+               "publication_date",
+               "retrieval_date",
+               "source_id",
+               "title",
+               "url"
+              ]
              },
-             "assigned_to_me": {
+             "topics": {
+              "type": "array",
+              "items": {
+               "type": "string"
+              }
+             },
+             "urgent": {
               "type": "boolean"
              }
             },
@@ -4837,12 +4894,18 @@
              "consensus",
              "content_checksum",
              "created_at",
+             "heading",
              "id",
              "item_type",
+             "kind",
+             "mine",
              "ref",
              "required_reviewers",
+             "source",
              "status",
              "title",
+             "topics",
+             "urgent",
              "version"
             ]
            }
@@ -5016,6 +5079,21 @@
               },
               "text": {
                "type": "string"
+              },
+              "ref": {
+               "type": "string"
+              },
+              "task_id": {
+               "type": "string"
+              },
+              "task_type": {
+               "type": "string"
+              },
+              "title": {
+               "type": "string"
+              },
+              "emergency_term": {
+               "type": "boolean"
               }
              }
             },
@@ -5191,6 +5269,21 @@
                "items": {
                 "type": "string"
                }
+              },
+              "ref": {
+               "type": "string"
+              },
+              "task_id": {
+               "type": "string"
+              },
+              "task_type": {
+               "type": "string"
+              },
+              "title": {
+               "type": "string"
+              },
+              "emergency_term": {
+               "type": "boolean"
               }
              },
              "required": [
@@ -5274,6 +5367,78 @@
             },
             "version": {
              "type": "integer"
+            },
+            "heading": {
+             "type": "string"
+            },
+            "kind": {
+             "type": "string"
+            },
+            "mine": {
+             "type": "object",
+             "properties": {
+              "assigned": {
+               "type": "boolean"
+              },
+              "decided": {
+               "type": "boolean"
+              }
+             },
+             "required": [
+              "assigned",
+              "decided"
+             ]
+            },
+            "source": {
+             "type": [
+              "null",
+              "object"
+             ],
+             "properties": {
+              "guideline_version": {
+               "type": "null"
+              },
+              "license": {
+               "type": "null"
+              },
+              "organization": {
+               "type": "string"
+              },
+              "publication_date": {
+               "type": "null"
+              },
+              "retrieval_date": {
+               "type": "null"
+              },
+              "source_id": {
+               "type": "string"
+              },
+              "title": {
+               "type": "string"
+              },
+              "url": {
+               "type": "null"
+              }
+             },
+             "required": [
+              "guideline_version",
+              "license",
+              "organization",
+              "publication_date",
+              "retrieval_date",
+              "source_id",
+              "title",
+              "url"
+             ]
+            },
+            "topics": {
+             "type": "array",
+             "items": {
+              "type": "string"
+             }
+            },
+            "urgent": {
+             "type": "boolean"
             }
            },
            "required": [
@@ -5284,12 +5449,18 @@
             "created_at",
             "decisions",
             "decisions_hidden",
+            "heading",
             "id",
             "item_type",
+            "kind",
+            "mine",
             "ref",
             "required_reviewers",
+            "source",
             "status",
             "title",
+            "topics",
+            "urgent",
             "version"
            ]
           }
@@ -23868,6 +24039,78 @@
    }
   },
   "/api/v1/admin/pilot/invitations": {
+   "get": {
+    "operationId": "get_admin_pilot_invitations",
+    "summary": "Admin pilot invitations.",
+    "x-access": {
+     "signed_in": true,
+     "roles": [
+      "ROLE_ADMIN, ROLE_CLINICIAN"
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "invitations": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "created_at": {
+              "type": "string"
+             },
+             "expires_at": {
+              "type": "string"
+             },
+             "id": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "study_number": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "created_at",
+             "expires_at",
+             "id",
+             "state",
+             "study_number"
+            ]
+           }
+          },
+          "page": {
+           "type": "integer"
+          },
+          "per_page": {
+           "type": "integer"
+          },
+          "total": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "invitations"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   },
    "post": {
     "operationId": "post_admin_pilot_invite",
     "summary": "Admin pilot invite.",
@@ -29678,7 +29921,10 @@
            "type": "boolean"
           },
           "last": {
-           "type": "object",
+           "type": [
+            "object",
+            "null"
+           ],
            "properties": {
             "action": {
              "type": "string"
@@ -29706,12 +29952,62 @@
           },
           "suspended": {
            "type": "boolean"
+          },
+          "history": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "action": {
+              "type": "string"
+             },
+             "actor_email": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "application": {
+              "type": "string"
+             },
+             "at": {
+              "type": "string"
+             },
+             "reason": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "action",
+             "actor_email",
+             "application",
+             "at",
+             "reason"
+            ]
+           }
+          },
+          "names": {
+           "type": "object",
+           "properties": {
+            "medibot": {
+             "type": "string"
+            },
+            "preventvital": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "medibot",
+            "preventvital"
+           ]
           }
          },
          "required": [
           "applications",
           "by_server_setting",
+          "history",
           "last",
+          "names",
           "suspended"
          ]
         }
@@ -29782,7 +30078,10 @@
            "type": "boolean"
           },
           "last": {
-           "type": "object",
+           "type": [
+            "object",
+            "null"
+           ],
            "properties": {
             "action": {
              "type": "string"
@@ -29810,12 +30109,62 @@
           },
           "suspended": {
            "type": "boolean"
+          },
+          "history": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "action": {
+              "type": "string"
+             },
+             "actor_email": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "application": {
+              "type": "string"
+             },
+             "at": {
+              "type": "string"
+             },
+             "reason": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "action",
+             "actor_email",
+             "application",
+             "at",
+             "reason"
+            ]
+           }
+          },
+          "names": {
+           "type": "object",
+           "properties": {
+            "medibot": {
+             "type": "string"
+            },
+            "preventvital": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "medibot",
+            "preventvital"
+           ]
           }
          },
          "required": [
           "applications",
           "by_server_setting",
+          "history",
           "last",
+          "names",
           "suspended"
          ]
         }
@@ -32543,6 +32892,12 @@
              },
              "name": {
               "type": "string"
+             },
+             "application": {
+              "type": [
+               "string",
+               "null"
+              ]
              }
             },
             "required": [

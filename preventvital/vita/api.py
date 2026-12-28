@@ -23,7 +23,7 @@ import logging
 
 from flask import current_app, jsonify
 
-from ..api import bp, rate_limit
+from ..api import TOO_MANY_QUESTIONS, bp, rate_limit
 from ..knowledge.content_policy import stored_vita_messages
 from ..consent import service as consent
 from ..core import audit
@@ -46,7 +46,7 @@ def _cfg() -> dict:
 
 def _user():
     user = require_user()
-    rate_limit("vita", user.id)
+    rate_limit("vita", user.id, TOO_MANY_QUESTIONS)
     return user
 
 

@@ -4,7 +4,7 @@ import * as React from "react"
 import { useMutation, useQuery } from "@tanstack/react-query"
 import { AppShell } from "@/components/shell/AppShell"
 import { ErrorState, Page, PageHeader, Panel, Section } from "@/components/page"
-import { ClaimsTable, DataTable, EmergencyTable, LabTable, StatusLevelsTable, human, type Dashboard } from "@/components/evidence"
+import { ClaimsTable, DataTable, EmergencyTable, LabTable, NotProven, StatusLevelsTable, human, type Dashboard } from "@/components/evidence"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -58,7 +58,8 @@ export function ValidationPage({ user }: { user: User | null }) {
         <PageHeader eyebrow="Assurance" title="Validation status" description="What has been measured, on which test sets, and
           what has not. Engineering measurements are not clinical validation." />
         {q.isLoading ? <Skeleton className="h-96" /> : q.isError ? <ErrorState error={q.error} what="The validation dashboard" /> : d && <>
-          <p role="note" className="rounded-xl border border-status-info/30 bg-status-info-soft p-3 text-sm">{d.disclaimer}</p>
+          <NotProven><p>No figure on this page is clinical validation. The test sets were written and labelled by the developers,
+            not by clinicians, and no study with patients or users has been done.</p><p>{d.disclaimer}</p></NotProven>
           <Section title="Capability status" description="A capability is authorised only when all its release gates pass.">
             <StatusLevelsTable d={d} /></Section>
           <Section title="Emergency detection" description="Developer-authored and developer-labelled messages; not

@@ -77,6 +77,8 @@ def _register_pages(app: Flask) -> None:
         # Phase 22
         "/body": ("body", "My Body"), "/heart": ("heart", "Heart Health"), "/care-plan": ("care-plan", "Care Plan"),
         "/workspace": ("workspace", "Staff Workspace"),
+        # UX-10: staff pages; every call behind them checks the role.
+        "/suspension": ("suspension", "Emergency Stop"), "/invitations": ("invitations", "Invitations"),
         # Audit package 2: account recovery and creation. The links in account mail lead to the last two.
         "/account/forgot-password": ("forgot-password", "Forgot Password"),
         "/account/create": ("create-account", "Create Account"),

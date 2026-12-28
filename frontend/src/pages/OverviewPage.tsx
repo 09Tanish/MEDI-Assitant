@@ -203,6 +203,11 @@ export function OverviewPage({ user }: { user: User }) {
   return (
     <AppShell current="overview" title="Home" user={user}>
       <Page>
+        {user.roles.some((r) => r === "clinician" || r === "admin") && <nav aria-label="Staff work" className="flex flex-wrap items-center gap-x-4 rounded-2xl border-2 bg-card px-4 py-2 text-sm">
+          <span className="font-semibold">Your staff work</span>
+          <a className="inline-flex min-h-11 items-center text-primary underline" href="/workspace">Staff Workspace</a>
+          <a className="inline-flex min-h-11 items-center text-primary underline" href="/review">Clinical Review</a>
+          <span className="text-muted-foreground">Below are your own patient pages.</span></nav>}
         <PageHeader title="Your health records" description="Only what you uploaded, confirmed or recorded. PreventVital does not diagnose."
           actions={<>
             <Button asChild className="min-h-11"><a href="/labs"><Upload aria-hidden="true" />Upload a report</a></Button>
