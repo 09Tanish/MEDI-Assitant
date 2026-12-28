@@ -29,7 +29,8 @@ Roles T01 to T11 are work assignments of an AI system, no people. One coordinato
 | UX-07 | T05 | Heart Health | UX-04 | running | with UX-08 | this branch |
 | UX-08 | T05 | Care plan, study participation | UX-02 | running | with UX-07 | this branch |
 | UX-09, 11 | T09, T10 | Phone, access, languages | pages | pending | | |
-| UX-12, RES-01 | T10 | Final check, comparison | all | pending | | |
+| RES-01 | T10 | Comparison | – | done before | Section 2 of the plan, #44; repetition with products in hand is external | #44 |
+| UX-12 | T10 | Final check | all | pending | | |
 | E06 | T08, T11 | Open technical findings | – | running | REQ-222; no local data in images, base image fixed; cancelled deletions stay cancelled after a restore | this branch |
 | E07 | T01, T10 | Final regression, handover | all | pending | | |
 
