@@ -4,6 +4,7 @@ Pilot and emergency stop. No pilot is running and none can be started for real p
 GET  /api/v1/pilot/status                              for a signed-in person: mode and own state
 POST /api/v1/pilot/enrolment                           {"answers", "age", "consent", "consent_version"}
 POST /api/v1/pilot/withdrawal                          always possible, at once, without a reason
+GET  /api/v1/admin/pilot/invitations                   clinician or administrator: state and study number, no address
 POST /api/v1/admin/pilot/invitations                   clinician {"email", "screened"}; the code is shown once
 POST /api/v1/admin/pilot/invitations/<id>/revoke       clinician or administrator
 POST /api/v1/admin/pilot/participants/<number>/exclude clinician or administrator {"reason"}
@@ -13,16 +14,19 @@ GET, POST /api/v1/admin/service/suspension             {"action": "suspend" | "r
 from __future__ import annotations
 
 from flask import current_app, jsonify
+from sqlalchemy import select
 
 from ..api import bp, rate_limit
 from ..assurance import suspension
 from ..core import audit
 from ..core.authz import login_required, require_user, roles_required
-from ..core.db import get_session, transaction
+from ..core.db import get_session, transaction, utcnow
 from ..core.errors import ApiError, clean_email, json_body, require_str
-from ..core.models import ROLE_ADMIN, ROLE_CLINICIAN
+from ..assurance.models import ServiceControl
+from ..core.models import ROLE_ADMIN, ROLE_CLINICIAN, User
+from ..core.paging import Page
 from . import service
-from .models import PilotParticipant
+from .models import PilotInvitation, PilotParticipant
 
 AFTER = ("You left the pilot. Its functions are closed for you from now on. Your account and data are still there: you can see, "
          "export or delete them on the Settings page. " + service.HELP)
@@ -33,6 +37,28 @@ def _cfg() -> dict:
 
 
 EXCLUSION_REASONS = ("not_eligible", "safety", "study_ended", "other")      # a code: no health information in the audit log
+
+
+NAMES = {"preventvital": "PreventVital", "medibot": "MediBot"}      # sent to the staff page that stops both
+HISTORY = 20
+
+
+def _state(s) -> dict:
+    """The stop as the staff page shows it (UX-10): the state, the names, and who did what, when and why."""
+    rows = s.scalars(select(ServiceControl).order_by(ServiceControl.seq.desc()).limit(HISTORY)).all()
+    who = {u.id: u.email for u in s.scalars(select(User).where(User.id.in_({r.actor_user_id for r in rows})))}
+    return suspension.status(s, _cfg()) | {"names": NAMES, "history": [
+        {"action": r.action, "application": r.application, "reason": r.reason, "actor_email": who.get(r.actor_user_id),
+         "at": r.created_at.isoformat()} for r in rows]}
+
+
+def _invitations(s) -> list[dict]:
+    """Newest first, without anything that leads to a person: no address, no digest of it and no account."""
+    now = utcnow()
+    return [{"id": r.id, "study_number": r.study_number, "created_at": r.created_at.isoformat(),
+             "expires_at": r.expires_at.isoformat(), "state": "used" if r.used_at else "revoked" if r.revoked_at
+             else "open" if r.expires_at > now else "expired"}
+            for r in s.scalars(select(PilotInvitation).order_by(PilotInvitation.created_at.desc(), PilotInvitation.id))]
 
 
 def _reason(data: dict) -> str:
@@ -90,6 +116,15 @@ def admin_pilot():
     return jsonify(out)
 
 
+@bp.get("/admin/pilot/invitations")
+@roles_required(ROLE_ADMIN, ROLE_CLINICIAN)
+def admin_pilot_invitations():
+    page, s = Page.asked_for(), get_session()
+    out = list(page.cut(_invitations(s)))
+    s.rollback()
+    return jsonify({"invitations": out, **page.info()})
+
+
 @bp.post("/admin/pilot/invitations")
 @roles_required(ROLE_CLINICIAN)
 def admin_pilot_invite():
@@ -131,7 +166,7 @@ def admin_pilot_exclude(study_number: str):
 @roles_required(ROLE_ADMIN, ROLE_CLINICIAN)
 def service_suspension():
     s = get_session()
-    out = suspension.status(s, _cfg())
+    out = _state(s)
     s.rollback()
     return jsonify(out)
 
@@ -145,7 +180,7 @@ def change_service_suspension():
     try:
         with transaction() as s:
             suspension.change(s, user, data["action"], reason, data.get("application", "both"))
-            out = suspension.status(s, _cfg())
+            out = _state(s)
     except ApiError as exc:
         audit.record("service.suspension", "denied", actor_user_id=user.id, details={"error_code": exc.code})
         raise

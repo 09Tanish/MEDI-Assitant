@@ -946,6 +946,24 @@ export interface Answers {
       status: string
       title: string
       version: number
+      heading: string
+      kind: string
+      mine: {
+        assigned: boolean
+        decided: boolean
+      }
+      source: null | {
+        guideline_version: null
+        license: null
+        organization: string
+        publication_date: null
+        retrieval_date: null
+        source_id: string
+        title: string
+        url: null
+      }
+      topics: Array<string>
+      urgent: boolean
     }>
     page?: number
     per_page?: number
@@ -971,6 +989,11 @@ export interface Answers {
       content: {
         steps?: Array<string>
         text?: string
+        ref?: string
+        task_id?: string
+        task_type?: string
+        title?: string
+        emergency_term?: boolean
       }
       content_checksum: string
       created_at: string
@@ -1004,6 +1027,11 @@ export interface Answers {
       }
       content: {
         steps: Array<string>
+        ref?: string
+        task_id?: string
+        task_type?: string
+        title?: string
+        emergency_term?: boolean
       }
       content_checksum: string
       created_at: string
@@ -1025,6 +1053,24 @@ export interface Answers {
       status: string
       title: string
       version: number
+      heading: string
+      kind: string
+      mine: {
+        assigned: boolean
+        decided: boolean
+      }
+      source: null | {
+        guideline_version: null
+        license: null
+        organization: string
+        publication_date: null
+        retrieval_date: null
+        source_id: string
+        title: string
+        url: null
+      }
+      topics: Array<string>
+      urgent: boolean
     }
   }
   "POST /api/v1/admin/assurance/review-items/{item_id}/assignments": {
@@ -4886,6 +4932,18 @@ export interface Answers {
     }
     real_participants_possible: boolean
   }
+  "GET /api/v1/admin/pilot/invitations": {
+    invitations: Array<{
+      created_at: string
+      expires_at: string
+      id: string
+      state: string
+      study_number: string
+    }>
+    page?: number
+    per_page?: number
+    total?: number
+  }
   "POST /api/v1/admin/pilot/invitations": {
     invitation: {
       code: string
@@ -6078,8 +6136,19 @@ export interface Answers {
       application: string
       at: string
       reason: string
-    }
+    } | null
     suspended: boolean
+    history: Array<{
+      action: string
+      actor_email: string | null
+      application: string
+      at: string
+      reason: string
+    }>
+    names: {
+      medibot: string
+      preventvital: string
+    }
   }
   "POST /api/v1/admin/service/suspension": {
     applications: {
@@ -6093,8 +6162,19 @@ export interface Answers {
       application: string
       at: string
       reason: string
-    }
+    } | null
     suspended: boolean
+    history: Array<{
+      action: string
+      actor_email: string | null
+      application: string
+      at: string
+      reason: string
+    }>
+    names: {
+      medibot: string
+      preventvital: string
+    }
   }
   "GET /api/v1/admin/users": {
     page: number
@@ -6642,6 +6722,7 @@ export interface Answers {
       }>
       known: boolean
       name: string
+      application?: string | null
     }>
     environment: string
     note: string
