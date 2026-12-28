@@ -63,6 +63,7 @@ Secrets are set in the hosting provider's secret store. **Never commit them, and
 | `PREVENTVITAL_ILLUSTRATION_POLICY` | no | `off` (forced in production: the 9 illustrations are not clinically reviewed) |
 | `PREVENTVITAL_SERVICE_SUSPENDED` | no | Emergency stop at the server: anything but `0` or `no` leaves only emergency help, accounts and own records |
 | `PREVENTVITAL_PILOT_MODE` | no | `off`. Production accepts nothing else; `synthetic` is for tests with invented people |
+| `PREVENTVITAL_PILOT_CONTACT` | no | Whom a participant can contact, one line. Shown to participants only; empty: "No contact is set on this server." |
 | `PREVENTVITAL_UI_TRANSLATION_POLICY` | no | `off` (forced in production: the Hindi and Telugu menu text is a draft without a qualified review) |
 | `PREVENTVITAL_EMERGENCY_MODEL_DIR` | no | `/opt/models/emergency` (set in the image). The image build downloads this 90 MB model from Hugging Face and checks its checksum. Without the model the container does not start, and `/api/ready` answers 503 with `emergency_model_unavailable` if it is lost later. Production cannot switch it off |
 | `PREVENTVITAL_CLINICAL_APPROVAL_MAX_AGE_DAYS` | no | `365` (default). Days until a clinical approval or a release-gate decision expires; 1 to 365, so it can be shortened only. **[CLINICAL] [SPEC]** |
