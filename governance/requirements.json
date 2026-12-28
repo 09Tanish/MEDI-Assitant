@@ -3361,6 +3361,20 @@
    ],
    "status": "implemented_technically_verified",
    "status_note": "RB-1 stays open. Nobody in a crisis has tried it."
+  },
+  {
+   "id": "REQ-225",
+   "source_section": "AI-01, master plan section 7",
+   "requirement": "Everyday wordings of a question about one condition are read as the plain question. The checks for emergencies, refusals and false claims see the original words first.",
+   "implementation": [
+    "preventvital/knowledge/phrasing.py"
+   ],
+   "verification": [
+    "tests/vita/test_remediation.py",
+    "docs/evaluation/VITA_ANSWERS_AI01.md"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Developer's own questions. 38 of 100 direct answers on the last fresh set stays the valid figure."
   }
  ]
 }

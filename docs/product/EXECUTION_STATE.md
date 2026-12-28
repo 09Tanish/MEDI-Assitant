@@ -22,7 +22,7 @@ Roles T01 to T11 are work assignments of an AI system, no people. One coordinato
 | UX-02 | T04 | Home, My Data | UX-01, OPT-01 | pending | | |
 | UX-03 | T04 | Reports | UX-01 | running | | |
 | UX-04 | T04 | Trends, timeline | UX-03 | running | | |
-| AI-01 | T06 | Answers of VITA | F11, AI-03 | pending | | |
+| AI-01 | T06 | Answers of VITA | F11, AI-03 | verified | REQ-225, `VITA_ANSWERS_AI01.md`; outside questions and graders missing | this branch |
 | UX-06 | T06 | VITA display | UX-01, AI-01 | pending | | |
 | AI-02 | T07 | Reading reports | – | pending | | |
 | UX-05 | T05 | Body explorer | UX-01 | pending | | |

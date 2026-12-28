@@ -24,7 +24,7 @@
   "preventvital/knowledge/answer.py": "6547ec6dfbb5f2039f25bc00773bee33931aa70156affda573995cb2e2b3f351",
   "preventvital/knowledge/claim_checks.py": "b715585fd88574e4a1d1db1985d9ff3ce740f587762e0bbd525d9e11ff2c61ac",
   "preventvital/knowledge/passages.py": "0f433d4dab6f78705e90ad7fc9dbd18e78fbcfbe481773af0467d166d2a6f147",
-  "preventvital/knowledge/phrasing.py": "0610822ad76c486b9b94ee02e529ba110e41404de66afa3fd435542b878425a0",
+  "preventvital/knowledge/phrasing.py": "d985a69d0b3ddeb96a678ed17179019eec97953fd073ca30463ff98a79ae26c0",
   "preventvital/local_only.py": "e665a8b03a4f33379dadd78b719fb7e3f9e682c5bb586ef4f199a70e00f12c7c",
   "preventvital/knowledge/llm.py": "8833dffad1cb7f737f2594cd80186fc8e8e7358d85c42e4d25db2ae659874801",
   "preventvital/knowledge/cardiac_arrest.py": "4667b097f473cbbd266efd2e85983fcadf0d010612aac9ad3878624c0e61ebe1",
@@ -85,7 +85,7 @@
   "governance/claims.json": "d02524466873c18b12b894bee8b83b96ba7a7f6b5fb2ae569bfd56bf9cebdd94",
   "governance/hazards.json": "e367d9f1e48107bdd82c96f93e84f32dd04aaa2619f0fea6813e742a772da7c5",
   "governance/datasets.json": "29d975d614de8e35a9d84c1dd4956959ce02f081ef9e5e2cf592c9bb0330af57",
-  "governance/requirements.json": "d5b3ca222e24aeb51c80d64eaf5c62b27d472b1694f187a2dd3b98a34f848372",
+  "governance/requirements.json": "f6477dc5fe8e846cc254220e7629e9689c08aaa5d9b09523bbcd44f4338330ce",
   "evaluation/emergency/independent_v1.manifest.json": "301a783fe62e167ccab069c4a12fb8eea324e870d84a5783839fa279f8ae5cf9",
   "evaluation/emergency/independent_v2.manifest.json": "5551010d7ff2c3eeabc15e471ddc89a208b425da1df4e196c9b15a493643104a",
   "evaluation/claim_verification/manifest.json": "1b7827c0194e4bc07a8929ca3bb66b86b057f359ace980615e5fb3e380a1c325",
@@ -2856,6 +2856,30 @@
     "governance/requirements.json": {
      "previous": "816c3adbbed18fcabd7e545129ed3220ff5700c3d003c73d10833f3ace11d22b",
      "new": "d5b3ca222e24aeb51c80d64eaf5c62b27d472b1694f187a2dd3b98a34f848372"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-062",
+   "date": "2026-12-28",
+   "summary": "AI-01: everyday wordings are read as the plain question",
+   "rationale": "Questions such as 'How is X detected?' were declined or answered with a sentence about something else.",
+   "regression_evidence": [
+    "tests/vita,tests/knowledge"
+   ],
+   "hazards": [
+    "HAZ-040"
+   ],
+   "artifacts": {
+    "preventvital/knowledge/phrasing.py": {
+     "previous": "0610822ad76c486b9b94ee02e529ba110e41404de66afa3fd435542b878425a0",
+     "new": "d985a69d0b3ddeb96a678ed17179019eec97953fd073ca30463ff98a79ae26c0"
+    },
+    "governance/requirements.json": {
+     "previous": "d5b3ca222e24aeb51c80d64eaf5c62b27d472b1694f187a2dd3b98a34f848372",
+     "new": "f6477dc5fe8e846cc254220e7629e9689c08aaa5d9b09523bbcd44f4338330ce"
     }
    },
    "approval_status": "pending_review",

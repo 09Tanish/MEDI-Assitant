@@ -167,3 +167,30 @@ def test_an_unclear_medicine_name_gets_no_answer_and_keeps_the_emergency_banner(
     b = r["blocks"][0]
     assert not r["citations"] and b["abstention"]["reason"] == "medicine_name_unclear" and "quelin" in b["abstention"]["explanation"]
     assert "112" in r["emergency_banner"] and "14416" in r["emergency_banner"]
+
+
+# ------------------------------------------------------------------ AI-01: everyday wordings of one question
+@pytest.mark.parametrize("asked, read", [
+    ("How do people get quellin disease?", "What are the causes of quellin disease?"),
+    ("who gets quellin disease", "What are the risk factors for quellin disease?"),
+    ("Who is at risk of quellin disease?", "What are the risk factors for quellin disease?"),
+    ("How do I know if I have quellin disease?", "What are the symptoms of quellin disease?"),
+    ("Is quellin disease dangerous?", "What are the complications of quellin disease?"),
+    ("How is quellin disease detected?", "How is quellin disease diagnosed?"),
+    ("Which tests are done for quellin disease?", "How is quellin disease diagnosed?"),
+    ("how to avoid getting quellin disease", "How can you prevent quellin disease?"),
+    ("How can quellin disease be controlled?", "How is quellin disease treated?"),
+    ("what should people with quellin disease eat?", "What is the diet for quellin disease?"),
+    ("What happens when you have quellin disease?", "What is quellin disease?"),
+])
+def test_an_everyday_wording_is_read_as_the_plain_question(asked, read):
+    assert plain_question(asked) == read
+
+
+@pytest.mark.parametrize("asked", [
+    "How is my report?", "Is it dangerous?", "Is this serious?", "How do I know if I have to take quellin tablets?", "How to avoid a second heart attack after surgery?",
+    "What happens if I stop my tablets?", "Is my cholesterol dangerous?", "How is quellin disease different from quarrin disease?", "How do people get better?",
+    "Is quellin disease or quarrin disease more dangerous?", "How is the weather?", "how can I control my anger and my sugar?",
+])
+def test_another_question_keeps_its_words(asked):
+    assert plain_question(asked) == asked
