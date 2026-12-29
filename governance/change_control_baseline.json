@@ -30,7 +30,7 @@
   "preventvital/knowledge/cardiac_arrest.py": "4667b097f473cbbd266efd2e85983fcadf0d010612aac9ad3878624c0e61ebe1",
   "preventvital/knowledge/retrieval.py": "477550e17a7d98d0d3fdecb91c656b92e8f4077e466256786792fd3436c6136a",
   "preventvital/knowledge/embeddings.py": "b670105ea1990079a64a8d5e5950269b5e00c7edc13c08ed9b2dd359ee03aa11",
-  "preventvital/config.py": "8b28509059daeb11cf55f3ed19a44ef8e5099d8dd77b4d8ffee67423424fa77b",
+  "preventvital/config.py": "f833ca58fe5dcf0a45ee3adab23246cedd1132d47372ecdd686ddd2c58b144b7",
   "preventvital/server.py": "809fbd17a051239423678fe64799847502480f135b8f1c101f85609e98d3879b",
   "medibot_app.py": "001227577bdc59d5735cbe11844e92af981fb9352d4becfa49a22b45d3b2f92c",
   "medibot_settings.py": "e6bea8276c588d7abb1d3e209e6bcbfbc8368ff9271c35001e9b236839132ea6",
@@ -39,7 +39,7 @@
   "preventvital/labs/parser.py": "22263a2b6eff67aca790241e245cc186d512eaf6819d93e5b01874ab0c30a078",
   "preventvital/labs/normalize.py": "80a0b4cc37da5c31557574571c79ecf59694379f5a18b3a6f8265c1cbf7fb1b9",
   "preventvital/labs/catalogue.py": "356eb1a7325cafd3c05bb24795ec03d972ea8fda644cd50f804df6ed5650b1a5",
-  "preventvital/labs/service.py": "0c18b424306183f14f0340644975635605f99e86c552ee9f138b77bf94f7605d",
+  "preventvital/labs/service.py": "2ecf91716795ade17926e8a0d717bfb369a5087b6e00b746b23f19144353260a",
   "preventvital/interpretation/service.py": "9026f9f3ba7c6e905bb9980608447c69d11bd2259a94c87187d30eb5de71677f",
   "tools/illustrations.py": "5be28c7b0eb9de7b5132cd0cf36209797e43eedf2f0b135cd4051c9b7d5067bc",
   "preventvital/clinical/governance.py": "a18bed8afd89deef8373a4d622bdd3b1653fb57cf40c618c660e73f2ce0243df",
@@ -61,7 +61,7 @@
   "preventvital/health/catalogue.py": "a6780df816ed37a3e912d9cda262b3c8ba4bcff15754f15d80d11d04bf27429b",
   "preventvital/health/calculations.py": "32239e186487e5c4f9dac59ac7957471af0ce3b6ce97be3fa0378ae2f76e44b0",
   "preventvital/health/integration.py": "d63cd1ae402fb8a7b87a07e1fe95b92242c800d0a75a0e03989514e09670a3db",
-  "preventvital/vita/service.py": "47a6ee0bd09989e544da6d27b0badddab4b405e603aeb695fd6440179a794a08",
+  "preventvital/vita/service.py": "0d4d281dd78faa2f843fd720ce7ade2e1a907bbeeb27d1f9ec6843a97b0587b8",
   "preventvital/vita/router.py": "dc34ded9e3d61475e6d0df6defa588a41a5b0b11fef879a51f0ad7dc3ac41600",
   "preventvital/vita/generation.py": "f781eee32094121ecb8b683dd899b206734f1d91a0e5267aa964e01bbc476ac4",
   "preventvital/vita/context.py": "b7f6c114b4e30f71e92cefd9f95c841a95dca79db09d21b76323209dc67badd8",
@@ -72,7 +72,7 @@
   "tools/backup.py": "b533dec76bbe4a4d8543597a28b5da1f5d7ffedf2b2e546fb11a56324cd0fcf4",
   "preventvital/__init__.py": "d6817df8a02a73e869e25b22ab8f710efde8300e410058d172a069ff7bf9f923",
   "governance/vita_generation.json": "ef19efbe112540663bc606b2fa8e1e2a7ee69860042baf53204f338c4344abb9",
-  "frontend/src/components/vita/EmergencyPanel.tsx": "e4a7ffa1f8320d39c3909365cbd8600bd75cdb9d6507334f4e1215b7ed1cd511",
+  "frontend/src/components/vita/EmergencyPanel.tsx": "148bb8ef826fc2b73322406ac918484ac64ace94c246456ec1dea19c33d02dad",
   "preventvital/vita/tools.py": "fa179872f82d324ff55ceb9a6fc0be0ff01dffde0c0675d7305f84b88ff4bcbd",
   "preventvital/vita/verify.py": "6de83af539153ffd00111449547590ecc57c8f503e9a9da78b546fba2ae2569a",
   "preventvital/vita/orchestrator.py": "7f69ccdc2a1cff66004ec81494c761c124782973c9f07592e0d6f651b8100b04",
@@ -85,7 +85,7 @@
   "governance/claims.json": "d02524466873c18b12b894bee8b83b96ba7a7f6b5fb2ae569bfd56bf9cebdd94",
   "governance/hazards.json": "e367d9f1e48107bdd82c96f93e84f32dd04aaa2619f0fea6813e742a772da7c5",
   "governance/datasets.json": "29d975d614de8e35a9d84c1dd4956959ce02f081ef9e5e2cf592c9bb0330af57",
-  "governance/requirements.json": "4f13b898d868fd661392e8a24f715bdbb39daf46c48fc3a2311c37c12c1883d9",
+  "governance/requirements.json": "0fd2326a69fad45f2d141b4b2e6fcb9160a70fc6ea7274202e387751183c01a0",
   "evaluation/emergency/independent_v1.manifest.json": "301a783fe62e167ccab069c4a12fb8eea324e870d84a5783839fa279f8ae5cf9",
   "evaluation/emergency/independent_v2.manifest.json": "5551010d7ff2c3eeabc15e471ddc89a208b425da1df4e196c9b15a493643104a",
   "evaluation/claim_verification/manifest.json": "1b7827c0194e4bc07a8929ca3bb66b86b057f359ace980615e5fb3e380a1c325",
@@ -2951,6 +2951,42 @@
     "governance/requirements.json": {
      "previous": "24db57dcd35f04de12b16a2fa86b7f9d34d308cd1ffc1d350f5f5671a903821e",
      "new": "4f13b898d868fd661392e8a24f715bdbb39daf46c48fc3a2311c37c12c1883d9"
+    }
+   },
+   "approval_status": "pending_review",
+   "approved_by": null
+  },
+  {
+   "change_id": "CHG-2026-065",
+   "date": "2026-12-29",
+   "summary": "UX-05 to UX-09, UX-11 and UX-12: body explorer, states of an answer, Heart Health, care plan, study participation, phone and lost connection, page texts out of the code; circular import of reports and data quality removed",
+   "rationale": "Agreed packages of the PreventVital 2.0 plan. The emergency panel keeps its words, numbers and order; its text only moved to a file.",
+   "regression_evidence": [
+    "tests/vita/test_answer_states.py,tests/experience,tests/labs,tests/dataquality,frontend/src/test,tools/safety_snapshot.py: 597 messages 0 different"
+   ],
+   "hazards": [
+    "HAZ-001"
+   ],
+   "artifacts": {
+    "preventvital/config.py": {
+     "previous": "8b28509059daeb11cf55f3ed19a44ef8e5099d8dd77b4d8ffee67423424fa77b",
+     "new": "f833ca58fe5dcf0a45ee3adab23246cedd1132d47372ecdd686ddd2c58b144b7"
+    },
+    "preventvital/labs/service.py": {
+     "previous": "0c18b424306183f14f0340644975635605f99e86c552ee9f138b77bf94f7605d",
+     "new": "2ecf91716795ade17926e8a0d717bfb369a5087b6e00b746b23f19144353260a"
+    },
+    "preventvital/vita/service.py": {
+     "previous": "47a6ee0bd09989e544da6d27b0badddab4b405e603aeb695fd6440179a794a08",
+     "new": "0d4d281dd78faa2f843fd720ce7ade2e1a907bbeeb27d1f9ec6843a97b0587b8"
+    },
+    "frontend/src/components/vita/EmergencyPanel.tsx": {
+     "previous": "e4a7ffa1f8320d39c3909365cbd8600bd75cdb9d6507334f4e1215b7ed1cd511",
+     "new": "148bb8ef826fc2b73322406ac918484ac64ace94c246456ec1dea19c33d02dad"
+    },
+    "governance/requirements.json": {
+     "previous": "4f13b898d868fd661392e8a24f715bdbb39daf46c48fc3a2311c37c12c1883d9",
+     "new": "0fd2326a69fad45f2d141b4b2e6fcb9160a70fc6ea7274202e387751183c01a0"
     }
    },
    "approval_status": "pending_review",

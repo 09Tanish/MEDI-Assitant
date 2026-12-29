@@ -1,1 +1,0 @@
-import{Mt as e}from"./index-S6zlHnTp.js";var t=t=>(n,r)=>e(t,n,`en`).text.replace(/\{(\w+)\}/g,(e,t)=>r&&t in r?String(r[t]):e);export{t};

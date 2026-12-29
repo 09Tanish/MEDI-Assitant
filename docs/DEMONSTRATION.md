@@ -122,7 +122,7 @@ Taken with this version from the invented data. A chat that is scrolled down hid
 | ![Vital Score](demo/screenshots/09_vital_score.webp) Vital Score readiness | ![Risk Insights](demo/screenshots/10_risk_insights.webp) Risk Insights readiness |
 | ![Health Profile](demo/screenshots/11_health_profile.webp) Health Profile | ![Care Plan](demo/screenshots/12_care_plan.webp) Care Plan |
 | ![Staff Workspace](demo/screenshots/13_staff_workspace.webp) Staff Workspace | ![Clinical Review](demo/screenshots/14_clinical_review.webp) Clinical Review |
-| ![Settings](demo/screenshots/15_settings_privacy.webp) Settings and privacy | |
+| ![Settings](demo/screenshots/15_settings_privacy.webp) My Data: permissions, download, deletion | |
 
 Phone: [dashboard](demo/screenshots/m1_dashboard.webp), [heart](demo/screenshots/m2_heart.webp), [emergency](demo/screenshots/m3_vita_emergency.webp),
 [risk insights](demo/screenshots/m4_risk_insights.webp).
