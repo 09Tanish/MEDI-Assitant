@@ -15,6 +15,8 @@ import { Label } from "@/components/ui/label"
 import { Skeleton } from "@/components/ui/skeleton"
 import { api, resetCsrf } from "@/lib/api"
 import type { User } from "@/lib/types"
+import { useTexts } from "@/i18n/page"
+import { myData } from "@/i18n/pages/myData"
 
 export const DELETE_WORDS = "DELETE MY ACCOUNT"
 export interface Purpose extends BasePurpose { requires: string[]; available: boolean }
@@ -26,10 +28,11 @@ export interface Export { original_files: { report_id: string; file_name: string
 // Offered here; any other purpose is listed only when it was allowed before, so that it can be withdrawn.
 const OFFERED = ["health_data_storage", "lab_report_processing", "health_tracking", "medical_history_storage", "personalized_ai",
   "conversation_memory", "care_planning"]
-const said = (e: unknown) => (e instanceof Error ? e.message : "Request failed")
+const said = (e: unknown, failed: string) => (e instanceof Error ? e.message : failed)
 
 function Consent({ p, all, mine, withdraw, done }: { p: Purpose; all: Purpose[]; mine: Records; withdraw: (p: Purpose) => void
   done: (text: string) => void }) {
+  const { t } = useTexts(myData)
   const qc = useQueryClient()
   const [reading, setReading] = React.useState(false)
   const [agreed, setAgreed] = React.useState(false)   // never preselected
@@ -47,9 +50,9 @@ function Consent({ p, all, mine, withdraw, done }: { p: Purpose; all: Purpose[];
       await api("POST", "/me/consents", { purpose: p.purpose, notice_version: p.notice_version, granted: true })
       setReading(false)
       setAgreed(false)
-      done(`Allowed: ${p.title}.`)
+      done(t("allowedNotice", { title: p.title }))
       await qc.invalidateQueries()
-    } catch (e) { setError(said(e)) } finally { setBusy(false) }
+    } catch (e) { setError(said(e, t("requestFailed"))) } finally { setBusy(false) }
   }
   const Mark = granted ? CircleCheck : CircleDashed
   return (
@@ -58,21 +61,21 @@ function Consent({ p, all, mine, withdraw, done }: { p: Purpose; all: Purpose[];
         <div className="min-w-0">
           <h3 className="font-semibold break-words">{p.title}</h3>
           <p className="flex items-center gap-1.5 text-muted-foreground"><Mark className="size-4 shrink-0" aria-hidden="true" />
-            {granted ? `Allowed${last ? ` since ${fmtDate(last.granted_at)}` : ""}` : last?.withdrawn_at ? `Not allowed, withdrawn ${fmtDate(last.withdrawn_at)}`
-              : p.available ? "Not allowed" : "Not available"}</p>
+            {granted ? last ? t("allowedSince", { date: fmtDate(last.granted_at) }) : t("allowed") : last?.withdrawn_at ? t("withdrawnOn", { date: fmtDate(last.withdrawn_at) })
+              : p.available ? t("notAllowed") : t("notAvailable")}</p>
         </div>
-        {granted ? <Button variant="outline" className="min-h-11" onClick={() => withdraw(p)}>Withdraw{" "}<span className="sr-only">{p.title}</span></Button>
+        {granted ? <Button variant="outline" className="min-h-11" onClick={() => withdraw(p)}>{t("withdraw")}{" "}<span className="sr-only">{p.title}</span></Button>
           : p.available && <Button variant="outline" className="min-h-11" aria-expanded={reading} onClick={() => { setReading(!reading); setAgreed(false) }}>
-            Read and allow{" "}<span className="sr-only">{p.title}</span></Button>}
+            {t("readAndAllow")}{" "}<span className="sr-only">{p.title}</span></Button>}
       </div>
-      {granted && <details><summary className="min-h-11 cursor-pointer py-3 font-medium text-primary">What you agreed to</summary><p>{p.notice}</p></details>}
+      {granted && <details><summary className="min-h-11 cursor-pointer py-3 font-medium text-primary">{t("agreedTo")}</summary><p>{p.notice}</p></details>}
       {reading && !granted && <div className="flex flex-col gap-2 rounded-xl border p-3">
         <p>{p.notice}</p>
-        <p className="text-muted-foreground">Notice version {p.notice_version}. The wording is a draft pending legal review.</p>
-        {first.length > 0 ? <p className="font-medium">First allow: {first.map(title).join(", ")}.</p> : <>
+        <p className="text-muted-foreground">{t("version", { version: p.notice_version })}</p>
+        {first.length > 0 ? <p className="font-medium">{t("firstAllow", { titles: first.map(title).join(", ") })}</p> : <>
           <div className="flex items-center gap-3"><Checkbox id={id} className="size-5" checked={agreed} onCheckedChange={(v) => setAgreed(v === true)} />
-            <Label htmlFor={id} className="min-h-11 leading-snug">I have read this and I allow it</Label></div>
-          <div><Button className="min-h-11" disabled={!agreed || busy} onClick={allow}>{busy ? "Saving…" : "Allow"}</Button></div></>}
+            <Label htmlFor={id} className="min-h-11 leading-snug">{t("iAllow")}</Label></div>
+          <div><Button className="min-h-11" disabled={!agreed || busy} onClick={allow}>{busy ? t("saving") : t("allow")}</Button></div></>}
       </div>}
       {error && <p role="alert" className="text-status-critical">{error}</p>}
     </li>
@@ -80,6 +83,7 @@ function Consent({ p, all, mine, withdraw, done }: { p: Purpose; all: Purpose[];
 }
 
 function Consents() {
+  const { t } = useTexts(myData)
   const qc = useQueryClient()
   const purposes = useQuery({ queryKey: ["consent-purposes"], queryFn: () => api<{ purposes: Purpose[] }>("GET", "/consents/purposes") })
   const mine = useQuery({ queryKey: ["my-consents"], queryFn: () => api<Records>("GET", "/me/consents") })
@@ -87,7 +91,7 @@ function Consents() {
   const [busy, setBusy] = React.useState(false)
   const [note, setNote] = React.useState<{ ok: boolean; text: string } | null>(null)
   if (purposes.isLoading || mine.isLoading) return <Skeleton className="h-64" />
-  if (purposes.isError || mine.isError) return <ErrorState error={purposes.error ?? mine.error} what="What you have allowed" />
+  if (purposes.isError || mine.isError) return <ErrorState error={purposes.error ?? mine.error} what={t("haveAllowed")} />
   const all = purposes.data!.purposes
   const shown = all.filter((p) => OFFERED.includes(p.purpose) || mine.data!.status[p.purpose]?.granted)
   const also = ask ? all.filter((p) => p.requires.includes(ask.purpose) && mine.data!.status[p.purpose]?.granted) : []
@@ -97,9 +101,9 @@ function Consents() {
     setBusy(true)
     try {
       await api("POST", `/me/consents/${p.purpose}/withdraw`)
-      setNote({ ok: true, text: `Withdrawn: ${p.title}. The information it covered has been deleted.` })
+      setNote({ ok: true, text: t("withdrawn", { title: p.title }) })
       await qc.invalidateQueries()
-    } catch (e) { setNote({ ok: false, text: said(e) }) } finally { setBusy(false); setAsk(null) }
+    } catch (e) { setNote({ ok: false, text: said(e, t("requestFailed")) }) } finally { setBusy(false); setAsk(null) }
   }
   return (
     <>
@@ -109,13 +113,12 @@ function Consents() {
       <Dialog open={!!ask} onOpenChange={(o) => !o && !busy && setAsk(null)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Withdraw “{ask?.title}”?</DialogTitle>
-            <DialogDescription>The information this permission covers will be deleted. This cannot be undone. Download your data
-              first if you want a copy.{also.length > 0 && ` This also withdraws: ${also.map((p) => p.title).join(", ")}.`}</DialogDescription>
+            <DialogTitle>{t("withdrawTitle", { title: ask?.title ?? "" })}</DialogTitle>
+            <DialogDescription>{t("withdrawBody")}{also.length > 0 && ` ${t("alsoWithdraws", { titles: also.map((p) => p.title).join(", ") })}`}</DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <DialogClose asChild><Button variant="outline" className="min-h-11" disabled={busy}>Keep</Button></DialogClose>
-            <Button variant="destructive" className="min-h-11" disabled={busy} onClick={withdraw}>Withdraw and delete</Button>
+            <DialogClose asChild><Button variant="outline" className="min-h-11" disabled={busy}>{t("keep")}</Button></DialogClose>
+            <Button variant="destructive" className="min-h-11" disabled={busy} onClick={withdraw}>{t("withdrawDelete")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -133,6 +136,7 @@ function save(data: unknown) {
 }
 
 function DownloadAll() {
+  const { t } = useTexts(myData)
   const [password, setPassword] = React.useState("")
   const [busy, setBusy] = React.useState(false)
   const [error, setError] = React.useState<string | null>(null)
@@ -147,30 +151,30 @@ function DownloadAll() {
       save(out)
       setFiles(out.original_files)
       setPassword("")
-    } catch (x) { setError(said(x)) } finally { setBusy(false) }
+    } catch (x) { setError(said(x, t("requestFailed"))) } finally { setBusy(false) }
   }
   return (
     <Panel className="flex flex-col gap-3 text-sm">
-      <p>One file with your account, your records and what you allowed. Results worked out by the service are listed without
-        their text. Your uploaded report files are downloaded one by one, below, after you have made the file.</p>
+      <p>{t("oneFile")}</p>
       <form onSubmit={submit} className="flex flex-col gap-2 sm:max-w-sm">
-        <Label htmlFor="export-password">Your password</Label>
+        <Label htmlFor="export-password">{t("password")}</Label>
         <Input id="export-password" type="password" autoComplete="current-password" required value={password} className="min-h-11"
           onChange={(e) => setPassword(e.target.value)} />
-        <Button type="submit" className="min-h-11" disabled={busy}><Download aria-hidden="true" />{busy ? "Preparing…" : "Download my data"}</Button>
+        <Button type="submit" className="min-h-11" disabled={busy}><Download aria-hidden="true" />{busy ? t("preparing") : t("download")}</Button>
       </form>
       {error && <p role="alert" className="text-status-critical">{error}</p>}
       {files && <div role="status">
-        <p className="font-medium">The file was handed to your browser. Look in your downloads.</p>
-        {files.length > 0 && <ul aria-label="Your uploaded report files">{files.map((f) => <li key={f.report_id}>
+        <p className="font-medium">{t("handed")}</p>
+        {files.length > 0 && <ul aria-label={t("reportFiles")}>{files.map((f) => <li key={f.report_id}>
           <a className="inline-flex min-h-11 items-center font-medium break-all text-primary underline" href={f.address} download>
-            {f.file_name ?? "Report file"}</a></li>)}</ul>}
+            {f.file_name ?? t("reportFile")}</a></li>)}</ul>}
       </div>}
     </Panel>
   )
 }
 
 function DeleteAccount({ gone }: { gone: () => void }) {
+  const { t } = useTexts(myData)
   const qc = useQueryClient()
   const list = useQuery({ queryKey: ["my-deletions"], queryFn: () => api<{ deletion_requests: Deletion[] }>("GET", "/me/deletion-requests") })
   const [open, setOpen] = React.useState(false)
@@ -181,12 +185,12 @@ function DeleteAccount({ gone }: { gone: () => void }) {
   const [cancelled, setCancelled] = React.useState(false)
   const close = () => { setOpen(false); setPassword(""); setWords(""); setError(null) }
   if (list.isLoading) return <Skeleton className="h-32" />
-  if (list.isError) return <ErrorState error={list.error} what="Your deletion requests" />
+  if (list.isError) return <ErrorState error={list.error} what={t("deletionsWhat")} />
   const waiting = list.data!.deletion_requests.find((r) => r.status === "scheduled")
   const run = async (fn: () => Promise<void>) => {
     setError(null)
     setBusy(true)
-    try { await fn() } catch (x) { setError(said(x)) } finally { setBusy(false) }
+    try { await fn() } catch (x) { setError(said(x, t("requestFailed"))) } finally { setBusy(false) }
   }
   const remove = (e: React.FormEvent) => {
     e.preventDefault()
@@ -205,25 +209,24 @@ function DeleteAccount({ gone }: { gone: () => void }) {
   })
   return (
     <Panel className="flex flex-col gap-3 text-sm">
-      {cancelled && <p role="status" className="font-medium">The deletion was cancelled. Your account stays.</p>}
+      {cancelled && <p role="status" className="font-medium">{t("cancelled")}</p>}
       {waiting ? <>
-        <p role="status" className="font-semibold">Your account will be deleted after {fmtDate(waiting.scheduled_for, true)}.</p>
-        <p>Until it is deleted you can cancel.</p>
-        <div><Button variant="outline" className="min-h-11" disabled={busy} onClick={cancel}>Keep my account</Button></div>
+        <p role="status" className="font-semibold">{t("deletedAfter", { date: fmtDate(waiting.scheduled_for, true) })}</p>
+        <p>{t("untilThen")}</p>
+        <div><Button variant="outline" className="min-h-11" disabled={busy} onClick={cancel}>{t("keepAccount")}</Button></div>
       </> : !open ? <>
-        <p>Deletes your account and the health information in it. It cannot be undone once done. Download your data first if
-          you want a copy.</p>
-        <div><Button variant="outline" className="min-h-11" onClick={() => { setOpen(true); setCancelled(false) }}>Delete my account…</Button></div>
+        <p>{t("deleteNote")}</p>
+        <div><Button variant="outline" className="min-h-11" onClick={() => { setOpen(true); setCancelled(false) }}>{t("deleteStart")}</Button></div>
       </> : <form onSubmit={remove} className="flex flex-col gap-2 sm:max-w-sm">
-        <p className="font-semibold">Second step: confirm that the account is to be deleted.</p>
-        <Label htmlFor="delete-password">Your password</Label>
+        <p className="font-semibold">{t("secondStep")}</p>
+        <Label htmlFor="delete-password">{t("password")}</Label>
         <Input id="delete-password" type="password" autoComplete="current-password" required value={password} className="min-h-11"
           onChange={(e) => setPassword(e.target.value)} autoFocus />
-        <Label htmlFor="delete-words">Type {DELETE_WORDS}</Label>
+        <Label htmlFor="delete-words">{t("typeWords", { words: DELETE_WORDS })}</Label>
         <Input id="delete-words" autoComplete="off" required value={words} className="min-h-11" onChange={(e) => setWords(e.target.value)} />
         <Button type="submit" variant="destructive" className="min-h-11" disabled={busy || words !== DELETE_WORDS || !password}>
-          Delete my account</Button>
-        <Button type="button" variant="outline" className="min-h-11" onClick={close}>Keep my account</Button>
+          {t("deleteNow")}</Button>
+        <Button type="button" variant="outline" className="min-h-11" onClick={close}>{t("keepAccount")}</Button>
       </form>}
       {error && <p role="alert" className="text-status-critical">{error}</p>}
     </Panel>
@@ -231,6 +234,7 @@ function DeleteAccount({ gone }: { gone: () => void }) {
 }
 
 export function MyDataPage({ user }: { user: User }) {
+  const { t } = useTexts(myData)
   const qc = useQueryClient()
   const [deleted, setDeleted] = React.useState(false)
   const gone = () => {
@@ -240,14 +244,14 @@ export function MyDataPage({ user }: { user: User }) {
     setTimeout(() => qc.removeQueries({ predicate: (q) => q.queryKey[0] !== "me" }), 0)
   }
   return (
-    <AppShell current="my-data" title="My Data" user={deleted ? null : user}>
+    <AppShell current="my-data" title={t("title")} user={deleted ? null : user}>
       <Page>
-        <PageHeader title="My Data" description={deleted ? undefined : "What you have allowed, a copy of everything, and deleting your account."} />
-        {deleted ? <Panel><p role="status" className="font-semibold">Your account has been deleted. You are signed out.</p>
-          <p className="mt-2 text-sm"><a className="font-medium text-primary underline" href="/overview">Go to the start page</a></p></Panel> : <>
-          <Section title="What you have allowed" id="allowed" description="Nothing is switched on for you."><Consents /></Section>
-          <Section title="Download your data" id="download"><DownloadAll /></Section>
-          <Section title="Delete your account" id="delete"><DeleteAccount gone={gone} /></Section>
+        <PageHeader title={t("title")} description={deleted ? undefined : t("intro")} />
+        {deleted ? <Panel><p role="status" className="font-semibold">{t("deletedDone")}</p>
+          <p className="mt-2 text-sm"><a className="font-medium text-primary underline" href="/overview">{t("startPage")}</a></p></Panel> : <>
+          <Section title={t("haveAllowed")} id="allowed" description={t("nothingOn")}><Consents /></Section>
+          <Section title={t("downloadTitle")} id="download"><DownloadAll /></Section>
+          <Section title={t("deleteSection")} id="delete"><DeleteAccount gone={gone} /></Section>
         </>}
       </Page>
     </AppShell>
