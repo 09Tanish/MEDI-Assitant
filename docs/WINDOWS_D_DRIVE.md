@@ -1,7 +1,7 @@
 # Windows, D drive: update and start
 
 For the owner's own computer. Research prototype with **invented data only**: never enter real health data, nothing here is approved for patients. Type each line in **PowerShell** and press Enter. Both applications
-answer only on this computer. The commands were run on Windows machines of GitHub in drive D; not on your computer.
+answer only on this computer. Install, setup and start of PreventVital run on a Windows machine of GitHub with every change. The update (part A) was tried with older demonstration data on Linux, not on Windows, and nothing on your computer.
 
 ## A. You have the project already
 
