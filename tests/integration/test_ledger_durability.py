@@ -118,9 +118,15 @@ def test_a_restored_database_cannot_make_the_list(app):
     assert out.exit_code == 1 and "was restored" in out.output and not ledger.path().exists()
 
 
-@pytest.mark.parametrize("row, alarm", [(("10.0.0.5", "10.0.0.9", False), True), (("10.0.0.5", "10.0.0.9", True), False),
-                                        (("127.0.0.1", "127.0.0.1", False), False), ((None, None, False), False)])
-def test_an_unencrypted_connection_to_a_database_elsewhere_is_noticed(row, alarm):
+@pytest.mark.parametrize("row, address, alarm", [
+    (("10.0.0.5", "10.0.0.9", False), "10.0.0.9", True), (("10.0.0.5", "10.0.0.9", True), "10.0.0.9", False),
+    (("10.0.0.5", "10.0.0.9", False), "", True),                    # address not known: reported
+    (("172.17.0.1", "172.17.0.2", False), "127.0.0.1", False),      # container on this computer with a published port
+    (("172.17.0.1", "172.17.0.2", False), "::1", False), (("172.17.0.3", "172.17.0.2", False), "172.17.0.2", True),
+    (("127.0.0.1", "127.0.0.1", False), "127.0.0.1", False), ((None, None, False), "", False)])
+def test_an_unencrypted_connection_to_a_database_elsewhere_is_noticed(row, address, alarm, monkeypatch):
+    monkeypatch.setattr(security_monitor, "_database_address", lambda s: address)
+
     class Session:
         def get_bind(self):
             return type("B", (), {"dialect": type("D", (), {"name": "postgresql"})})
@@ -139,4 +145,5 @@ def test_the_question_about_encryption_works_on_a_real_postgresql():
     engine = create_engine(url.replace("postgresql://", "postgresql+psycopg://"))
     with Session(engine) as s:
         assert security_monitor._plain_database_connection(s) is False
+        assert security_monitor._database_address(s) in ("127.0.0.1", "::1", "")
     engine.dispose()

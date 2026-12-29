@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import os
 from datetime import datetime, timedelta
+from ipaddress import ip_address
 from pathlib import Path
 
 from sqlalchemy import func, select, text
@@ -66,13 +67,27 @@ def _recovery_alerts(s, cfg, now, alert) -> None:
             alert("error" if name in ("backup", "ledger_copy") else "warning", code, words)
 
 
+def _database_address(s) -> str:
+    """The address this program itself connected to; empty for a socket file."""
+    return s.connection().connection.driver_connection.info.hostaddr or ""
+
+
 def _plain_database_connection(s) -> bool:
-    """PostgreSQL on another computer, reached without encryption (known limitation 180)."""
+    """PostgreSQL on another computer, reached without encryption (known limitation 180).
+
+    A database in a container on this computer names the inner address of the container, so what the two ends say is not
+    enough: a connection opened to this computer (127.0.0.0/8, ::1) is local. Where something here passes it on to another
+    computer, this check does not see it."""
     if s.get_bind().dialect.name != "postgresql":
         return False
     here, there, encrypted = s.execute(text("SELECT host(inet_client_addr()), host(inet_server_addr()), "
                                             "(SELECT ssl FROM pg_stat_ssl WHERE pid = pg_backend_pid())")).one()
-    return there is not None and here != there and not encrypted
+    if there is None or here == there or encrypted:
+        return False
+    try:
+        return not ip_address(_database_address(s)).is_loopback
+    except ValueError:                          # unknown address: report it rather than stay silent
+        return True
 
 
 def backup_state(cfg) -> dict:

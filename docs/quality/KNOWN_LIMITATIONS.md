@@ -393,7 +393,7 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 178. No backup, copy of the list of deletions, alert or exercise runs anywhere: no host, storage, schedule or person on duty exists. Limits for lost data and time are proposals (24 and 4 hours).
 179. A rebuilt image has the newest system updates, a running one ages. Flaws without an update and the two PostgreSQL programs in the image are not listed by any check. No image is signed.
      The base image is fixed by its checksum since 2026-12-28 (E06); a person has to renew it.
-180. **Corrected on 2026-12-28 (E06).** In production `maintenance` reports an unencrypted connection to a database on another computer. It reports it and does not refuse to start.
+180. **Corrected on 2026-12-28 (E06).** In production `maintenance` reports an unencrypted connection to a database on another computer. It reports it and does not refuse to start. An address of this computer counts as local; if something there passes the connection on to another computer, it is not noticed.
      Earlier text: The program does not check whether the connection to the database is encrypted.
 181. Prices in the cost comparison were read through a search service; some could not be confirmed at the provider ([comparison](../operations/phase17/HOSTING_AND_COSTS.md)).
 182. **Cause not found.** In 2 of 10 runs on the Windows test machine during Phase 17 the browser could not load one file (`ERR_NO_BUFFER_SPACE`, no memory for a connection in Windows). It was not seen
