@@ -1,0 +1,40 @@
+// Words of the shared helpers in components/health/status.tsx.
+import { area } from "@/i18n/page"
+
+export const healthStatus = area("healthStatus", {
+  dateNotRecorded: "Date not recorded",
+}, {
+  notRecorded: "Not recorded",
+  "excluded.censored_value": "Reported as a limit (for example \"<0.5\"), so it is not a single point",
+  "excluded.unit_not_comparable": "Different unit; never mixed with the other values",
+  "excluded.unit_unknown": "Unit not recognised",
+  "excluded.missing_sample_date": "No sample date",
+  // Phase 20 data quality
+  "excluded.unit_conversion_not_verified": "Different unit whose conversion has not been verified; never mixed with the other values",
+  "excluded.duplicate_record": "Same result as another record; counted once",
+  "excluded.conflicting_records": "Conflicts with another record for the same day; review it on the Data quality page",
+  "excluded.excluded_by_user_review": "You chose another record for this day",
+  "excluded.not_a_quantitative_value": "Not a number (for example \"Positive\")",
+  "field.assay": "test method",
+  "field.specimen": "type of sample",
+  "field.fasting_status": "fasting status",
+  "field.other": "method",
+  notComparable: "Not comparable",
+  methodNotRecorded: "The report does not say which {what} was used, so it is not compared with other results",
+  methodDiffers: "Different {what} from the other results",
+  methodNoMajority: "The reports used different {what}s, so none are compared",
+  "comparison.reference_range_missing": "No range printed",
+  "comparison.reference_range_context_specific": "Range depends on age, sex or other context",
+  "comparison.reference_range_ambiguous": "Range could not be read reliably",
+  "comparison.reference_range_unit_mismatch": "Range is in a different unit",
+  "comparison.result_unit_missing": "Result has no unit",
+  "comparison.censored_value_straddles_limit": "Result is a limit on both sides of the range",
+  "comparison.qualitative_comparison_unsupported": "Word result not supported",
+  "comparison.numeric_qualitative_mismatch": "Number and word cannot be compared",
+  noUsableRange: "No usable range",
+  rangeBoth: "{low} to {high}",
+  atMost: "at most {value}",
+  below: "below {value}",
+  atLeast: "at least {value}",
+  above: "above {value}",
+})

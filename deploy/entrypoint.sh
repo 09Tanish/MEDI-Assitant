@@ -4,6 +4,10 @@ set -eu
 
 MODEL_DIR="${PREVENTVITAL_EMERGENCY_MODEL_DIR:-models/emergency}"
 # SEP-3: which application this container runs. both (as before) | preventvital | medibot
+# SEP-6: an image made for one application holds only its files and never starts the other.
+if [ -n "${IMAGE_APPLICATION:-}" ] && [ "${START_APPLICATION:-both}" != "$IMAGE_APPLICATION" ]; then
+  echo "This image holds $IMAGE_APPLICATION only: START_APPLICATION=${START_APPLICATION:-both} is refused" >&2; exit 2
+fi
 case "${START_APPLICATION:-both}" in
   both) MODULE=app; COMMANDS=preventvital ;;
   preventvital) MODULE=preventvital_app; COMMANDS=preventvital ;;

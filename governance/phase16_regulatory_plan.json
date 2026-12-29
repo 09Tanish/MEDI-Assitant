@@ -1161,6 +1161,16 @@
    "decided_by": null
   },
   {
+   "id": "medibot_conversation_memory",
+   "purpose": "Non-medical",
+   "device_view": "likely outside",
+   "why": "Stores text (SEP-5: apart from VITA's)",
+   "studies": [
+    "P-11"
+   ],
+   "decided_by": null
+  },
+  {
    "id": "vita_model_assisted_answers",
    "purpose": "Uncertain",
    "device_view": "uncertain",

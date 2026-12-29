@@ -243,7 +243,8 @@ def test_trends_chronological_units_and_censoring(patient):
     assert t["trend_assessment"] is None and t["trend_assessment_status"] == "clinical_configuration_unavailable"
     assert "not an assessment of improvement or worsening" in t["notice"]
     overview = patient.get(f"{LABS}/trends").get_json()["tests"]
-    assert {"test_id": "glucose_fasting", "test_name": "Fasting plasma glucose", "results": 4} in overview
+    # UX-04: the mmol/L result and the "<40" one are not comparable points
+    assert {"test_id": "glucose_fasting", "test_name": "Fasting plasma glucose", "results": 4, "comparable": 2} in overview
 
 
 def test_report_deletion_removes_interpretations(confirmed, app):

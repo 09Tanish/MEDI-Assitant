@@ -7,6 +7,8 @@ import { BodyMap } from "@/components/health/BodyMap"
 import { MedicalIllustration } from "@/components/health/MedicalIllustration"
 import type { AnswerPart, BodyPlace, Sentence } from "@/lib/types"
 import { cn } from "@/lib/utils"
+import { useTexts } from "@/i18n/page"
+import { vitaAnswer } from "@/i18n/pages/vita"
 
 const ICON: Record<string, typeof Activity> = { symptoms: Activity, causes: CircleHelp, risk: Users, complications: Siren,
   tests: FlaskConical, treatment: Pill, prevention: ShieldCheck }
@@ -35,30 +37,34 @@ export function PartDetail({ part, cite }: { part: AnswerPart; cite: (n: number)
 }
 
 function BodyPlaceCard({ place }: { place: BodyPlace }) {
+  const { t } = useTexts(vitaAnswer)
   return (
     <a href={`/body?part=${place.id}`} className="flex shrink-0 items-center gap-3 rounded-xl bg-brand-pale-blue p-3 text-sm
       hover:ring-2 hover:ring-primary/40 sm:w-36 sm:flex-col sm:text-center">
       <BodyMap systems={[{ id: place.id, name: place.name, map_region: place.map_region }]} current={place.id} className="h-24 w-auto sm:h-32" />
-      <span><span className="block text-xs text-muted-foreground">Where in the body</span>
+      <span><span className="block text-xs text-muted-foreground">{t("whereInBody")}</span>
         <span className="font-semibold text-primary underline">{place.name}</span></span>
     </a>
   )
 }
 
-export function HealthAnswer({ title, sentences, parts = [], body, readAs = [], cite }: {
+export function HealthAnswer({ title, sentences, parts = [], body, readAs = [], cite, after }: {
   title?: string | null; sentences: Sentence[]; parts?: AnswerPart[]; body?: BodyPlace | null
   readAs?: { typed: string; read: string }[]; cite: (n: number) => React.ReactNode
+  /** shown directly under the short answer, before the topics */
+  after?: React.ReactNode
 }) {
+  const { t, rich } = useTexts(vitaAnswer)
   const id = React.useId()
   const [open, setOpen] = React.useState<string | null>(null)
   const shown = parts.find((p) => p.id === open)
   const [first, ...rest] = sentences
   const lead = first && splitQuote(first.text)
   return (
-    <section className="overflow-hidden rounded-2xl border bg-card" aria-label={title ? `About ${title}` : "Answer"} data-testid="health-answer">
+    <section className="overflow-hidden rounded-2xl border bg-card" aria-label={title ? t("about", { title }) : t("answer")} data-testid="health-answer">
       {readAs.length > 0 && <p className="flex items-center gap-2 border-b bg-info px-4 py-2 text-sm text-info-foreground">
-        <SpellCheck className="size-4 shrink-0" aria-hidden="true" /><span>Showing <strong>{readAs.map((x) => x.read).join(", ")}</strong> for
-          “{readAs.map((x) => x.typed).join(", ")}”.</span></p>}
+        <SpellCheck className="size-4 shrink-0" aria-hidden="true" /><span>{rich("showingFor", {
+          read: <strong>{readAs.map((x) => x.read).join(", ")}</strong>, typed: readAs.map((x) => x.typed).join(", ") })}</span></p>}
       <div className="flex flex-col gap-4 p-4 sm:flex-row">
         <div className="min-w-0 flex-1">
           {title && <h3 className="mb-2 flex items-center gap-2 text-lg font-bold"><HeartPulse className="size-5 shrink-0 text-primary"
@@ -68,12 +74,13 @@ export function HealthAnswer({ title, sentences, parts = [], body, readAs = [], 
               {first.citations.map((n) => <React.Fragment key={n}>{cite(n)}</React.Fragment>)}</p>
             <AnswerText className="mt-2 flex flex-col gap-2 text-sm leading-relaxed" sentences={rest} cite={cite} /></>
             : <AnswerText className="flex flex-col gap-2 text-[15px] leading-relaxed" sentences={sentences} cite={cite} />}
+          {after && <div className="mt-3">{after}</div>}
         </div>
         {body && <BodyPlaceCard place={body} />}
       </div>
       {parts.length > 0 && (
         <div className="border-t p-4">
-          <p className="mb-2 text-xs font-medium text-muted-foreground">Choose a topic to read what the sources say</p>
+          <p className="mb-2 text-xs font-medium text-muted-foreground">{t("chooseTopic")}</p>
           <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(10.5rem,45%),1fr))] gap-2">
             {parts.map((p) => {
               const Icon = ICON[p.id] ?? Activity, on = p.id === open, n = pointCount(p.sentences)
@@ -85,17 +92,17 @@ export function HealthAnswer({ title, sentences, parts = [], body, readAs = [], 
                     <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-pale-blue text-primary"
                       aria-hidden="true"><Icon className="size-5" /></span>
                     <span className="min-w-0 flex-1"><span className="block text-sm font-semibold">{p.title}</span>
-                      <span className="block text-xs text-muted-foreground">{n} point{n === 1 ? "" : "s"}</span></span>
+                      <span className="block text-xs text-muted-foreground">{t(n === 1 ? "onePoint" : "points", { count: n })}</span></span>
                     <ChevronDown className={cn("hidden size-4 shrink-0 transition-transform min-[420px]:block", on && "rotate-180")} aria-hidden="true" />
                   </button>
                 </li>)
             })}
           </ul>
-          <div id={`${id}-detail`} role="region" aria-live="polite" aria-label={shown ? shown.title : "Topic details"}
+          <div id={`${id}-detail`} role="region" aria-live="polite" aria-label={shown ? shown.title : t("topicDetails")}
             className={cn(shown && "mt-3 rounded-xl border bg-background p-3")}>
             {shown && <><h4 className="mb-2 font-semibold">{shown.title}</h4><PartDetail part={shown} cite={cite} />
-              {shown.id === "symptoms" && <p className="mt-3 text-sm font-medium text-emergency">In an emergency call <a className="underline"
-                href="tel:112">112</a>.</p>}</>}
+              {shown.id === "symptoms" && <p className="mt-3 text-sm font-medium text-emergency">{rich("emergencyCall", {
+                number: <a className="underline" href="tel:112">112</a> })}</p>}</>}
           </div>
         </div>
       )}

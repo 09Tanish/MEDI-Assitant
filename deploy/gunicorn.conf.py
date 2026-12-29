@@ -11,6 +11,7 @@ threads = int(os.environ.get("GUNICORN_THREADS", "4"))
 timeout = int(os.environ.get("GUNICORN_TIMEOUT", "120"))
 graceful_timeout = 30
 keepalive = 5
+control_socket_disable = True      # nobody manages the server through a socket, and the program may not write in its folder
 # A new worker now and then bounds memory growth. While it starts, this instance makes its visitors wait for some seconds.
 max_requests = int(os.environ.get("GUNICORN_MAX_REQUESTS", "10000"))
 max_requests_jitter = max_requests // 10

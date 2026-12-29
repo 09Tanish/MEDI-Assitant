@@ -56,6 +56,7 @@ def build(workdir: Path, which: str, backend: str, embeddings: str | None = None
                      overrides={"KNOWLEDGE_DIR": str(workdir / f"index-{which}"),
                                 "KNOWLEDGE_EMBEDDING_BACKEND": backend, "KNOWLEDGE_ALLOW_UNREVIEWED": True})
     svc = get_service(app)
+    svc.measure_medibot_entries = True      # the shared search, measured with the entries it was measured with before
     shared_embeddings.use(svc, embeddings)
     sf = app.extensions["preventvital"].db.session_factory
     t0 = time.perf_counter()

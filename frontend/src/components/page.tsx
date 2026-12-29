@@ -5,6 +5,8 @@ import { AlertTriangle, Lock } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Label } from "@/components/ui/label"
+import { useTexts } from "@/i18n/page"
+import { pageFrame } from "@/i18n/pages/pageFrame"
 import { api } from "@/lib/api"
 import { cn } from "@/lib/utils"
 
@@ -62,12 +64,13 @@ export function EmptyState({ title, children, icon: Icon, action }: { title: str
 }
 
 export function ErrorState({ error, what }: { error: unknown; what: string }) {
-  const msg = error instanceof Error ? error.message : "Request failed"
+  const { t, rich } = useTexts(pageFrame)
+  const msg = error instanceof Error ? error.message : t("requestFailed")
   return (
     <div role="alert" className="flex gap-3 rounded-xl border border-status-critical/30 bg-status-critical-soft p-4 text-sm">
       <AlertTriangle className="mt-0.5 size-4 shrink-0 text-status-critical" aria-hidden="true" />
-      <div><p className="font-semibold">{what} could not be loaded.</p><p className="text-muted-foreground">{msg}. Try
-        again later. In an emergency call <a className="font-semibold underline" href="tel:112">112</a>.</p></div>
+      <div><p className="font-semibold">{t("notLoaded", { what })}</p><p className="text-muted-foreground">{rich("tryLater", {
+        error: msg, phone: <a className="font-semibold underline" href="tel:112">112</a> })}</p></div>
     </div>
   )
 }
@@ -81,6 +84,7 @@ export function useConsents() {
 
 /** Shows `children` only when every purpose in `need` is granted; otherwise asks, with nothing preselected. */
 export function ConsentGate({ need, children, what }: { need: string[]; children: React.ReactNode; what: string }) {
+  const { t } = useTexts(pageFrame)
   const qc = useQueryClient()
   const status = useConsents()
   const purposes = useQuery({ queryKey: ["consent-purposes"],
@@ -98,7 +102,7 @@ export function ConsentGate({ need, children, what }: { need: string[]; children
     onSuccess: () => qc.invalidateQueries(),
   })
   if (status.isLoading || purposes.isLoading) return <div className="h-40 animate-pulse rounded-2xl bg-muted" />
-  if (status.isError) return <ErrorState error={status.error} what="Your consent choices" />
+  if (status.isError) return <ErrorState error={status.error} what={t("consentWhat")} />
   if (missing.length === 0) return <>{children}</>
   return (
     <Panel className="flex flex-col gap-4">
@@ -106,9 +110,8 @@ export function ConsentGate({ need, children, what }: { need: string[]; children
         <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-lavender text-primary">
           <Lock className="size-5" aria-hidden="true" /></span>
         <div>
-          <h2 className="text-lg font-semibold">Your permission is needed for {what}</h2>
-          <p className="text-sm text-muted-foreground">Nothing is selected for you. You can withdraw each permission at any
-            time in Settings; withdrawing deletes the related data.</p>
+          <h2 className="text-lg font-semibold">{t("consentNeeded", { what })}</h2>
+          <p className="text-sm text-muted-foreground">{t("consentNothing")}</p>
         </div>
       </div>
       <ul className="flex flex-col gap-3">
@@ -121,7 +124,7 @@ export function ConsentGate({ need, children, what }: { need: string[]; children
               <Label htmlFor={`consent-${p}`} className="flex flex-col items-start gap-1 font-normal">
                 <span className="font-semibold">{info?.title ?? p}</span>
                 <span className="text-sm text-muted-foreground">{info?.notice}</span>
-                <span className="text-xs text-muted-foreground">Notice version {info?.notice_version}</span>
+                <span className="text-sm text-muted-foreground">{t("noticeVersion", { version: info?.notice_version ?? "" })}</span>
               </Label>
             </li>
           )
@@ -129,7 +132,7 @@ export function ConsentGate({ need, children, what }: { need: string[]; children
       </ul>
       {grant.isError && <p role="alert" className="text-sm text-status-critical">{(grant.error as Error).message}</p>}
       <div><Button className="min-h-11" disabled={!missing.every((p) => picked[p]) || grant.isPending}
-        onClick={() => grant.mutate()}>{grant.isPending ? "Saving…" : "Give permission"}</Button></div>
+        onClick={() => grant.mutate()}>{grant.isPending ? t("saving") : t("givePermission")}</Button></div>
     </Panel>
   )
 }

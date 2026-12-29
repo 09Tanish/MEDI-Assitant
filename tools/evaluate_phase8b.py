@@ -309,6 +309,7 @@ def main(argv=None) -> int:
 
     app = build_app(workdir, args.backend)
     svc = get_service(app)
+    svc.measure_medibot_entries = True      # the shared search, measured with the entries it was measured with before
     shared_embeddings.use(svc, args.embeddings)
     bot = app.extensions["medibot"]
     out: dict = {"mode": args.mode, "k": K, "corpus": ensure_index(app, svc), "sets": {}, "generated": {}}

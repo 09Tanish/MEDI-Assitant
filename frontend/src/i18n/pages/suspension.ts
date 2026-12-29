@@ -1,0 +1,35 @@
+// The emergency stop (staff).
+import { area } from "@/i18n/page"
+
+export const suspension = area("suspension", {
+  both: "Both", and: "{first} and {second}", back: "Back", continue: "Continue", reason: "Reason", history: "History",
+  when: "When", what: "What", application: "Application", who: "Who", why: "Why", function: "Function", stop: "Stop",
+  eyebrow: "Clinical assurance", forStaff: "For clinicians and administrators", whatState: "The state of the service",
+}, {
+  title: "Emergency stop",
+  switchedOffDone: "Switched off.", startedDone: "Started again.",
+  chooseApp: "Choose an application.", giveReason: "Give a reason.",
+  confirmOff: "Switch off {name} now?", confirmOn: "Start {name} again now?",
+  reasonIs: "Reason: {reason}",
+  offEffect: "Reading reports, tracking, scores, conversations and medical texts stop for everybody. Emergency help stays on, and people keep their records.",
+  onEffect: "The release gates stay as they are. Starting again releases nothing.",
+  offNow: "Switch off now", onNow: "Start again now",
+  whatOff: "What to switch off", whatOn: "What to start again",
+  switchedOff: "Switched off", notSwitchedOff: "Not switched off", startedAgain: "Started again",
+  offBy: "Switched off by {who}, {when}. Reason: {reason}",
+  onBy: "Started again by {who}, {when}. Reason: {reason}",
+  goneAccount: "an account that no longer exists",
+  byServer: "Stopped by the server setting",
+  byServerText: "This page cannot start the service: whoever runs the server has to remove the setting.",
+  switchOff: "Switch off", switchOffText: "Any administrator or clinician can do this, at once.",
+  startAgain: "Start again",
+  startAgainText: "An administrator who did not switch it off has to start it. The release gates stay as they are.",
+  onlyAdmin: "Only an administrator can start the service again.",
+  functions: "Functions and their release", functionsText: "A release is recorded at the release gates, never here.",
+  releaseGates: "Release gates", allPassed: "All passed", notAllPassed: "Not all passed: closed in production",
+  newest: "The newest entries.", historyCaption: "History of switching off and starting again",
+  removed: "Account removed", nothingYet: "Nothing has been switched off so far.",
+  pageText: "Switch the service off for safety, and start it again.",
+  staysOn: "Emergency help stays on when the service is switched off: emergencies are still recognised, and 112 and Tele-MANAS 14416 stay visible.",
+  noAccess: "Your account does not have access to this page.",
+})

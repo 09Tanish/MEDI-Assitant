@@ -51,7 +51,7 @@ from ..core.db import get_session, transaction
 from ..core.errors import ApiError, json_body
 from ..core.paging import Page
 from ..core.models import ROLE_ADMIN, ROLE_CLINICIAN
-from . import dashboard, dual_review
+from . import dashboard, display, dual_review
 from . import registry as reg
 from . import service
 from .gates import capability_status, record_decision
@@ -67,7 +67,7 @@ def _effective_claims(s) -> list[dict]:
     for c in r.claims:
         st = capability_status(s, c["capability"], r, _cfg())
         eligible = c["release_eligibility"] == "eligible" and st["all_passed"]
-        out.append({**{k: c[k] for k in ("id", "exact_claim", "category", "capability", "population", "evidence",
+        out.append({**{k: c[k] for k in ("id", "exact_claim", "category", "capability", "application", "population", "evidence",
                                          "required_validation", "evidence_status", "clinical_approval_status",
                                          "regulatory_status", "release_eligibility")},
                     "effective_release_eligibility": ("prohibited" if c["release_eligibility"] == "prohibited"
@@ -79,7 +79,7 @@ def _effective_claims(s) -> list[dict]:
 def assurance_registry():
     r = reg.get()
     s = get_session()
-    out = {"registry_version": r.version, "intended_use": r.intended_use,
+    out = {"registry_version": r.version, "intended_use": r.intended_use, "intended_uses": r.intended_uses,
            "capabilities": list(r.capabilities.values()), "gates": list(r.gates.values()),
            "claims": _effective_claims(s),
            "hazards": [{k: h[k] for k in ("id", "hazard", "capability", "status", "severity", "probability",
@@ -97,7 +97,7 @@ def assurance_release_status():
         st = capability_status(s, cid, cfg=_cfg())
         for g in st["gates"]:
             g.pop("decision", None)
-        out.append(st)
+        out.append(st | {"application": reg.get().application_of(cid)})
     s.rollback()
     return jsonify({"environment": _cfg()["ENV_NAME"], "capabilities": out,
                     "note": "Passing automated tests never passes a gate. Capabilities under runtime release gates "
@@ -236,15 +236,12 @@ def admin_record_gate():
 @bp.get("/admin/assurance/review-items")
 @roles_required(ROLE_ADMIN, ROLE_CLINICIAN)
 def admin_review_items():
-    from sqlalchemy import select
-
-    from .models import ReviewItem
+    from . import review_list
 
     s, page = get_session(), Page.asked_for()
-    items = page.cut(s.scalars(select(ReviewItem).order_by(ReviewItem.created_at.desc())).all())
-    out = [service.item_json(i, service.decisions(s, i.id)) for i in items]
+    out = review_list.listing(s, require_user().id, review_list.asked_filters(request.args), page)
     s.rollback()
-    return jsonify({"items": out, **page.info()})
+    return jsonify(out)
 
 
 @bp.post("/admin/assurance/review-items")
@@ -271,7 +268,9 @@ def admin_review_item(item_id: str):
     item = s.get(ReviewItem, item_id)
     if item is None:
         raise ApiError(404, "not_found", "Not found.")
-    out = service.item_json(item, service.decisions(s, item_id), full=True, viewer=require_user().id)
+    viewer = require_user().id
+    out = service.item_json(item, service.decisions(s, item_id), full=True, viewer=viewer)
+    out |= display.describe(s, [item], viewer)[item.id]
     s.rollback()
     return jsonify({"item": out})
 

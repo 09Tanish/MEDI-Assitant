@@ -3,10 +3,13 @@ import * as React from "react"
 import { AccountFrame, CodeField, FormError, useSubmit } from "@/components/AccountFrame"
 import { Button } from "@/components/ui/button"
 import { api } from "@/lib/api"
+import { useTexts } from "@/i18n/page"
+import { account } from "@/i18n/pages/account"
 
 export interface Setup { secret: string; uri: string; qr_png: string | null }
 
-export function EnterCode({ onDone, button = "Continue" }: { onDone: () => void; button?: string }) {
+export function EnterCode({ onDone, button }: { onDone: () => void; button?: string }) {
+  const { t } = useTexts(account)
   const [recovery, setRecovery] = React.useState(false)
   const [code, setCode] = React.useState("")
   const form = useSubmit(async () => {
@@ -16,33 +19,36 @@ export function EnterCode({ onDone, button = "Continue" }: { onDone: () => void;
   return (
     <form className="flex flex-col gap-4" onSubmit={form.onSubmit}>
       {recovery
-        ? <CodeField key="r" id="recovery-code" label="Recovery code" hint="Each recovery code works once." value={code} onChange={setCode} />
-        : <CodeField key="c" id="app-code" label="Code from your authenticator app" hint="Six digits. Each code works once." digits value={code} onChange={setCode} />}
+        ? <CodeField key="r" id="recovery-code" label={t("recoveryCode")} hint={t("recoveryHint")} value={code} onChange={setCode} />
+        : <CodeField key="c" id="app-code" label={t("appCode")} hint={t("appCodeHint")} digits value={code} onChange={setCode} />}
       <FormError>{form.error}</FormError>
-      <Button type="submit" className="min-h-11" disabled={form.busy}>{button}</Button>
+      <Button type="submit" className="min-h-11" disabled={form.busy}>{button ?? t("continue")}</Button>
       <Button type="button" variant="link" className="min-h-11" onClick={() => { setRecovery(!recovery); setCode("") }}>
-        {recovery ? "Use the authenticator app" : "Use a recovery code"}</Button>
+        {recovery ? t("useApp") : t("useRecovery")}</Button>
     </form>
   )
 }
 
-export function RecoveryCodes({ codes, onDone }: { codes: string[]; onDone: () => void }) {
+/** `as`: the heading level that fits where the codes are shown (its own page, or a part of Settings). */
+export function RecoveryCodes({ codes, onDone, as: Heading = "h2" }: { codes: string[]; onDone: () => void; as?: "h2" | "h4" }) {
+  const { t } = useTexts(account)
   const box = React.useRef<HTMLHeadingElement>(null)
   React.useEffect(() => box.current?.focus(), [])
   return (
     <div className="flex flex-col gap-3">
-      <h2 ref={box} tabIndex={-1} className="font-semibold outline-none">Keep these recovery codes</h2>
-      <p className="text-sm text-muted-foreground">Each code opens your account once if you lose the app. They are shown only now.
-        Print them or keep them in a password manager, away from your phone.</p>
-      <ul className="grid gap-1 rounded-lg border bg-muted p-3 font-mono text-sm" aria-label="Recovery codes">
+      <Heading ref={box} tabIndex={-1} className="font-semibold outline-none">{t("keepCodes")}</Heading>
+      <p className="text-sm text-muted-foreground">{t("codesText")}</p>
+      <ul className="grid gap-1 rounded-lg border bg-muted p-3 font-mono text-sm" aria-label={t("recoveryCodes")}>
         {codes.map((c) => <li key={c} className="break-all">{c}</li>)}</ul>
-      <Button className="min-h-11" onClick={onDone}>I have saved these codes</Button>
+      <Button className="min-h-11" onClick={onDone}>{t("savedCodes")}</Button>
     </div>
   )
 }
 
 /** `replace`: inside a session that has just given the present factor; no setup code is needed then. */
-export function SetUpApp({ replace, onHold, onDone }: { replace?: boolean; onHold?: () => void; onDone: () => void }) {
+export function SetUpApp({ replace, onHold, onDone, as }: { replace?: boolean; onHold?: () => void; onDone: () => void
+  as?: "h2" | "h4" }) {
+  const { t } = useTexts(account)
   const [setupCode, setSetupCode] = React.useState("")
   const [setup, setSetup] = React.useState<Setup | null>(null)
   const [code, setCode] = React.useState("")
@@ -53,40 +59,39 @@ export function SetUpApp({ replace, onHold, onDone }: { replace?: boolean; onHol
     onHold?.()      // the page must stay until the codes were saved, although the person is signed in from here on
     setCodes((await api<{ recovery_codes: string[] }>("POST", "/auth/second-factor/setup/confirm", { ...permission, code })).recovery_codes)
   })
-  if (codes) return <RecoveryCodes codes={codes} onDone={onDone} />
+  if (codes) return <RecoveryCodes codes={codes} onDone={onDone} as={as} />
   if (!setup)
     return (
       <form className="flex flex-col gap-4" onSubmit={begin.onSubmit}>
-        {!replace && <CodeField id="setup-code" label="Setup code" value={setupCode} onChange={setSetupCode}
-          hint="An administrator gives you this code in person. It is never sent by email." />}
+        {!replace && <CodeField id="setup-code" label={t("setupCode")} value={setupCode} onChange={setSetupCode}
+          hint={t("setupHint")} />}
         <FormError>{begin.error}</FormError>
-        <Button type="submit" className="min-h-11" disabled={begin.busy}>{replace ? "Show the key for the new app" : "Continue"}</Button>
+        <Button type="submit" className="min-h-11" disabled={begin.busy}>{replace ? t("showKey") : t("continue")}</Button>
       </form>
     )
   return (
     <form className="flex flex-col gap-4" onSubmit={confirm.onSubmit}>
-      <p className="text-sm">Open an authenticator app on your phone, add an account and scan this picture.</p>
+      <p className="text-sm">{t("scan")}</p>
       {setup.qr_png && <img src={setup.qr_png} width={220} height={220} className="mx-auto rounded-lg border bg-white p-1"
-        alt="QR code for the authenticator app. The same key is written below." />}
-      <p className="text-sm">No camera? Type this key into the app:<br />
+        alt={t("qrAlt")} />}
+      <p className="text-sm">{t("noCamera")}<br />
         <code className="break-all font-mono text-sm font-semibold">{setup.secret.match(/.{1,4}/g)!.join(" ")}</code></p>
-      <CodeField id="first-code" label="First code from the app" hint="Six digits." digits value={code} onChange={setCode} />
+      <CodeField id="first-code" label={t("firstCode")} hint={t("sixDigits")} digits value={code} onChange={setCode} />
       <FormError>{confirm.error}</FormError>
-      <Button type="submit" className="min-h-11" disabled={confirm.busy}>Finish</Button>
+      <Button type="submit" className="min-h-11" disabled={confirm.busy}>{t("finish")}</Button>
     </form>
   )
 }
 
 export function SecondStepPage({ step, onHold, onDone }: { step: "verify" | "setup"; onHold: () => void; onDone: () => void }) {
+  const { t } = useTexts(account)
   const signOut = async () => { try { await api("POST", "/auth/logout") } finally { onDone() } }
   return (
-    <AccountFrame title={step === "verify" ? "Second sign-in step" : "Set up your authenticator app"}
-      description={step === "verify" ? "Staff accounts need a code in addition to the password. This step ends after 10 minutes."
-        : "Staff accounts can see and change sensitive information, so a password alone is not enough. You need this once."}>
+    <AccountFrame title={step === "verify" ? t("secondStep") : t("setUpApp")}
+      description={step === "verify" ? t("verifyText") : t("setupText")}>
       {step === "verify" ? <EnterCode onDone={onDone} /> : <SetUpApp onHold={onHold} onDone={onDone} />}
-      <Button variant="link" className="mt-2 min-h-11 w-full" onClick={signOut}>Cancel and sign out</Button>
-      {step === "verify" && <p className="mt-2 text-xs text-muted-foreground">Lost the app and the recovery codes? An administrator can
-        restart this step after checking who you are.</p>}
+      <Button variant="link" className="mt-2 min-h-11 w-full" onClick={signOut}>{t("cancelSignOut")}</Button>
+      {step === "verify" && <p className="mt-2 text-sm text-muted-foreground">{t("lostApp")}</p>}
     </AccountFrame>
   )
 }

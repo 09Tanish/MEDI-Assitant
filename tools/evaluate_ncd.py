@@ -133,6 +133,7 @@ def evaluate(backend: str, set_names: list[str], embeddings: str | None = None) 
         # ---- PR 3 corpus (MediBot KB only): baselines
         app3 = build_app(tmp, backend, "pr3")
         svc3, bot = get_service(app3), app3.extensions["medibot"]
+        svc3.measure_medibot_entries = True
         shared_embeddings.use(svc3, embeddings)
         sf3 = app3.extensions["preventvital"].db.session_factory
         with sf3() as s:
@@ -141,6 +142,7 @@ def evaluate(backend: str, set_names: list[str], embeddings: str | None = None) 
         # ---- PR 8 corpus
         app8 = build_app(tmp, backend, "pr8")
         svc8 = get_service(app8)
+        svc8.measure_medibot_entries = True      # the shared search, measured with the entries it was measured with before
         if embeddings:
             svc8._embedder = svc3.embedder
         sf8 = app8.extensions["preventvital"].db.session_factory

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import re
+from dataclasses import replace
 from datetime import timedelta
 
 import pytest
@@ -26,8 +27,13 @@ from tests.foundation.conftest import Api
 from tests.production import ENV, production_app
 
 CHAT, ANSWERS, MEMORY = policy.CHAT, policy.ANSWERS, "vita_conversation_memory"
+CHAT_MEMORY = "medibot_conversation_memory"         # SEP-5: MediBot's saved chats have gates of their own
 KB = load_knowledge_base()
 ASTHMA = "medibot-kb/condition/asthma"
+# F11: VITA never uses MediBot's entries. The same text, registered as a document of PreventVital, is its control text here (SYNTHETIC).
+OWN = "synthetic-library/"
+ASTHMA_OWN = ASTHMA.replace("medibot-kb/", OWN)
+BOTH_COPIES = (ASTHMA, ASTHMA_OWN)
 SECTIONS = {"faq": "faqs", "first-aid": "first_aid", "tips": "health_tips", "medications": "medications",
             "conditions": "conditions"}
 QUESTIONS = ("What is asthma?", "What is hypertension?", "How is dehydration prevented?", "first aid for burns",
@@ -96,6 +102,9 @@ class World:
 
     def approve(self, *keys, **changes):
         """SYNTHETIC dual review, then the mark on the document through the service that a clinician uses."""
+        with self.db() as s:
+            known = set(s.scalars(select(KnowledgeDocument.doc_key)))
+        keys = tuple(k for key in keys for k in (key, key.replace("medibot-kb/", OWN)) if k in known)
         dual_approve(self.app, "document", *keys)
         from preventvital.core.db import transaction
         from preventvital.knowledge.service import get_service
@@ -159,7 +168,7 @@ class World:
                "knowledge": self.anon.post("/api/v1/knowledge/ask", {"question": "What causes asthma?"}),
                "conditions": self.anon.get("/api/content/conditions"),
                "symptoms": self.anon.client.post("/api/symptoms/check", json={"symptoms": ["wheezing", "cough"]}),
-               "source": self.anon.get(f"/api/v1/knowledge/sources/{ASTHMA}")}
+               "source": self.anon.get(f"/api/v1/knowledge/sources/{ASTHMA_OWN}")}
         flags = {"medibot": out["medibot"].get_json()["response"]["type"] == "condition" and bool(leaked(out["medibot"])),
                  "vita": bool(out["vita"].get_json()["citations"]),
                  "knowledge": out["knowledge"].get_json()["status"] == "answered",
@@ -191,10 +200,16 @@ def _world(tmp_path_factory):
             mp.setenv(k, v)
         from preventvital.core.db import transaction
         from preventvital.knowledge.corpus_import import sync_claims
+        from preventvital.knowledge.importers import medibot_documents
         from preventvital.knowledge.service import get_service
         app = production_app(tmp / "prod.db")
         with app.app_context(), transaction() as s:
             assert get_service().import_medibot(s, DEFAULT_KB_PATH)["created"] == 78
+            for d in medibot_documents(DEFAULT_KB_PATH):
+                meta = d.metadata.model_copy(update={"doc_key": d.metadata.doc_key.replace("medibot-kb/", OWN),
+                                                     "title": d.metadata.title.replace(" (MediBot summary)", ""),
+                                                     "organization": "Synthetic library"})
+                get_service().ingest(s, replace(d, metadata=meta))
             sync_claims(s, records=[])
         yield World(app)
 
@@ -266,15 +281,15 @@ def test_direct_requests_for_a_source_or_passage_are_refused(world):
     with world.db() as s:
         docs = {d.doc_key: d.id for d in s.scalars(select(KnowledgeDocument))}
         ids = [s.scalar(select(KnowledgeChunk.id).where(KnowledgeChunk.document_id == docs[k]).limit(1))
-               for k in (ASTHMA, "medibot-kb/medication/ibuprofen")]
+               for k in (*BOTH_COPIES, "medibot-kb/medication/ibuprofen")]
     for client in (world.anon, world.user):
         for cid in ids:
             assert client.get(f"/api/v1/knowledge/chunks/{cid}").status_code == 404
-        assert client.get(f"/api/v1/knowledge/sources/{ASTHMA}").status_code == 404
+        assert {client.get(f"/api/v1/knowledge/sources/{k}").status_code for k in BOTH_COPIES} == {404}
         assert client.get("/api/v1/knowledge/sources").get_json()["count"] == 0
         assert client.get("/api/v1/knowledge/categories").get_json()["categories"] == []
     world.open_gates(ANSWERS)      # control: the approved one opens, the unreviewed one does not
-    assert [world.anon.get(f"/api/v1/knowledge/chunks/{c}").status_code for c in ids] == [200, 404]
+    assert [world.anon.get(f"/api/v1/knowledge/chunks/{c}").status_code for c in ids] == [404, 200, 404]     # MediBot's copy: never
     # request fields cannot ask for more
     for extra in ({"allow_unreviewed": True}, {"env": "development"}, {"content_release": None}):
         r = world.anon.client.post("/api/chat", json={"message": "What is gout?", **extra})
@@ -347,19 +362,19 @@ def test_an_incomplete_expired_or_withdrawn_review_does_not_release(world, chang
     dates = {"future": utcnow() + timedelta(days=2), "before_import": utcnow() - timedelta(days=30),
              "expired": utcnow() - timedelta(days=366)}
     with world.db() as s:
-        doc = s.scalar(select(KnowledgeDocument).where(KnowledgeDocument.doc_key == ASTHMA))
-        imported = doc.ingested_at
-        for k, v in change.items():
-            setattr(doc, k, dates.get(v, v))
-        if change == {"reviewed_at": "expired"}:
-            doc.ingested_at = utcnow() - timedelta(days=400)
+        for doc in s.scalars(select(KnowledgeDocument).where(KnowledgeDocument.doc_key.in_(BOTH_COPIES))):
+            imported = doc.ingested_at
+            for k, v in change.items():
+                setattr(doc, k, dates.get(v, v))
+            if change == {"reviewed_at": "expired"}:
+                doc.ingested_at = utcnow() - timedelta(days=400)
         s.commit()
     try:
         assert world.served() == NONE
     finally:
         with world.db() as s:
-            doc = s.scalar(select(KnowledgeDocument).where(KnowledgeDocument.doc_key == ASTHMA))
-            doc.status, doc.ingested_at = "active", imported
+            for doc in s.scalars(select(KnowledgeDocument).where(KnowledgeDocument.doc_key.in_(BOTH_COPIES))):
+                doc.status, doc.ingested_at = "active", imported
             s.commit()
 
 
@@ -465,12 +480,28 @@ def test_the_cpr_steps_need_an_approval_of_every_step(world):
     assert shown() == [False, False]
 
 
+def test_vita_never_uses_the_entries_of_medibot(world):
+    """F11, decided by the owner: approved, released and asked for, MediBot's own entries are still MediBot's alone."""
+    world.approve(ASTHMA)
+    world.open_gates(CHAT, ANSWERS)
+    with world.db() as s:
+        s.execute(update(KnowledgeDocument).where(KnowledgeDocument.doc_key == ASTHMA_OWN).values(review_status="rejected"))
+        s.commit()
+        chunk = s.scalar(select(KnowledgeChunk.id).join(KnowledgeDocument).where(KnowledgeDocument.doc_key == ASTHMA).limit(1))
+    assert world.served() == {**ALL, "vita": False, "knowledge": False, "source": False}
+    assert world.anon.get(f"/api/v1/knowledge/chunks/{chunk}").status_code == 404
+    assert "medibot-kb" not in world.anon.get("/api/v1/knowledge/sources").get_data(as_text=True)
+    with world.db() as s:
+        cfg = world.app.extensions["preventvital"].cfg
+        assert not policy._citations_current(s, cfg, [{"doc_key": ASTHMA, "version": 1}])      # an answer saved before
+
+
 # ------------------------------------------------------------------------------- saved and cached answers
 def test_saved_medibot_replies_are_checked_again(world):
     world.approve(ASTHMA)
     world.open_gates(CHAT, ANSWERS)
     c = world.browser()
-    world.open_gates(MEMORY)                                       # SYNTHETIC: saving is released, so that there is something to check
+    world.open_gates(CHAT_MEMORY)                                       # SYNTHETIC: saving is released, so that there is something to check
     conv = world.chat("What is asthma?", c).get_json()["conversation"]["id"]
     for text in ("my father is choking", "hello"):
         c.client.post("/api/chat", json={"message": text, "conversation_id": conv})
@@ -488,7 +519,7 @@ def test_saved_medibot_replies_are_checked_again(world):
     device = next(x for x in c.client._cookies.values() if x.key == "medibot_device").value
     d = world.browser()
     d.client.set_cookie("medibot_device", device)
-    world.decide(MEMORY, "authorization", "revoked")               # what was saved stays readable without release
+    world.decide(CHAT_MEMORY, "authorization", "revoked")               # what was saved stays readable without release
     assert d.client.post("/api/settings", json={"persist": True}).status_code == 200
     assert not leaked(d.get(pages[0])) and not leaked(d.get(pages[1]))
     world.open_gates(CHAT)                                        # renewed: the saved reply is shown again
@@ -528,7 +559,7 @@ def test_saved_vita_answers_are_checked_again(world):
     world.open_gates(ANSWERS)
     assert saved()["citations"]
     with world.db() as s:                                                    # the source alone is withdrawn
-        s.execute(update(KnowledgeDocument).where(KnowledgeDocument.doc_key == ASTHMA).values(review_status="rejected"))
+        s.execute(update(KnowledgeDocument).where(KnowledgeDocument.doc_key == ASTHMA_OWN).values(review_status="rejected"))
         s.commit()
     assert saved()["status"] == "content_withheld" and not leaked(world.user.get(url))
     old = world.user.get(f"/api/v1/vita/conversations/{emergency}").get_json()["messages"][1]["response"]

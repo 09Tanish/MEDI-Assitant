@@ -5,7 +5,7 @@ import copy
 import pytest
 
 from tests.foundation.conftest import PASSWORD, Api, api, app, db_session, make_admin, make_app, new_api  # noqa: F401
-from tests.labs.conftest import consented, sample, upload  # noqa: F401
+from tests.labs.conftest import consented, sample, upload, verify_unsure  # noqa: F401
 
 LABS = "/api/v1/labs"
 ADMIN = "/api/v1/admin/clinical/rules"
@@ -70,7 +70,9 @@ def confirm_report(client: Api, name: str = "report_text_basic", *, sample_date:
     for key, fields in (corrections or {}).items():
         r = client.patch(f"{LABS}/reports/{rid}/observations/{obs[key]['id']}", fields)
         assert r.status_code == 200, r.get_json()
-    resp = client.post(f"{LABS}/reports/{rid}/confirm", {"exclude": [obs[k]["id"] for k in exclude]})
+    excluded = [obs[k]["id"] for k in exclude]
+    verify_unsure(client, rid, excluded)
+    resp = client.post(f"{LABS}/reports/{rid}/confirm", {"exclude": excluded})
     assert resp.status_code == 200, resp.get_json()
     return rid, {k: o["id"] for k, o in obs.items()}
 

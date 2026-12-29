@@ -49,7 +49,7 @@ def test_one_required_check_waits_for_every_job_and_no_job_may_run_long():
 
 
 def test_the_journey_style_and_identity_checks_are_part_of_ci():
-    for text in ("patient_journey.js", "account_journey.js", "check_release_identity.py", "--build-arg GIT_COMMIT="):
+    for text in ("--target preventvital", "--target medibot", "tools/release_check.py", "patient_journey.js", "account_journey.js", "check_release_identity.py", "--build-arg GIT_COMMIT="):
         assert text in JOBS["container"]
     assert "ruff check" in JOBS["style"] and "tools/type_check.py" in JOBS["style"]
     assert "continue-on-error" not in WORKFLOW
@@ -78,21 +78,36 @@ def test_a_type_checker_that_fails_is_never_a_clean_result(monkeypatch, code, ou
 SHA = "a" * 40
 
 
-def test_label_health_page_and_tag_must_agree():
-    labels = {"org.opencontainers.image.version": version.LABEL, "org.opencontainers.image.revision": SHA}
-    ready = {"version": version.VERSION, "release": version.RELEASE, "commit": SHA}
-    check = check_release_identity.problems
-    assert check(labels, ready, SHA, []) == [] == check(labels, ready, SHA, [f"v{version.LABEL}"])
-    assert len(check(labels, ready, SHA, ["v9.9.9"])) == 1
-    assert len(check({**labels, "org.opencontainers.image.version": "0.1"}, ready, SHA, [])) == 1
-    assert len(check(labels, {**ready, "commit": None}, SHA, [])) == 1
-    assert len(check(labels, ready, "b" * 40, [])) == 2
+@pytest.mark.parametrize("name", ["preventvital", "medibot"])
+def test_label_health_page_and_tag_must_agree(name):
+    number, release = version.of(name)
+    labels = {"org.opencontainers.image.version": version.label(name), "org.opencontainers.image.revision": SHA}
+    ready = {"version": number, "release": release, "commit": SHA}
+
+    def check(labels=labels, ready=ready, commit=SHA, tags=()):
+        return check_release_identity.problems(name, labels, ready, commit, list(tags))
+    assert check() == [] == check(tags=[version.tag(name)]) == check(tags=["research-demo-1.0.0"])
+    assert len(check(tags=["v9.9.9"])) == 1 == len(check(tags=[f"v{version.label(name)}"])), "a tag names its application"
+    assert len(check({**labels, "org.opencontainers.image.version": "0.1"})) == 1
+    assert len(check(ready={**ready, "commit": None})) == 1 and len(check(commit="b" * 40)) == 2
 
 
-def test_the_dockerfile_names_the_version_of_the_source():
+def test_the_joint_image_is_never_a_release():
+    labels = {"org.opencontainers.image.version": version.label("both"), "org.opencontainers.image.revision": SHA}
+    ready = {"version": version.of("both")[0], "release": version.of("both")[1], "commit": SHA}
+    assert check_release_identity.problems("both", labels, ready, SHA, []) == []
+    assert check_release_identity.problems("both", labels, ready, SHA, [version.tag("medibot")]) == ["the joint image is never a release"]
+    with pytest.raises(ValueError):
+        version.tag("both")
+
+
+def test_the_dockerfile_has_an_image_for_each_application_with_its_version():
     text = (ROOT / "Dockerfile").read_text(encoding="utf-8")
-    assert f'org.opencontainers.image.version="{version.LABEL}"' in text
-    assert "LABEL org.opencontainers.image.revision=$GIT_COMMIT" in text
+    stages = dict(re.findall(r"^FROM base AS (\w+)\n(.*?)(?=^FROM |\Z)", text, re.M | re.S))
+    assert {"preventvital", "medibot", "both"} == set(stages) and text.rstrip().endswith(stages["both"].rstrip()), "without a target: both"
+    for name, stage in stages.items():
+        assert f'org.opencontainers.image.version="{version.label(name)}"' in stage and "image.revision=$GIT_COMMIT" in stage
+        assert (f"IMAGE_APPLICATION={name}" in stage) is (name != "both") and f"--from=files-{name} " in stage
 
 
 def test_the_ready_page_names_the_commit_only_when_it_is_known(app, monkeypatch):

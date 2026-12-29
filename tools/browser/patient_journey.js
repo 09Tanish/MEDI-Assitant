@@ -148,8 +148,9 @@ async function uploadAndConfirm(p, file, date, correctLdl) {
     await go(p, "/labs");
     await p.getByRole("heading", { name: "Understand Your Report in 2 Minutes" }).waitFor({ timeout: 15000 });
     await settle(p);
-    return { open: await p.locator("button[aria-expanded=true][aria-controls]").count(),
-             closed: await p.locator("button[aria-expanded=false][aria-controls]").count(),
+    return { open: await p.locator("button[aria-expanded=true][aria-controls]:not([aria-label^='Details of'])").count(),
+             // UX-03: "Details" of a result card opens on click in both views; this check is about the chart tables
+             closed: await p.locator("button[aria-expanded=false][aria-controls]:not([aria-label^='Details of'])").count(),
              text: (await p.textContent("main")).length };
   };
   const simple = await openTables("simple"), detail = await openTables("detailed");

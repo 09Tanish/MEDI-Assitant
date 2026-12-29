@@ -5,11 +5,15 @@ import { AppShell } from "@/components/shell/AppShell"
 import { HelpNow, helpStays } from "@/components/HelpNow"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
+import { stateOf, STATES } from "@/components/vita/AnswerState"
 import { AssistantMessage } from "@/components/vita/AssistantMessage"
-import { Composer } from "@/components/vita/Composer"
+import { Composer, MAX_CHARS } from "@/components/vita/Composer"
 import { ContextPanel } from "@/components/vita/ContextPanel"
 import { ConversationList } from "@/components/vita/ConversationList"
 import { api, ApiError } from "@/lib/api"
+import { useI18n } from "@/lib/i18n"
+import { useTexts } from "@/i18n/page"
+import { vitaChat } from "@/i18n/pages/vita"
 import type { ContextPanel as Ctx, Conversation, StoredMessage, User, VitaResponse, VitaStatus, VitaTool }
   from "@/lib/types"
 import { cn } from "@/lib/utils"
@@ -19,15 +23,22 @@ interface Msg { key: string; role: "user" | "assistant"; text?: string; response
 
 // PO-07: says what this server really uses. Unreviewed sources are possible in development only.
 const sourcesText = (s?: VitaStatus["sources"]) => s?.unreviewed_allowed
-  ? "Development: answers may quote sources that no clinician has reviewed; these are labelled."
-  : s?.approved === 0 ? "No source has been clinically reviewed yet, so general questions are not answered."
-    : "Answers quote only sources that a clinician has approved."
+  ? "sourcesDevelopment" : s?.approved === 0 ? "sourcesNone" : "sourcesApproved"
 
 let seq = 0
-// Phase 12 contextual actions link here as /vita?ask=<question>. The text is only placed in the composer.
+// Contextual actions link here as /vita?ask=<question> (?q= means the same). The text is only placed in the composer: the person
+// sends it, and from there it takes the same path as a typed question. It is not cut shorter than a typed one may be (UX-06):
+// a cut could drop the words that make it an emergency. One character over the limit keeps "too long" visible.
 const askParam = () => {
-  try { return (new URLSearchParams(window.location.search).get("ask") ?? "").slice(0, 400) } catch { return "" }
+  try {
+    const p = new URLSearchParams(window.location.search)
+    return (p.get("ask") ?? p.get("q") ?? "").slice(0, MAX_CHARS + 1)
+  } catch { return "" }
 }
+// "Use my records" switched off stays off on this browser until switched on again, so a link (a new page load) never turns it
+// back on by itself (UX-06). Only the choice is kept, never a question or a value.
+const offKey = (id: string) => `pv-vita-records-off:${id}`
+const recordsOn = (id: string) => { try { return localStorage.getItem(offKey(id)) !== "1" } catch { return true } }
 const key = () => `m${++seq}`
 
 function UserBubble({ text }: { text: string }) {
@@ -40,6 +51,7 @@ function UserBubble({ text }: { text: string }) {
 }
 
 function Thinking() {
+  const { t } = useTexts(vitaChat)
   return (
     <div className="flex items-center gap-3 text-sm text-muted-foreground" role="status">
       <span className="flex size-8 items-center justify-center rounded-full bg-brand-gradient text-white" aria-hidden="true">
@@ -49,21 +61,20 @@ function Thinking() {
         <span className="size-2 animate-pulse rounded-full bg-primary/60 [animation-delay:150ms]" />
         <span className="size-2 animate-pulse rounded-full bg-primary/60 [animation-delay:300ms]" />
       </span>
-      <span>VITA is checking safety and sources…</span>
+      <span>{t("checking")}</span>
     </div>
   )
 }
 
 function Welcome({ status, onPick }: { status?: VitaStatus; onPick: (t: string) => void }) {
+  const { t, rich } = useTexts(vitaChat)
   return (
     <div className="mx-auto flex max-w-2xl flex-col items-center px-2 py-8 text-center sm:py-14">
       <span className="flex size-14 items-center justify-center rounded-2xl bg-brand-gradient text-white shadow-lg"
         aria-hidden="true"><Sparkles className="size-7" /></span>
-      <h1 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">Ask <span className="text-brand-gradient">VITA</span></h1>
+      <h1 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">{rich("askHeading", { vita: <span className="text-brand-gradient">VITA</span> })}</h1>
       <p className="mt-2 max-w-lg text-sm text-muted-foreground">
-        General health information quoted from {status?.sources?.unreviewed_allowed ? "stored sources that are not yet clinically reviewed"
-          : "clinically reviewed sources"}, with citations, and explanations of your own records
-        exactly as you recorded them. VITA does not diagnose, prescribe or decide whether a result is normal.</p>
+        {t(status?.sources?.unreviewed_allowed ? "welcomeUnreviewed" : "welcomeReviewed")}</p>
       {status && !status.personal.available && (
         <p className="mt-3 flex items-start gap-2 rounded-lg bg-muted px-3 py-2 text-left text-xs text-muted-foreground">
           <Lock className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />{status.personal.message}</p>
@@ -73,7 +84,7 @@ function Welcome({ status, onPick }: { status?: VitaStatus; onPick: (t: string) 
           <button key={s.text} type="button" onClick={() => onPick(s.text)}
             className="flex min-h-14 items-center gap-2 rounded-xl border bg-card px-4 py-3 text-left text-sm font-medium
               transition-colors hover:border-primary/50 hover:bg-accent">
-            {s.personal && <Lock className="size-4 shrink-0 text-primary" aria-label="Uses your records" />}
+            {s.personal && <Lock className="size-4 shrink-0 text-primary" aria-label={t("usesRecords")} />}
             <span>{s.text}</span>
           </button>
         ))}
@@ -84,6 +95,8 @@ function Welcome({ status, onPick }: { status?: VitaStatus; onPick: (t: string) 
 
 export function VitaPage({ user }: { user: User }) {
   const qc = useQueryClient()
+  const { t: word } = useI18n()
+  const { t } = useTexts(vitaChat)
   const status = useQuery({ queryKey: ["vita-status"], queryFn: () => api<VitaStatus>("GET", "/vita/status") })
   const memory = status.data?.memory.available ?? false
   const personalAvailable = status.data?.personal.available ?? false
@@ -97,7 +110,14 @@ export function VitaPage({ user }: { user: User }) {
     queryFn: () => api<{ tools: VitaTool[] }>("GET", "/vita/tools") })
   const [messages, setMessages] = React.useState<Msg[]>([])
   const [active, setActive] = React.useState<string | null>(null)
-  const [personal, setPersonal] = React.useState(true)
+  const [personal, setPersonalState] = React.useState(() => recordsOn(user.id))
+  const setPersonal = (on: boolean) => {
+    setPersonalState(on)
+    try {
+      if (on) localStorage.removeItem(offKey(user.id))
+      else localStorage.setItem(offKey(user.id), "1")
+    } catch { /* storage unavailable: the choice lasts as long as the page */ }
+  }
   const [historyDrawer, setHistoryDrawer] = React.useState(false)
   const [ctxDrawer, setCtxDrawer] = React.useState(false)
   const [announce, setAnnounce] = React.useState("")
@@ -123,7 +143,8 @@ export function VitaPage({ user }: { user: User }) {
 
   const send = useMutation({
     mutationFn: (q: { text: string; pendingKey: string }) => api<VitaResponse>("POST", "/vita/messages", {
-      message: q.text, use_personal_context: personal && personalAvailable,
+      // before the status has arrived, the person's own choice is sent; the server checks consent and gates in any case
+      message: q.text, use_personal_context: personal && (status.data ? personalAvailable : true),
       ...(active ? { conversation_id: active } : {}),
     }),
     onSuccess: (r, q) => {
@@ -133,13 +154,14 @@ export function VitaPage({ user }: { user: User }) {
         setActive(r.conversation.id)
         qc.invalidateQueries({ queryKey: ["vita-conversations"] })
       }
-      setAnnounce(r.mode === "emergency" ? "Emergency information shown. Call 112." : "VITA answered.")
+      const state = stateOf(r.answer_state)
+      setAnnounce(r.mode === "emergency" ? t("announceEmergency")
+        : state ? word("vita.announce", { state: word(STATES[state].key) }) : t("announceAnswered"))
     },
     onError: (e, q) => {
-      const msg = e instanceof ApiError && e.status === 429 ? "Too many messages. Please wait a moment. In an emergency call 112."
-        : e instanceof ApiError && e.status === 401 ? "Your session has ended. Please sign in again. In an emergency call 112."
-        : e instanceof ApiError && e.code === "knowledge_loading" ? "VITA is preparing its library. Try again in a minute. In an emergency call 112."
-        : "VITA could not answer just now. In an emergency call 112."
+      const msg = t(e instanceof ApiError && e.status === 429 ? "errorTooMany"
+        : e instanceof ApiError && e.status === 401 ? "errorSession"
+        : e instanceof ApiError && e.code === "knowledge_loading" ? "errorLibrary" : "errorOther")
       setMessages((m) => m.map((x) => x.key === q.pendingKey ? { key: x.key, role: "assistant", error: msg,
         question: q.text } : x))
       setAnnounce(msg)
@@ -149,7 +171,7 @@ export function VitaPage({ user }: { user: User }) {
   const ask = (text: string) => {
     const pendingKey = key()
     setMessages((m) => [...m, { key: key(), role: "user", text }, { key: pendingKey, role: "assistant", pending: true }])
-    setAnnounce("VITA is answering.")
+    setAnnounce(t("answeringAnnounce"))
     send.mutate({ text, pendingKey })
   }
 
@@ -166,7 +188,7 @@ export function VitaPage({ user }: { user: User }) {
         return { key: key(), role: "assistant", response: m.response, question: lastQ }
       }))
     } catch {
-      setAnnounce("That conversation could not be opened.")
+      setAnnounce(t("openFailed"))
     }
   }
   const newChat = () => { setActive(null); setMessages([]); setHistoryDrawer(false) }
@@ -197,24 +219,24 @@ export function VitaPage({ user }: { user: User }) {
 
   const actions = (
     <>
-      <Button variant="ghost" size="icon" className="size-11 lg:hidden" aria-label="Conversation history"
+      <Button variant="ghost" size="icon" className="size-11 lg:hidden" aria-label={t("historyButton")}
         onClick={() => setHistoryDrawer(true)}><History aria-hidden="true" /></Button>
-      <Button variant="ghost" size="icon" className="size-11 xl:hidden" aria-label="Show your health context"
+      <Button variant="ghost" size="icon" className="size-11 xl:hidden" aria-label={t("contextShow")}
         onClick={() => setCtxDrawer(true)}><PanelRight aria-hidden="true" /></Button>
       <Button variant="ghost" size="icon" className="hidden size-11 xl:inline-flex" aria-expanded={ctxOpen}
-        aria-controls="vita-context" aria-label={ctxOpen ? "Hide your health context" : "Show your health context"}
+        aria-controls="vita-context" aria-label={ctxOpen ? t("contextHide") : t("contextShow")}
         onClick={toggleCtx}>{ctxOpen ? <PanelRightClose aria-hidden="true" /> : <PanelRight aria-hidden="true" />}</Button>
     </>
   )
 
   const busy = send.isPending
   return (
-    <AppShell current="vita" title="VITA AI" user={user} actions={actions} fullHeight>
+    <AppShell current="vita" title={t("appTitle")} user={user} actions={actions} fullHeight>
       <div className="flex min-h-0 flex-1">
-        <aside aria-label="Conversations" className="hidden w-72 shrink-0 border-r bg-card/40 lg:block">
+        <aside aria-label={t("conversations")} className="hidden w-72 shrink-0 border-r bg-card/40 lg:block">
           <div className="sticky top-16 h-[calc(100dvh-4rem)]">{list}</div>
         </aside>
-        <section aria-label="Chat with VITA" className="flex min-w-0 flex-1 flex-col">
+        <section aria-label={t("chat")} className="flex min-w-0 flex-1 flex-col">
           <div className="flex-1 px-3 py-4 sm:px-6">
             <div className="mx-auto flex max-w-3xl flex-col gap-6">
               {messages.length === 0 ? <Welcome status={status.data} onPick={ask} /> : messages.map((m, i) => {
@@ -226,7 +248,7 @@ export function VitaPage({ user }: { user: User }) {
                     <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                     <div className="flex-1">{m.error}</div>
                     <Button size="sm" variant="outline" onClick={() => retry(m.question)}><RotateCcw aria-hidden="true" />
-                      Retry</Button>
+                      {t("retry")}</Button>
                   </div>
                 )
                 return m.response ? <div key={m.key} ref={i === messages.length - 1 ? lastRef : undefined}><AssistantMessage
@@ -240,18 +262,18 @@ export function VitaPage({ user }: { user: User }) {
               <HelpNow lasting={helpStays(messages)} className="mb-2 rounded-xl" />
               <Composer onSend={ask} busy={busy} personal={personal} setPersonal={setPersonal}
                 personalAvailable={personalAvailable} offReason={status.data?.personal.reason} initialText={askParam()} />
-              <p className="mt-2 text-center text-[11px] text-muted-foreground">
+              <p className="mt-2 text-center text-sm text-muted-foreground">
                 {status.data?.generation.mode === "extractive"
-                  ? `${sourcesText(status.data.sources)} No generative model writes medical text. `
-                  : ""}{memory ? "This conversation is saved (encrypted)." : "Not saved: conversation memory is off."}
+                  ? `${t(sourcesText(status.data.sources))} ${t("noModel")} `
+                  : ""}{memory ? t("saved") : t("notSaved")}
               </p>
             </div>
           </div>
         </section>
-        <aside id="vita-context" aria-label="Your health context" className={cn("hidden w-80 shrink-0 border-l bg-card/40",
+        <aside id="vita-context" aria-label={t("contextTitle")} className={cn("hidden w-80 shrink-0 border-l bg-card/40",
           ctxOpen && "xl:block")}>
           <div className="sticky top-16 h-[calc(100dvh-4rem)] overflow-y-auto">
-            <h2 className="border-b px-4 py-3 text-sm font-semibold">Your health context</h2>
+            <h2 className="border-b px-4 py-3 text-sm font-semibold">{t("contextTitle")}</h2>
             <ContextPanel data={ctx.data} loading={ctx.isLoading} tools={toolList.data?.tools} />
           </div>
         </aside>
@@ -260,15 +282,15 @@ export function VitaPage({ user }: { user: User }) {
 
       <Sheet open={historyDrawer} onOpenChange={setHistoryDrawer}>
         <SheetContent side="left" className="w-[85vw] max-w-xs p-0">
-          <SheetHeader className="border-b"><SheetTitle>Conversations</SheetTitle>
-            <SheetDescription className="sr-only">Saved VITA conversations</SheetDescription></SheetHeader>
+          <SheetHeader className="border-b"><SheetTitle>{t("conversations")}</SheetTitle>
+            <SheetDescription className="sr-only">{t("savedVita")}</SheetDescription></SheetHeader>
           {list}
         </SheetContent>
       </Sheet>
       <Sheet open={ctxDrawer} onOpenChange={setCtxDrawer}>
         <SheetContent side="right" className="w-[90vw] max-w-sm overflow-y-auto p-0">
-          <SheetHeader className="border-b"><SheetTitle>Your health context</SheetTitle>
-            <SheetDescription>What VITA could use from your own records</SheetDescription></SheetHeader>
+          <SheetHeader className="border-b"><SheetTitle>{t("contextTitle")}</SheetTitle>
+            <SheetDescription>{t("contextAbout")}</SheetDescription></SheetHeader>
           <ContextPanel data={ctx.data} loading={ctx.isLoading} tools={toolList.data?.tools} />
         </SheetContent>
       </Sheet>

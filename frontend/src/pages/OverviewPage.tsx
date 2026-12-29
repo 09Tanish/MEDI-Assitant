@@ -1,200 +1,231 @@
-// Home (Phase 12, §11). Only real, recorded data: the latest confirmed report's counts and laboratory flags (from the
-// server's report summary), the latest recorded readings with the previous one beside them, goals, joined programs
-// and VITA. Nothing is calculated, scored or invented here; an area without data says so and links to where it is added.
-import { useQueries, useQuery } from "@tanstack/react-query"
-import {
-  Activity, AlertOctagon, ArrowRight, CalendarDays, ClipboardCheck, ClipboardList, DatabaseZap, FlaskConical, Gauge, HeartPulse, ListChecks, Lock, Sparkles, Target, Upload,
-} from "lucide-react"
+// Home (UX-02). One answer from the server (GET /me/home) gives every part with its own {status, body}: a part that is
+// refused, closed or failed looks different from a part that is empty. Order: what waits for you, the results of the
+// last confirmed report as a row of names, your own readings, then what is switched off and why. Nothing is calculated,
+// scored or graded here, and no chart library is loaded.
+import * as React from "react"
+import { useQuery } from "@tanstack/react-query"
+import { AlertOctagon, ArrowRight, Lock, Sparkles, Upload } from "lucide-react"
 import { AppShell } from "@/components/shell/AppShell"
-import { Page, Panel, Section } from "@/components/page"
-import { useDqSummary } from "@/components/health/InputReadiness"
-import { HealthCategoryCard } from "@/components/health/HealthCategoryCard"
-import { ReportDistributionDonut } from "@/components/health/ReportDistributionDonut"
-import { StatusBadge, fmtDate } from "@/components/health/status"
+import { ErrorState, Page, PageHeader, Panel, Section } from "@/components/page"
+import { Locked } from "@/components/health/Locked"
+import { StatePanel } from "@/components/health/StatePanel"
+import { ValueCard } from "@/components/health/ValueCard"
+import { fmtDate } from "@/components/health/status"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { api } from "@/lib/api"
-import type { LabReport, ReportSummary } from "@/lib/health"
-import type { User, VitaStatus } from "@/lib/types"
+import type { Bucket, LabReport, ReportSummary, SummaryObservation } from "@/lib/health"
+import type { User } from "@/lib/types"
+import { useTexts } from "@/i18n/page"
+import { overview } from "@/i18n/pages/overview"
 
+interface Refusal { code?: string; error?: string }
+export interface Part<T> { status: number; body: T & Refusal }
 interface Vital { id: string; kind: string; label: string; measured_at: string; values: Record<string, { value: string; unit: string }> }
-interface Goal { id: string; title: string; status: string; progress?: { latest_value: string | null; target_value: string
-  unit: string; status: string } | null }
-export interface Enrollment { id: string; status: string; program: { name: string } }
-export interface Readiness { status: string; mode: string | null }
-export interface Consents { status: Record<string, { granted: boolean }> }
-
-const opt = <T,>(path: string) => () => api<T>("GET", path).catch(() => null)
-const vitalText = (v: Vital) => {
-  const e = Object.entries(v.values)
-  if (v.kind === "blood_pressure" && v.values.systolic && v.values.diastolic)
-    return `${v.values.systolic.value}/${v.values.diastolic.value} ${v.values.systolic.unit}`
-  return e.map(([, x]) => `${x.value} ${x.unit}`).join(", ")
+interface Care { id: string; title: string; status: string; due_at: string | null; past_due: boolean }
+interface Readiness { status: string }
+export interface Home {
+  reports: Part<{ reports: LabReport[] }>
+  latest_report: (Part<ReportSummary> & { report_id: string }) | null
+  vitals: Part<{ observations: Vital[] }>
+  care: Part<{ items: Care[] }>
+  data_quality: Part<{ laboratory: { duplicate_groups_needing_review?: number; conflict_groups_needing_review?: number }
+    vitals: { unconfirmed_device_readings?: number } }>
+  score_readiness: Part<Readiness>; risk_readiness: Part<Readiness>; program_readiness: Part<Readiness>
 }
 
-function LatestReport({ report }: { report: LabReport }) {
-  const s = useQuery({ queryKey: ["report-summary", report.id], queryFn: () => api<ReportSummary>("GET", `/labs/reports/${report.id}/summary`) })
-  if (s.isLoading) return <Skeleton className="h-64" />
-  if (!s.data) return <p className="text-sm text-muted-foreground">The summary of this report could not be loaded.</p>
-  return <LatestReportView report={report} d={s.data} />
+/** Why a part has no content. `consent`: the person has not allowed it. `locked`: the service keeps it closed. */
+export type PartState = "ok" | "consent" | "locked" | "error"
+const CLOSED = ["capability_not_released", "service_suspended", "release_status_unavailable", "pilot_participants_only", "recovery_in_progress"]
+export const partState = (p: Part<unknown>): PartState => p.status === 200 ? "ok"
+  : p.body?.code === "consent_required" ? "consent" : CLOSED.includes(p.body?.code ?? "") ? "locked" : "error"
+
+type Key = keyof typeof overview.texts
+const hasWords = (key: string): key is Key => Object.hasOwn(overview.texts, key)
+const whyClosed = (p: Part<unknown>, t: (key: Key) => string) => {
+  const key = `closed.${p.body?.code ?? ""}`
+  return t(hasWords(key) ? key : "notApproved")
 }
 
-export function LatestReportView({ report, d }: { report: LabReport; d: ReportSummary }) {
-  const t = d.totals
-  // The server lists these as observation ids (Phase 22 fix: they were looked up by name, so ids were shown and every
-  // result outside its range was labelled "above").
-  const byId = new Map(d.observations.map((o) => [o.observation_id, o]))
-  const pick = (ids: string[]) => ids.map((i) => byId.get(i)).filter((o) => o !== undefined)
-  const outside = pick(d.outside_range), flagged = pick(d.lab_flagged)
+/** A part that could not be shown: switched off (by the service or by your choice), or not known. */
+function Refused({ part, name }: { part: Part<unknown>; name: string }) {
+  const { t } = useTexts(overview)
+  const state = partState(part)
+  if (state === "consent") return <Locked name={name} reason={t("noPermission")}
+    action={<a className="font-medium text-primary underline" href="/my-data">{t("seeAllowed")}</a>} />
+  if (state === "locked") return <Locked name={name} reason={whyClosed(part, t)} />
+  return <StatePanel state="not_known" title={t("notKnown", { name })}>{t("partFailed")}</StatePanel>
+}
+
+const vitalText = (v: Vital) => v.kind === "blood_pressure" && v.values.systolic && v.values.diastolic
+  ? `${v.values.systolic.value}/${v.values.diastolic.value} ${v.values.systolic.unit}`
+  : Object.values(v.values).map((x) => `${x.value} ${x.unit}`).join(", ")
+
+// The same mark, colour and weight for every result: the position against the printed range is not a judgement.
+const MARK: Record<Bucket, string> = { above: "↑", below: "↓", within: "•", outside_expected: "≠", unavailable: "?" }
+
+export function LatestReportView({ d }: { d: ReportSummary }) {
+  const { t } = useTexts(overview)
+  const [open, setOpen] = React.useState<string | null>(null)
+  const shown = d.observations.find((o) => o.observation_id === open)
+  // The server lists these as observation ids, never names.
+  const flagged = d.observations.filter((o) => d.lab_flagged.includes(o.observation_id))
+  const used = (Object.keys(MARK) as Bucket[]).filter((b) => d.observations.some((o) => o.comparison === b))
   return (
-    <div className="flex flex-col gap-4">
-      {d.lab_critical.length > 0 && (
-        <div role="alert" className="flex gap-3 rounded-xl border-2 border-status-critical/50 bg-status-critical-soft p-3 text-sm">
-          <AlertOctagon className="size-5 shrink-0 text-status-critical" aria-hidden="true" />
-          <p><strong>The laboratory marked {d.lab_critical.length} result{d.lab_critical.length > 1 ? "s" : ""} as critical.</strong>
-            {" "}Contact your doctor or the laboratory promptly. If you feel unwell now, call <a className="font-bold underline" href="tel:112">112</a>.</p>
-        </div>)}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-        <ReportDistributionDonut s={d} />
-        <div className="flex flex-col gap-3 text-sm">
-          <div className="rounded-xl border p-3">
-            <h3 className="font-semibold">Outside the printed range</h3>
-            {d.outside_range.length ? <ul className="mt-1 flex flex-wrap gap-1.5">{outside.map((o) =>
-              <li key={o.observation_id}><StatusBadge bucket={o.comparison} critical={o.lab_critical} short /> <span className="ml-1">{o.name}</span></li>)}</ul> : <p className="text-muted-foreground">No result was outside the range printed on this report.</p>}
-          </div>
-          <div className="rounded-xl border p-3">
-            <h3 className="font-semibold">Flags printed by the laboratory</h3>
-            <p className="text-muted-foreground">{flagged.length ? flagged.map((o) => `${o.name} (${o.printed_flag_text ?? o.printed_flag})`).join(", ") : "None printed."}</p>
-          </div>
-          <div className="rounded-xl border p-3">
-            <h3 className="font-semibold">Missing information</h3>
-            <p className="text-muted-foreground">{d.missing_information.length ? `${d.missing_information.length} item${
-              d.missing_information.length > 1 ? "s" : ""} — see the report page` : "Nothing missing for this report."}</p>
-          </div>
-          <p className="px-1 text-xs text-muted-foreground">{t.observations} results confirmed by you. Inside the printed range is
-            not proof of good health; outside it is not a diagnosis.</p>
-        </div>
-      </div>
-      <div className="flex flex-wrap gap-2">
-        <Button asChild className="min-h-11"><a href={`/labs?report=${report.id}`}>Understand this report<ArrowRight aria-hidden="true" /></a></Button>
-        <Button asChild variant="outline" className="min-h-11"><a href="/trends"><Activity aria-hidden="true" />My trends</a></Button>
-      </div>
-    </div>
+    <Panel className="flex flex-col gap-3 text-sm">
+      <p className="text-muted-foreground">{t("selectName", { lab: d.report.lab_name ?? t("noLab"), date: fmtDate(d.report.sample_date) })}</p>
+      <ul className="flex flex-wrap gap-2" aria-label={t("reportResults")}>
+        {d.observations.map((o) => (
+          <li key={o.observation_id} className="min-w-0 max-w-full">
+            <Button variant="outline" className="h-auto min-h-11 max-w-full justify-start gap-2 text-left whitespace-normal"
+              aria-expanded={open === o.observation_id} aria-controls={open === o.observation_id ? "home-value" : undefined}
+              onClick={() => setOpen(open === o.observation_id ? null : o.observation_id)}>
+              <span aria-hidden="true" className="w-3 shrink-0 text-center font-bold">{MARK[o.comparison]}</span>
+              <span className="min-w-0 break-words">{o.name}<span className="sr-only">, {t(`mark.${o.comparison}`)}</span>
+                {o.lab_critical && <span className="block font-semibold">{t("labCritical")}</span>}</span>
+            </Button>
+          </li>))}
+      </ul>
+      {shown && <div id="home-value"><Value o={shown} lab={d.report.lab_name} /></div>}
+      <p className="text-muted-foreground">{used.map((b) => `${MARK[b]} ${t(`mark.${b}`)}`).join(" · ")}</p>
+      {flagged.length > 0 && <p>{t("flags", { flags: flagged.map((o) => `${o.name} (${o.printed_flag_text ?? o.printed_flag})`).join(", ") })}</p>}
+      {d.missing_information.length > 0 && <p>{t(d.missing_information.length > 1 ? "missingMany" : "missingOne", { count: d.missing_information.length })}</p>}
+      <p className="text-muted-foreground">{t("notProof")}</p>
+    </Panel>
+  )
+}
+
+function Value({ o, lab }: { o: SummaryObservation; lab: string | null }) {
+  const { t } = useTexts(overview)
+  return <ValueCard name={o.name} value={o.value} comparator={o.comparator} unit={o.unit} range={o.range_used}
+    reportedRange={o.reported_range} comparison={o.comparison} labCritical={o.lab_critical} date={o.sample_date} confirmed
+    source={t("sourceUpload", { lab: lab ?? t("noLab") })} />
+}
+
+function Waiting({ h }: { h: Home }) {
+  const { t } = useTexts(overview)
+  const reports = h.reports.status === 200 ? h.reports.body.reports : []
+  const count = (status: string) => reports.filter((r) => r.status === status).length
+  const dq = h.data_quality.status === 200 ? h.data_quality.body : null
+  const care = h.care.status === 200 ? h.care.body.items.filter((i) => i.status === "planned") : []
+  const next = care.filter((i) => i.due_at && !i.past_due).sort((a, b) => a.due_at!.localeCompare(b.due_at!))[0]
+  const rows: { key: string; href: string; text: string }[] = []
+  const add = (n: number, key: string, href: string, one: Key, more: Key) => { if (n) rows.push({ key, href, text: t(n > 1 ? more : one, { count: n }) }) }
+  add(count("review_required"), "review", "/labs", "checkOne", "checkMany")
+  add(count("failed"), "failed", "/labs", "failedOne", "failedMany")
+  add((dq?.laboratory.duplicate_groups_needing_review ?? 0) + (dq?.laboratory.conflict_groups_needing_review ?? 0), "dq", "/data-quality",
+    "questionOne", "questionMany")
+  add(dq?.vitals.unconfirmed_device_readings ?? 0, "device", "/health-profile", "deviceOne", "deviceMany")
+  for (const i of care.filter((x) => x.past_due)) rows.push({ key: i.id, href: "/care-plan", text: t("passed", { title: i.title, date: fmtDate(i.due_at, true) }) })
+  if (next) rows.push({ key: next.id, href: "/care-plan", text: t("comingUp", { title: next.title, date: fmtDate(next.due_at, true) }) })
+  const unknown = [h.reports, h.data_quality, h.care].some((p) => partState(p) === "error")
+  return (
+    <Section title={t("waiting")} id="waiting">
+      {rows.length > 0 && <Panel className="py-1 sm:py-1"><ul className="divide-y text-sm">{rows.map((r) => (
+        <li key={r.key}><a className="flex min-h-11 items-center justify-between gap-2 py-2 font-medium break-words" href={r.href}>
+          <span className="min-w-0">{r.text}</span><ArrowRight className="size-4 shrink-0 text-primary" aria-hidden="true" /></a></li>))}</ul></Panel>}
+      {unknown ? <StatePanel state="not_known">{t("notAllChecked")}</StatePanel>
+        : rows.length === 0 && <p className="text-sm">{t("nothingWaiting")}</p>}
+    </Section>
+  )
+}
+
+function Results({ h }: { h: Home }) {
+  const { t } = useTexts(overview)
+  const latest = h.latest_report
+  return (
+    <Section title={t("lastResults")} id="latest" actions={latest && <Button asChild variant="outline" className="min-h-11">
+      <a href={`/labs?report=${latest.report_id}`}>{t("openReport")}<ArrowRight aria-hidden="true" /></a></Button>}>
+      {h.reports.status !== 200 ? <Refused part={h.reports} name={t("labReports")} />
+        : !latest ? <StatePanel state="not_measured" title={t("noConfirmed")}
+          action={<a className="font-medium text-primary underline" href="/labs">{t("upload")}</a>}>
+          {t("appear")}</StatePanel>
+          : latest.status !== 200 ? <Refused part={latest} name={t("summaryName")} />
+            : <LatestReportView d={latest.body} />}
+    </Section>
+  )
+}
+
+function Readings({ part }: { part: Home["vitals"] }) {
+  const { t } = useTexts(overview)
+  // Latest and previous reading per kind, exactly as recorded (no differences computed).
+  const byKind = new Map<string, Vital[]>()
+  for (const v of part.status === 200 ? [...part.body.observations].sort((a, b) => b.measured_at.localeCompare(a.measured_at)) : [])
+    byKind.set(v.kind, [...(byKind.get(v.kind) ?? []), v])
+  return (
+    <Section title={t("readings")} id="readings">
+      {part.status !== 200 ? <Refused part={part} name={t("readingsName")} /> : byKind.size === 0
+        ? <StatePanel state="not_measured" title={t("noReadings")}
+          action={<a className="font-medium text-primary underline" href="/health-profile">{t("addReading")}</a>} />
+        : <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">{[...byKind.values()].map(([latest, prev]) => (
+          <li key={latest.kind} className="min-w-0 rounded-2xl border bg-card p-4 text-sm break-words">
+            <h3 className="font-semibold">{latest.label}</h3>
+            <p className="text-xl font-bold tabular-nums">{vitalText(latest)}</p>
+            <p>{t("recorded", { date: fmtDate(latest.measured_at) })}</p>
+            <p className="text-muted-foreground">{prev ? t("previous", { value: vitalText(prev), date: fmtDate(prev.measured_at) }) : t("noPrevious")}</p>
+          </li>))}</ul>}
+    </Section>
+  )
+}
+
+function SwitchedOff({ h }: { h: Home }) {
+  const { t, rich } = useTexts(overview)
+  const off: { name: string; why: string; href: string }[] = []
+  const unknown: string[] = []
+  for (const [name, part, href] of [[t("vitalScore"), h.score_readiness, "/vital-score"], [t("risks"), h.risk_readiness, "/risks"],
+    [t("programs"), h.program_readiness, "/programs"]] as const) {
+    const state = partState(part)
+    if (state === "error") unknown.push(name)
+    else if (state !== "ok") off.push({ name, href, why: whyClosed(part, t) })
+    else if (part.body.status !== "available") off.push({ name, href, why: t("noMethod") })
+  }
+  const care = partState(h.care)
+  if (care === "consent") off.push({ name: t("carePlan"), href: "/my-data", why: t("noPermission") })
+  if (care === "locked") off.push({ name: t("carePlan"), href: "/care-plan", why: whyClosed(h.care, t) })
+  if (!off.length && !unknown.length) return null
+  return (
+    <Section title={t("switchedOff")} id="off">
+      {off.length > 0 && <Panel className="flex flex-col gap-1 text-sm">
+        <ul>{off.map((x) => <li key={x.name}><a className="flex min-h-11 items-center gap-2 py-1" href={x.href}>
+          <Lock className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+          <span className="min-w-0">{rich("isOff", { name: <strong>{x.name}</strong>, why: x.why })}</span></a></li>)}</ul>
+        <p className="font-medium">{t("saysNothing")}</p>
+      </Panel>}
+      {unknown.length > 0 && <StatePanel state="not_known">{t("unchecked", { names: unknown.join(", ") })}</StatePanel>}
+    </Section>
   )
 }
 
 export function OverviewPage({ user }: { user: User }) {
-  const consents = useQuery({ queryKey: ["consents"], queryFn: opt<Consents>("/me/consents") })
-  const g = (p: string) => !!consents.data?.status[p]?.granted
-  const labsOk = g("health_data_storage") && g("lab_report_processing")
-  const [reports, vitals, goals, enr, vita, score, risk, prog] = useQueries({ queries: [
-    { queryKey: ["lab-reports"], enabled: labsOk, queryFn: () => api<{ reports: LabReport[] }>("GET", "/labs/reports") },
-    { queryKey: ["vitals"], enabled: g("health_data_storage") && g("health_tracking"), queryFn: opt<{ observations: Vital[] }>("/health/vitals") },
-    { queryKey: ["goals"], enabled: g("health_data_storage"), queryFn: opt<{ goals: Goal[] }>("/health/goals") },
-    { queryKey: ["programs", "enrollments"], enabled: g("health_data_storage"), queryFn: opt<{ enrollments: Enrollment[] }>("/programs/enrollments") },
-    { queryKey: ["vita-status"], queryFn: () => api<VitaStatus>("GET", "/vita/status") },
-    { queryKey: ["score-ready"], queryFn: opt<Readiness>("/vital-score/readiness") },
-    { queryKey: ["risk-ready"], queryFn: opt<Readiness>("/risks/readiness") },
-    { queryKey: ["prog-ready"], queryFn: opt<Readiness>("/programs/readiness") },
-  ] })
-  const dq = useDqSummary(g("health_data_storage"))
-  const care = useQuery({ queryKey: ["care"], enabled: g("health_data_storage") && g("care_planning"),
-    queryFn: opt<{ items: { id: string; kind: string; title: string; status: string; due_at: string | null; past_due: boolean }[] }>("/experience/care") })
-  const upcoming = (care.data?.items ?? []).filter((i) => i.status === "planned" && i.due_at && !i.past_due)
-    .sort((a, b) => a.due_at!.localeCompare(b.due_at!))
-  const lab = dq.data?.laboratory, chart = lab?.readiness?.trend_chart
-  const confirmed = (reports.data?.reports ?? []).filter((r) => r.status === "confirmed")
-    .sort((a, b) => (b.sample_date ?? "").localeCompare(a.sample_date ?? "") || (b.confirmed_at ?? "").localeCompare(a.confirmed_at ?? ""))
-  const waiting = (reports.data?.reports ?? []).filter((r) => r.status === "review_required").length
-  // Latest and previous reading per kind, exactly as recorded (no differences computed).
-  const byKind = new Map<string, Vital[]>()
-  for (const v of (vitals.data?.observations ?? []).slice().sort((a, b) => b.measured_at.localeCompare(a.measured_at)))
-    byKind.set(v.kind, [...(byKind.get(v.kind) ?? []), v])
-  const openGoals = (goals.data?.goals ?? []).filter((x) => x.status === "active")
-  const active = (enr.data?.enrollments ?? []).filter((e) => e.status !== "left")
-  const assess = (r?: Readiness | null) => !r ? "Status unavailable" : r.status === "available"
-    ? (r.mode === "demonstration" ? "Demonstration only (synthetic)" : "Available") : "Not available: no approved configuration"
+  const { t, rich } = useTexts(overview)
+  const home = useQuery({ queryKey: ["home"], queryFn: () => api<Home>("GET", "/me/home") })
+  const h = home.data
+  const latest = h?.latest_report
+  const critical = latest?.status === 200 ? latest.body.lab_critical.length : 0
   return (
-    <AppShell current="overview" title="Home" user={user}>
+    <AppShell current="overview" title={t("title")} user={user}>
       <Page>
-        <section className="relative overflow-hidden rounded-2xl border bg-card p-5 sm:p-7">
-          <div className="absolute inset-x-0 top-0 h-1.5 bg-brand-gradient" aria-hidden="true" />
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Your health records</h1>
-              <p className="mt-1 max-w-2xl text-sm text-muted-foreground">Everything here comes from what you uploaded, confirmed or
-                recorded. PreventVital explains your records; it does not diagnose. Signed in as {user.email}.</p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <Button asChild className="min-h-11"><a href="/labs"><Upload aria-hidden="true" />Upload a report</a></Button>
-              <Button asChild variant="outline" className="min-h-11"><a href="/vita"><Sparkles aria-hidden="true" />Ask VITA</a></Button>
-            </div>
-          </div>
-        </section>
-
-        <Section title="Latest confirmed report" id="latest" description={confirmed[0] ? `${confirmed[0].lab_name ?? "Laboratory not recorded"} ·
-          sample date ${fmtDate(confirmed[0].sample_date)} · confirmed ${fmtDate(confirmed[0].confirmed_at)}` : undefined}>
-          <Panel>
-            {consents.isLoading || reports.isLoading ? <Skeleton className="h-48" /> : !labsOk ? (
-              <p className="flex items-center gap-2 text-sm"><Lock className="size-4 text-muted-foreground" aria-hidden="true" />Lab reports
-                need your permission to store and process them. <a className="font-medium text-primary underline" href="/labs">Set this up</a></p>
-            ) : !confirmed.length ? (
-              <p className="text-sm">No confirmed report yet.{waiting ? ` ${waiting} report${waiting > 1 ? "s are" : " is"} waiting for you to check and confirm.` : ""}
-                {" "}<a className="font-medium text-primary underline" href="/labs">{waiting ? "Review now" : "Upload a report"}</a></p>
-            ) : <LatestReport report={confirmed[0]} />}
-            {waiting > 0 && confirmed.length > 0 && <p className="mt-3 text-sm"><a className="font-medium text-primary underline" href="/labs">
-              {waiting} report{waiting > 1 ? "s" : ""} waiting for your confirmation</a></p>}
-          </Panel>
-        </Section>
-
-        <Section title="Your records at a glance" id="records" description="How complete your records are. This is not a measure of health.">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <HealthCategoryCard title="Confirmed results" icon={ClipboardCheck} href="/data-quality" state={lab?.confirmed ? "recorded" : "missing"}
-              value={lab?.confirmed || undefined} detail={lab?.confirmed ? "Laboratory results you checked and confirmed." : "No confirmed results yet."} />
-            <HealthCategoryCard title="Waiting for you" icon={ClipboardList} href="/labs" state={lab?.unconfirmed ? "recorded" : "missing"}
-              value={lab?.unconfirmed || undefined} detail={lab?.unconfirmed ? "Results read from a report that you have not confirmed." : "Nothing is waiting for confirmation."} />
-            <HealthCategoryCard title="Ready to use" icon={DatabaseZap} href="/data-quality" state={chart?.considered ? "recorded" : "missing"}
-              value={chart?.considered ? `${chart.eligible} of ${chart.considered}` : undefined}
-              detail={chart?.considered ? "Confirmed results complete enough for charts." : "No results to check yet."} footnote="About your records, not your health." />
-            <HealthCategoryCard title="Coming up" icon={CalendarDays} href="/care-plan" state={!g("care_planning") ? "locked" : upcoming.length ? "recorded" : "missing"}
-              value={upcoming.length || undefined} detail={!g("care_planning") ? "Keep appointments and reminders here if you allow it." : upcoming.length
-                ? `${upcoming[0].title}, ${fmtDate(upcoming[0].due_at, true)}` : "No planned appointment or reminder."} footnote="Entered by you. No alerts are sent." />
-          </div>
-        </Section>
-
-        <Section title="Recorded readings and goals">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {!g("health_tracking") ? <HealthCategoryCard title="Readings" icon={HeartPulse} href="/health-profile" state="locked"
-              detail="Recording readings needs your permission for health tracking." /> : byKind.size === 0
-              ? <HealthCategoryCard title="Readings" icon={HeartPulse} href="/health-profile" state="missing" detail="No readings recorded yet." />
-              : [...byKind.values()].slice(0, 4).map(([latest, prev]) => (
-                <HealthCategoryCard key={latest.kind} title={latest.label} icon={HeartPulse} href="/health-profile" value={vitalText(latest)}
-                  detail={`Recorded ${fmtDate(latest.measured_at)}`} footnote={prev ? `Previous: ${vitalText(prev)} on ${fmtDate(prev.measured_at)}`
-                    : "No previous reading"} />))}
-            <HealthCategoryCard title="Goals you set" icon={Target} href="/health-profile" state={openGoals.length ? "recorded" : "missing"}
-              value={openGoals.length || undefined} detail={openGoals.length ? openGoals.slice(0, 3).map((x) => x.title).join(" · ")
-                : "No active goals."} footnote="Progress is compared with the target you set, not a medical assessment." />
-            <HealthCategoryCard title="Programs you joined" icon={ListChecks} href="/programs" state={active.length ? "recorded" : "missing"}
-              value={active.length || undefined} detail={active.length ? active.map((e) => e.program.name).join(" · ") : "You have not joined a program."} />
-          </div>
-        </Section>
-
-        <Section title="Prevention tools" description="Each runs only with a clinician-approved configuration.">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <HealthCategoryCard title="Vital Score" icon={Gauge} href="/vital-score" state={score.data?.status === "available" ? "recorded" : "unavailable"} detail={assess(score.data)} />
-            <HealthCategoryCard title="Risk insights" icon={HeartPulse} href="/risks" state={risk.data?.status === "available" ? "recorded" : "unavailable"} detail={assess(risk.data)} />
-            <HealthCategoryCard title="Programs" icon={ListChecks} href="/programs" state={prog.data?.status === "available" ? "recorded" : "unavailable"} detail={assess(prog.data)} />
-          </div>
-        </Section>
-
-        <Panel className="flex flex-col gap-3 bg-brand-pale-blue sm:flex-row sm:items-center">
-          <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-card text-primary"><Sparkles className="size-6" aria-hidden="true" /></span>
-          <div className="flex-1"><h2 className="font-semibold">VITA, your records assistant</h2><p className="text-sm text-muted-foreground">
-            {vita.data?.assistant?.note ?? "Ask about your confirmed results or general health topics."}</p></div>
-          <Button asChild className="min-h-11"><a href="/vita">Open VITA<ArrowRight aria-hidden="true" /></a></Button>
-        </Panel>
-        <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><FlaskConical className="size-3.5" aria-hidden="true" />
-          No appointments, diagnoses or assessments are shown unless they exist in your records.</p>
+        {user.roles.some((r) => r === "clinician" || r === "admin") && <nav aria-label={t("staffNav")} className="flex flex-wrap items-center gap-x-4 rounded-2xl border-2 bg-card px-4 py-2 text-sm">
+          <span className="font-semibold">{t("staffWork")}</span>
+          <a className="inline-flex min-h-11 items-center text-primary underline" href="/workspace">{t("workspace")}</a>
+          <a className="inline-flex min-h-11 items-center text-primary underline" href="/review">{t("review")}</a>
+          <span className="text-muted-foreground">{t("belowOwn")}</span></nav>}
+        <PageHeader title={t("records")} description={t("intro")}
+          actions={<>
+            <Button asChild className="min-h-11"><a href="/labs"><Upload aria-hidden="true" />{t("upload")}</a></Button>
+            <Button asChild variant="outline" className="min-h-11"><a href="/vita"><Sparkles aria-hidden="true" />{t("askVita")}</a></Button></>} />
+        {home.isLoading ? <Skeleton className="h-72" /> : !h ? <ErrorState error={home.error} what={t("recordsWhat")} /> : <>
+          {critical > 0 && (
+            <div role="alert" className="flex gap-3 rounded-xl border-2 border-status-critical/50 bg-status-critical-soft p-3 text-sm">
+              <AlertOctagon className="size-5 shrink-0 text-status-critical" aria-hidden="true" />
+              <p><strong>{t(critical > 1 ? "criticalMany" : "criticalOne", { count: critical })}</strong>
+                {" "}{rich("criticalAction", { phone: <a className="font-bold underline" href="tel:112">112</a> })}</p>
+            </div>)}
+          <Waiting h={h} />
+          <Results h={h} />
+          <Readings part={h.vitals} />
+          <SwitchedOff h={h} />
+        </>}
       </Page>
     </AppShell>
   )

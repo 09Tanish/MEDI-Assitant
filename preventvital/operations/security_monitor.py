@@ -9,9 +9,10 @@ from __future__ import annotations
 import json
 import os
 from datetime import datetime, timedelta
+from ipaddress import ip_address
 from pathlib import Path
 
-from sqlalchemy import func, select
+from sqlalchemy import func, select, text
 
 from ..core.models import PUBLIC_REGISTRATION_ROLE, AuditEvent, DataDeletionRequest, Role, StaffSecondFactor, UserRole
 from ..assurance.models import IncidentReport
@@ -57,13 +58,36 @@ def _recovery_alerts(s, cfg, now, alert) -> None:
     if cfg["ENV_NAME"] != "production":
         return
     done = backup_state(cfg)
-    for name, code, limit, text in (
+    for name, code, limit, words in (
             ("backup", "backup_overdue", MAX_BACKUP_AGE, "No backup was made in the last day."),
             ("verified", "backup_not_verified", MAX_BACKUP_AGE, "No backup was read again and checked in the last day."),
             ("ledger_copy", "ledger_copy_overdue", MAX_BACKUP_AGE, "The list of deletions was not copied in the last day."),
             ("rehearsal", "restore_not_rehearsed", MAX_REHEARSAL_AGE, "No restore was tried in the last month.")):
         if name not in done or now - done[name] > limit:
-            alert("error" if name in ("backup", "ledger_copy") else "warning", code, text)
+            alert("error" if name in ("backup", "ledger_copy") else "warning", code, words)
+
+
+def _database_address(s) -> str:
+    """The address this program itself connected to; empty for a socket file."""
+    return s.connection().connection.driver_connection.info.hostaddr or ""
+
+
+def _plain_database_connection(s) -> bool:
+    """PostgreSQL on another computer, reached without encryption (known limitation 180).
+
+    A database in a container on this computer names the inner address of the container, so what the two ends say is not
+    enough: a connection opened to this computer (127.0.0.0/8, ::1) is local. Where something here passes it on to another
+    computer, this check does not see it."""
+    if s.get_bind().dialect.name != "postgresql":
+        return False
+    here, there, encrypted = s.execute(text("SELECT host(inet_client_addr()), host(inet_server_addr()), "
+                                            "(SELECT ssl FROM pg_stat_ssl WHERE pid = pg_backend_pid())")).one()
+    if there is None or here == there or encrypted:
+        return False
+    try:
+        return not ip_address(_database_address(s)).is_loopback
+    except ValueError:                          # unknown address: report it rather than stay silent
+        return True
 
 
 def backup_state(cfg) -> dict:
@@ -153,6 +177,9 @@ def status(s, ext, *, hours: int = 24, verify_audit: bool = True) -> dict:
     if not os.environ.get("PREVENTVITAL_KEY_FILE") and ext.cfg["ENV_NAME"] == "production":
         alert("warning", "keys_in_environment", "The data keys are readable in the settings of the server. "
                                                 "Move them to a key file (docs/operations/KEY_MANAGEMENT.md).")
+    if ext.cfg["ENV_NAME"] == "production" and _plain_database_connection(s):
+        alert("error", "database_not_encrypted", "The connection to the database on another computer is not encrypted. "
+                                                 "Add sslmode=verify-full to the address of the database.")
     seal = audit_seal.verify(s) if verify_audit else {"status": "not_checked"}
     copies = audit_seal.compare_copies(s, ext.cfg)
     if copies["status"] in ("changed", "missing"):

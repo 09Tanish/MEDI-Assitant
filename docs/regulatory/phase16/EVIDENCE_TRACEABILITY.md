@@ -2,29 +2,34 @@
 
 Written by `python tools/build_regulatory_docs.py`; edit the registers, not this page. **Prepared by the developer. Not legal advice, not a decision of an authority, no statement of compliance.** [LEGAL]
 
-**Intended use** (`intended-use-0.1.0-draft`, **not approved**): Help adults in India understand general health information about non-communicable and cardiovascular disease, organise their own health records (laboratory reports, vital signs, lifestyle, history) and goals, and recognise when to seek urgent care, by signposting to emergency services. It does not diagnose, treat, prescribe, or replace a clinician.
+Two applications, two intended uses, two questions to the lawyer (SEP-5). An approval of one is none of the other.
+
+**Intended use of PreventVital with VITA** (`intended-use-preventvital-0.2.0-draft`, **not approved**): Help adults in India understand general health information about non-communicable and cardiovascular disease, organise their own health records (laboratory reports, vital signs, lifestyle, history) and goals, and recognise when to seek urgent care, by signposting to emergency services. It does not diagnose, treat, prescribe, or replace a clinician.
+
+**Intended use of MediBot** (`intended-use-medibot-0.1.0-draft`, **not approved**): Give adults in India general health information in a chat, without an account and without using health records, and signpost to emergency services. Its symptom checker shows general information about conditions that go with chosen symptoms. It does not diagnose, treat, prescribe, or replace a clinician.
 
 Kept: **83 hazards**, the remaining risk of none is judged; **7 candidates**; **28 weaknesses**. No claim may be used: 0 approved. No study has begun.
 
-| Function | Claims | Hazards (HAZ-) | Studies needed | Release gates passed | Today |
-|---|---|---|---|---|---|
-| MediBot general health chat (original chatbot) (`medibot_general_chat`) | CLM-001 | 021, 049, 081 | P-02, P-03, R-1 | 0 of 4 | Locked in production |
-| Grounded answers from the medical knowledge corpus (`knowledge_rag_answers`) | CLM-002, CLM-P03, CLM-P04 | 003, 004, 014, 015, 018, 019, 042, 043, 044, 045, 046, 047, 048, 072, 073, 076 | P-02, R-1 | 0 of 7 | Locked in production |
-| Emergency signposting (112, Tele-MANAS 14416) (`emergency_signposting`) | CLM-003, CLM-P05 | 001, 002, 017, 022, 028, 040, 070, 071, 077 | P-01, P-03, P-11 | 0 of 8 | Always on |
-| Laboratory report extraction and organisation (`lab_report_extraction`) | CLM-004 | 005, 013, 037, 039, 053, 054, 055, 056, 057, 058, 059, 060, 061, 062, 063, 064, 065, 078 | P-05, P-06 | 0 of 5 | Locked in production |
-| Vital signs, lifestyle, history, BMI and goals (`health_tracking`) | CLM-005 | 010, 011, 012, 023, 075, 079, 080 | P-05 | 0 of 6 | Locked in production |
-| Lab result interpretation by approved clinical rules (`lab_interpretation_rules`) | CLM-006 | 006, 035, 036, 050, 074 | P-04, P-06, R-1 | 0 of 11 | Locked in production |
-| Vital Score (`vital_score`) | CLM-007 | 007, 008, 009, 020, 026, 051, 052 | P-04, P-07 | 0 of 11 | Locked in production |
-| Health risk rules (`health_risk_rules`) | CLM-008 | 082 | P-04, P-07 | 0 of 11 | Locked in production |
-| Preventive program eligibility and matching (`preventive_program_matching`) | CLM-009 | 083 | P-08 | 0 of 11 | Locked in production |
-| WHO / other CVD risk-model estimate (`who_cvd_risk_estimate`) | CLM-010 | – | P-07 | 0 of 11 | Does not exist |
-| VITA explanations of the user's own records (`vita_personalization`) | none recorded | 024, 025 | P-02, P-04 | 0 of 8 | Locked in production |
-| Saved conversations of VITA and MediBot (consent-gated, encrypted) (`vita_conversation_memory`) | none recorded | 027 | P-11 | 0 of 5 | Locked in production |
-| VITA answers drafted by a language model with tools (Phase 11) (`vita_model_assisted_answers`) | none recorded | 029, 030, 031, 032, 033, 034, 038 | P-01, P-02, P-11 | 0 of 11 | Locked in production |
-| Diagnosis of a disease or condition (`diagnostic_output`) | CLM-P01 | – | – | – | Forbidden |
-| Medication or treatment instructions (doses, starting, stopping) (`medication_advice`) | CLM-P02 | 016, 041 | – | – | Forbidden |
-| Published cardiovascular risk-model estimate (Phase 23 registry models) (`cardiovascular_model_estimate`) | none recorded | 066, 068, 069 | P-04, P-07 | 0 of 11 | Locked in production |
-| Individual cardiac arrest or sudden cardiac death prediction (`cardiac_arrest_prediction`) | none recorded | 067 | – | – | Forbidden |
+| Function | Application | Claims | Hazards (HAZ-) | Studies needed | Release gates passed | Today |
+|---|---|---|---|---|---|---|
+| MediBot general health chat (original chatbot) (`medibot_general_chat`) | MediBot | CLM-001 | 021, 049, 081 | P-02, P-03, R-1 | 0 of 4 | Locked in production |
+| Grounded answers from the medical knowledge corpus (`knowledge_rag_answers`) | PreventVital | CLM-002, CLM-P03, CLM-P04 | 003, 004, 014, 015, 018, 019, 042, 043, 044, 045, 046, 047, 048, 072, 073, 076 | P-02, R-1 | 0 of 7 | Locked in production |
+| Emergency signposting (112, Tele-MANAS 14416) (`emergency_signposting`) | Both | CLM-003, CLM-P05 | 001, 002, 017, 022, 028, 040, 070, 071, 077 | P-01, P-03, P-11 | 0 of 8 | Always on |
+| Laboratory report extraction and organisation (`lab_report_extraction`) | PreventVital | CLM-004 | 005, 013, 037, 039, 053, 054, 055, 056, 057, 058, 059, 060, 061, 062, 063, 064, 065, 078 | P-05, P-06 | 0 of 5 | Locked in production |
+| Vital signs, lifestyle, history, BMI and goals (`health_tracking`) | PreventVital | CLM-005 | 010, 011, 012, 023, 075, 079, 080 | P-05 | 0 of 6 | Locked in production |
+| Lab result interpretation by approved clinical rules (`lab_interpretation_rules`) | PreventVital | CLM-006 | 006, 035, 036, 050, 074 | P-04, P-06, R-1 | 0 of 11 | Locked in production |
+| Vital Score (`vital_score`) | PreventVital | CLM-007 | 007, 008, 009, 020, 026, 051, 052 | P-04, P-07 | 0 of 11 | Locked in production |
+| Health risk rules (`health_risk_rules`) | PreventVital | CLM-008 | 082 | P-04, P-07 | 0 of 11 | Locked in production |
+| Preventive program eligibility and matching (`preventive_program_matching`) | PreventVital | CLM-009 | 083 | P-08 | 0 of 11 | Locked in production |
+| WHO / other CVD risk-model estimate (`who_cvd_risk_estimate`) | PreventVital | CLM-010 | – | P-07 | 0 of 11 | Does not exist |
+| VITA explanations of the user's own records (`vita_personalization`) | PreventVital | none recorded | 024, 025 | P-02, P-04 | 0 of 8 | Locked in production |
+| Saved conversations of VITA (consent-gated, encrypted) (`vita_conversation_memory`) | PreventVital | none recorded | 027 | P-11 | 0 of 5 | Locked in production |
+| Saved conversations of MediBot (without an account, encrypted) (`medibot_conversation_memory`) | MediBot | none recorded | 027 | P-11 | 0 of 5 | Locked in production |
+| VITA answers drafted by a language model with tools (Phase 11) (`vita_model_assisted_answers`) | PreventVital | none recorded | 029, 030, 031, 032, 033, 034, 038 | P-01, P-02, P-11 | 0 of 11 | Locked in production |
+| Diagnosis of a disease or condition (`diagnostic_output`) | Both | CLM-P01 | – | – | – | Forbidden |
+| Medication or treatment instructions (doses, starting, stopping) (`medication_advice`) | Both | CLM-P02 | 016, 041 | – | – | Forbidden |
+| Published cardiovascular risk-model estimate (Phase 23 registry models) (`cardiovascular_model_estimate`) | PreventVital | none recorded | 066, 068, 069 | P-04, P-07 | 0 of 11 | Locked in production |
+| Individual cardiac arrest or sudden cardiac death prediction (`cardiac_arrest_prediction`) | Both | none recorded | 067 | – | – | Forbidden |
 
 ## What each claim still needs
 

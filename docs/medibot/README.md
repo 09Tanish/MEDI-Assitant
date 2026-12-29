@@ -16,6 +16,8 @@ A medical chatbot for general health information. **A separate application** in 
 
 **Shared with PreventVital:** the [decision about emergencies and refusals](../architecture/MEDICAL_SAFETY_INTERFACE.md), limits, encryption, deletion after a restore, review of content. MediBot must never start without the shared emergency decision.
 
+**Help that needs no recognition:** 112 and Tele-MANAS 14416 stand beside the message box, whatever is typed. After an emergency reply, or a message that got no answer, they stay prominent until a new chat starts; nobody can close them. Some crisis messages are still not recognised (RB-1).
+
 **Not known:** how correct its answers are, how well the symptom checker works, how people use it. Emergency figures: [EMERGENCY_FIGURES.md](../evaluation/EMERGENCY_FIGURES.md), always the line of MediBot.
 
 ## Settings of MediBot on its own
@@ -40,4 +42,4 @@ flask --app medibot_app medibot rotate-encryption
 
 encrypts old chats with MediBot's own key. Without it they end by themselves: unsaved ones after six hours, saved ones after 365 days.
 
-**Still together with PreventVital:** one database (with a role of its own and [few rights](../../governance/database_access.json)), one backup, service stop, version and image (steps SEP-5 and SEP-6).
+**Still together with PreventVital:** one database (with a role of its own and [few rights](../../governance/database_access.json)), one backup. Service stop, release gates, image and version are MediBot's own since SEP-5 and SEP-6.

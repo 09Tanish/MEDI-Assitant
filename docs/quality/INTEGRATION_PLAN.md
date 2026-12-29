@@ -381,3 +381,9 @@ no migration, no package, no changed rule or text. The joint start stays the def
 
 **Proposal, not yet approved by the owner. Nothing is merged.** Batch M becomes #37 to **#50**, and the one merge becomes the merge of **#50**. No migration, no package, no moved row, no changed rule or text. The joint start and `render.yaml` work as before without any new setting.
 A reviewer should read `governance/database_access.json`, `preventvital/data_access.py` and `tests/integration/test_data_border.py`. Whoever starts MediBot alone in production has to create its role first ([runbook](../operations/DEPLOYMENT_RUNBOOK.md), section 1).
+
+## 24. Update for #51 (2026-12-29)
+
+**Proposal, not yet approved by the owner. Nothing is merged.** Batch M becomes #37 to **#51**, and the one merge becomes the merge of **#51**. It has two migrations: `0025` (stop per application) and `0026`
+(entries of deletions). Both only add; an older version does not start on a database that has them, so a rollback after the merge needs the copy made before it. It also pins the base image, replaces most pages of PreventVital and
+divides releases, stops and images per application. No package was added to the server. What was checked: [completion report](COMPLETION_REPORT.md).

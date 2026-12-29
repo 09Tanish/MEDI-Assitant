@@ -111,6 +111,7 @@ TRACKED = [
     "preventvital/vita/providers.py",
     "evaluation/vita_tools/manifest.json",
     "governance/intended_use.json",
+    "governance/intended_use_medibot.json",
     "governance/gates.json",
     "governance/capabilities.json",
     "governance/claims.json",

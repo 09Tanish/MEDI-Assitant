@@ -27,13 +27,14 @@ from sqlalchemy.orm import Session
 
 from ..core import recovery, release
 from ..core.environment import is_production
-from . import suspension
+from . import registry, suspension
 from .gates import release_problem
 
 log = logging.getLogger(__name__)
 ESSENTIAL, OWN_RECORDS, PUBLIC_INFO, STAFF = "essential", "own_records", "public_info", "staff"
 OPEN_CLASSES = (ESSENTIAL, OWN_RECORDS, PUBLIC_INFO, STAFF)
 LABS, TRACKING, MEMORY = release.LABS, "health_tracking", "vita_conversation_memory"
+MEDIBOT_MEMORY = "medibot_conversation_memory"          # SEP-5: its own gates; an approval for one opens nothing of the other
 READING, SCORE, RISK = "lab_interpretation_rules", "vital_score", "health_risk_rules"
 CARE, CARDIO, CHAT, ANSWERS = "preventive_program_matching", "cardiovascular_model_estimate", "medibot_general_chat", "knowledge_rag_answers"
 
@@ -41,10 +42,10 @@ _BY_CLASS = {
     ESSENTIAL: """health ready
         get_csrf register confirm_registration login logout me revoke_other_sessions change_password reset_request reset_password
         second_factor_state second_factor_verify second_factor_setup second_factor_setup_confirm second_factor_recovery_codes
-        consent_purposes my_consents my_consent grant_consent withdraw_consent request_deletion get_deletion cancel_deletion
+        consent_purposes my_consents my_consent grant_consent withdraw_consent request_deletion my_deletions get_deletion cancel_deletion
         export_my_data my_audit_events report_incident my_incidents knowledge_health knowledge_ready
         pilot_status pilot_enrol pilot_withdraw""",
-    OWN_RECORDS: """get_profile put_profile delete_profile set_profile clear_profile settings
+    OWN_RECORDS: """me_home me_trends get_profile put_profile delete_profile set_profile clear_profile settings
         list_conversations get_conv delete_conv delete_all export_conv
         list_reports get_report report_status cancel_processing report_file report_page_image observation_source_region
         report_observations report_revisions correct_observation correct_metadata delete_report confirmed_observations export_report
@@ -101,7 +102,7 @@ def capability_problem(s, cfg: dict, capability: str) -> str | None:
     try:
         if recovery.open_lock(s) is not None:       # the report worker asks here too
             return recovery.CODE
-        if suspension.suspended(s, cfg):
+        if suspension.suspended(s, cfg, registry.get().application_of(capability)):
             return "service_suspended"
         return release_problem(s, cfg, capability)
     except Exception as exc:  # noqa: BLE001 - fail closed
@@ -193,29 +194,32 @@ def _recovery(app: Flask, name: str):
     return _refuse(app, recovery.CODE, None)
 
 
-def check_request(app: Flask):
-    """None when the request may go on, else the refusal."""
-    if not request.path.startswith("/api/") or request.endpoint is None or request.method == "OPTIONS":
+def check_request(app: Flask, endpoint: str | None = None):
+    """None when the request may go on, else the refusal. `endpoint`: the route whose lock is asked about, for an answer that
+    combines several (experience/combined.py); by default the one of this request."""
+    endpoint = endpoint or request.endpoint
+    if not request.path.startswith("/api/") or endpoint is None or request.method == "OPTIONS":
         return None
     from ..core.db import get_session
-    cfg, name = app.extensions["preventvital"].cfg, request.endpoint.removeprefix(PREFIX)
+    cfg, name = app.extensions["preventvital"].cfg, endpoint.removeprefix(PREFIX)
     if name not in IN_RECOVERY:
         refused = _recovery(app, name)
         if refused is not None:
             return refused
-    cls = classify(request.endpoint)
+    cls = classify(endpoint)
     if cls in OPEN_CLASSES:
         return None
     if cls is None:
         if not is_production(cfg):
             return None             # the test that every route is listed fails instead
-        log.error("the API route %s has no access class: refused", request.endpoint)
+        log.error("the API route %s has no access class: refused", endpoint)
         return _refuse(app, "route_not_classified", None)
     if cls == "self_limiting":
         capability, participant = SELF[name]
         try:
             s = get_session()
-            why = "service_suspended" if suspension.suspended(s, cfg) else _rule_problem(s, cfg, capability, participant)
+            stop = suspension.suspended(s, cfg, registry.get().application_of(capability))
+            why = "service_suspended" if stop else _rule_problem(s, cfg, capability, participant)
             s.rollback()
         except Exception as exc:  # noqa: BLE001 - an emergency answer never depends on the database; content stays withheld
             log.error("the suspension state could not be read (%s)", type(exc).__name__)

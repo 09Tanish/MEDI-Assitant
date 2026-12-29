@@ -87,5 +87,12 @@
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .dark .text-brand-gradient { background-image: linear-gradient(90deg, #C4A1F0, #7DB4FF 55%, #F472B6); }
+  /* The menu shows that it scrolls: a scroll bar that is always drawn when there is more below (U-05). */
+  .pv-nav-scroll { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
   .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+}
+
+/* UX-09: a phone zooms into a field with smaller letters and does not zoom back. */
+@media (pointer: coarse) {
+  select, textarea, input:not([type="checkbox"], [type="radio"]) { font-size: max(1rem, 16px); }
 }

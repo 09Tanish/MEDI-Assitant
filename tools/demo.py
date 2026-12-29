@@ -3,6 +3,7 @@ Local research demonstration with invented data (docs/DEMONSTRATION.md). Works i
 
     python tools/demo.py setup            # once: own database, library, invented patient, two staff accounts (about a minute)
     python tools/demo.py start            # opens the server on http://127.0.0.1:5000
+    python tools/demo.py start --only preventvital      # the same without MediBot; MediBot alone needs no data: python run_medibot.py
     python tools/demo.py code             # second window: the current sign-in codes of the two staff accounts
     python tools/demo.py setup --again    # delete the demonstration data and make it new
 
@@ -117,6 +118,10 @@ def _reports(me: Person) -> None:
             raise SystemExit(f"report refused: {r.status_code} {r.get_json(silent=True)}")
         rid = r.get_json()["report"]["id"]
         if i < len(REPORT_DAYS) - 1:
+            # the invented values are those of the file just built, so the unsure ones are marked as compared
+            for o in me("GET", f"/labs/reports/{rid}/observations")["observations"]:
+                if o["unsure_fields"]:
+                    me("PATCH", f"/labs/reports/{rid}/observations/{o['id']}", {"verified_fields": o["unsure_fields"]})
             me("POST", f"/labs/reports/{rid}/confirm", {"exclude": []})
 
 
@@ -214,6 +219,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", choices=("setup", "start", "code", "_seed"))
     ap.add_argument("--again", action="store_true", help="with setup: delete database/demo and make it new")
+    ap.add_argument("--only", choices=("preventvital",), help="with start: PreventVital without MediBot")
     a = ap.parse_args()
     if a.command == "_seed":
         if os.environ.get("PREVENTVITAL_DEMO") != "1" or str(HOME.as_posix()) not in os.environ.get("PREVENTVITAL_DATABASE_URL", ""):
@@ -249,7 +255,10 @@ def main() -> int:
     show_accounts()
     print(f"\nPreventVital: http://127.0.0.1:{PORT}/overview    Stop: Ctrl+C\n", flush=True)
     try:
-        return subprocess.call([sys.executable, "app.py"], cwd=ROOT, env=environment())
+        program, env = ("run_preventvital.py" if a.only else "app.py"), environment()
+        if a.only:
+            env = {k: v for k, v in env.items() if not k.startswith("MEDIBOT_")} | {"PREVENTVITAL_PORT": PORT}
+        return subprocess.call([sys.executable, program], cwd=ROOT, env=env)
     except KeyboardInterrupt:
         return 0
 

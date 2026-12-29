@@ -495,10 +495,12 @@ def stored_message(m: dict, view: ChatRelease | None) -> dict:
 
 
 def _citations_current(s: Session, cfg: dict, citations: list[dict]) -> bool:
-    from .models import KnowledgeDocument
+    from .models import MEDIBOT_PREFIX, KnowledgeDocument
     if capability_problem(s, cfg, ANSWERS):
         return False
     for c in citations:
+        if str(c.get("doc_key")).startswith(MEDIBOT_PREFIX):
+            return False                    # F11: saved before VITA and MediBot were parted
         doc = s.scalar(select(KnowledgeDocument).where(KnowledgeDocument.doc_key == str(c.get("doc_key")),
                                                        KnowledgeDocument.version == c.get("version")))
         if approval_problem(doc, cfg):

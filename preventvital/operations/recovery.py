@@ -197,7 +197,7 @@ def conditions(s: Session, app) -> dict[str, list[str]]:
     out["consents"] += _again_problems(s, consents=True)
     out["integrity"] += _integrity_problems(s, app)
     out["sessions"] += _session_problems(s)
-    if not suspension.suspended(s, cfg):
+    if not all(suspension.stopped(s, cfg).values()):
         out["release"].append("the clinical functions are not stopped")
     s.rollback()
     return out
@@ -243,7 +243,7 @@ def reconcile(given: dict | None = None) -> dict:
         raise RecoveryError("maintenance did not finish: " + (done.get("skipped") or ", ".join(done["failed"])))
     with independent_session() as s:
         _end_sign_ins(s)
-        if not suspension.suspended(s, {}):
+        if not all(suspension.stopped(s, {}).values()):
             s.add(ServiceControl(action="suspended", actor_user_id=ACTOR,
                                  reason="Stopped by the recovery of a backup. Start it again after looking at the release records."))
     _change(reconciled_at=utcnow().isoformat(timespec="seconds"))
@@ -348,6 +348,25 @@ def reconcile_cmd(erasure_ledger):
             raise click.ClickException(str(exc)) from exc
     for name, n in _guard(reconcile, given).items():
         click.echo(f"{name}: {n}")
+
+
+@group.command("rebuild-list")
+@click.option("--database-was-not-restored", is_flag=True, required=True, help="You have checked that this database was never put back.")
+def rebuild_list_cmd(database_was_not_restored):
+    """Write the lost file with the list of deletions again from the running database."""
+    if not database_was_not_restored:
+        raise click.ClickException("check first that the database was never put back")
+    with independent_session() as s:
+        recovery.detect(s, _ext().cfg)
+    try:
+        with independent_session() as s:
+            if recovery.open_lock(s) is not None:
+                raise click.ClickException("this database was restored: use `recovery reconcile` with the newest copy of the list")
+            n = ledger.rebuild(s)
+    except ledger.LedgerRebuildError as exc:
+        raise click.ClickException(str(exc)) from exc
+    audit.record("ops.ledger.rebuilt", details={"count": n})
+    click.echo(f"List of deletions written again: {n} entries. Run maintenance and make a new encrypted copy.")
 
 
 @group.command("confirm")

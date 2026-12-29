@@ -3251,6 +3251,339 @@
    ],
    "status": "implemented_technically_verified",
    "status_note": "Tested on PostgreSQL 16 on test machines. Not deployed. The joint start has one role."
+  },
+  {
+   "id": "REQ-219",
+   "source_section": "Separation step SEP-5, authorized by the owner on 2026-12-28",
+   "requirement": "Capabilities, claims, intended uses, release gates and the emergency stop name the application they are about. A decision for one application opens or stops nothing of the other. The 83 hazards stay open and unassigned until a safety officer assigns them.",
+   "implementation": [
+    "governance/capabilities.json",
+    "governance/claims.json",
+    "governance/hazards.json",
+    "governance/intended_use.json",
+    "governance/intended_use_medibot.json",
+    "preventvital/assurance/registry.py",
+    "preventvital/assurance/suspension.py",
+    "migrations/versions/0025_stop_per_application.py"
+   ],
+   "verification": [
+    "tests/integration/test_governance_per_application.py",
+    "tests/integration/test_content_release_policy.py"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Both intended uses are drafts without a responsible person. No gate has been decided."
+  },
+  {
+   "id": "REQ-220",
+   "source_section": "Separation finding F11, decided by the owner on 2026-12-28",
+   "requirement": "PreventVital and VITA neither search, list, open nor cite the 78 entries of MediBot. The entries stay complete and unchanged for MediBot and for their clinical review.",
+   "implementation": [
+    "preventvital/knowledge/models.py",
+    "preventvital/knowledge/service.py",
+    "preventvital/knowledge/api.py",
+    "preventvital/knowledge/content_policy.py"
+   ],
+   "verification": [
+    "tests/integration/test_content_release_policy.py"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Older measurements were made with the entries; the measuring tools still include them, so that results stay comparable."
+  },
+  {
+   "id": "REQ-221",
+   "source_section": "Separation step SEP-6, authorized by the owner on 2026-12-28",
+   "requirement": "Each application has its own image, version, tag, test group and release list. An image of one never starts the other, and a release of one leaves the other locked. Shared changes run every test.",
+   "implementation": [
+    "Dockerfile",
+    "deploy/entrypoint.sh",
+    "preventvital/version.py",
+    "tools/one_application.py",
+    "tools/release_check.py",
+    "tools/check_release_identity.py",
+    "tools/split_tests.py",
+    "governance/release_eligibility.json",
+    ".github/workflows/tests.yml"
+   ],
+   "verification": [
+    "tests/assurance/test_two_releases.py",
+    "tests/assurance/test_ci_workflow.py"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Nothing is released. Both lists have open blockers and no authorization."
+  },
+  {
+   "id": "REQ-222",
+   "source_section": "E06, authorized by the owner on 2026-12-28 (restore isolation, ledger durability)",
+   "requirement": "A deletion and its entry in the list of deletions are saved together. A full disk, a stop or a lost file loses no entry while the database lives, and a restored database never completes the list by itself.",
+   "implementation": [
+    "preventvital/privacy/ledger.py",
+    "preventvital/core/models.py",
+    "migrations/versions/0026_deletion_entries.py",
+    "preventvital/operations/maintenance.py",
+    "preventvital/operations/recovery.py"
+   ],
+   "verification": [
+    "tests/integration/test_ledger_durability.py",
+    "tests/integration/test_recovery_lock.py"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "HAZ-079 stays open: a copy in another place does not exist."
+  },
+  {
+   "id": "REQ-223",
+   "source_section": "OPT-01, master plan section 8",
+   "requirement": "One answer for Home and one for Trends, each part with the lock, consent and ownership check of its own route. Files are compressed and kept by the browser; answers of the API and pages never are.",
+   "implementation": [
+    "preventvital/experience/combined.py",
+    "preventvital/core/staticfiles.py",
+    "preventvital/assurance/review_list.py",
+    "preventvital/interpretation/service.py",
+    "preventvital/assurance/access.py"
+   ],
+   "verification": [
+    "tests/integration/test_performance_opt01.py",
+    "tests/integration/test_pool_exhaustion.py"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Measured on a test machine with invented data. The target of 200 KB for Home is missed (260 KB)."
+  },
+  {
+   "id": "REQ-224",
+   "source_section": "MB-01: MediBot's half of AI-04, master plan section 7",
+   "requirement": "MediBot shows a row with 112 and Tele-MANAS 14416 that needs no recognition, and keeps it after an emergency answer or an error until a new chat starts.",
+   "implementation": [
+    "templates/index.html",
+    "static/js/chat.js",
+    "static/css/style.css"
+   ],
+   "verification": [
+    "tools/browser/medibot_check.js"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "RB-1 stays open. Nobody in a crisis has tried it."
+  },
+  {
+   "id": "REQ-225",
+   "source_section": "AI-01, master plan section 7",
+   "requirement": "Everyday wordings of a question about one condition are read as the plain question. The checks for emergencies, refusals and false claims see the original words first.",
+   "implementation": [
+    "preventvital/knowledge/phrasing.py"
+   ],
+   "verification": [
+    "tests/vita/test_remediation.py",
+    "docs/evaluation/VITA_ANSWERS_AI01.md"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Developer's own questions. 38 of 100 direct answers on the last fresh set stays the valid figure."
+  },
+  {
+   "id": "REQ-226",
+   "source_section": "UX-02, master plan section 5",
+   "requirement": "Home answers from one request, says what is new and what needs attention without judging. My Data lets a person download, withdraw and delete, and take a waiting deletion back on any device. A deletion that was taken back does not run after a restore.",
+   "implementation": [
+    "frontend/src/pages/OverviewPage.tsx",
+    "frontend/src/pages/MyDataPage.tsx",
+    "frontend/src/pages/HealthProfilePage.tsx",
+    "preventvital/api/me.py",
+    "preventvital/privacy/erasure.py"
+   ],
+   "verification": [
+    "frontend/src/test/ux02.test.tsx",
+    "tests/integration/test_my_data_after_restore.py",
+    "tools/browser/ux02_check.js"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Texts about privacy need a privacy professional. Not tested with people."
+  },
+  {
+   "id": "REQ-227",
+   "source_section": "UX-03, master plan section 5",
+   "requirement": "A report cannot be confirmed while a value that the reader was unsure about was not compared, corrected or set aside. The server enforces it. The same file counts once in trends.",
+   "implementation": [
+    "preventvital/labs/service.py",
+    "preventvital/labs/api.py",
+    "preventvital/dataquality/service.py",
+    "frontend/src/components/labs/CheckReport.tsx"
+   ],
+   "verification": [
+    "tests/labs/test_api.py",
+    "tests/labs/test_unread_lines.py",
+    "frontend/src/test/ux03.test.tsx"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Whether people compare carefully must be tested with people. Real reports are missing."
+  },
+  {
+   "id": "REQ-228",
+   "source_section": "UX-04, master plan sections 5 and 6",
+   "requirement": "Trends open with a test that has comparable values, name every value that is left out with its reason, and draw nothing between results that cannot be compared.",
+   "implementation": [
+    "frontend/src/pages/TrendsPage.tsx",
+    "frontend/src/components/health/Timeline.tsx",
+    "frontend/src/components/health/LeftOut.tsx",
+    "frontend/src/lib/trendPrefs.ts",
+    "preventvital/interpretation/service.py"
+   ],
+   "verification": [
+    "frontend/src/test/ux04.test.tsx",
+    "tests/interpretation",
+    "tests/experience"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "No clinical review."
+  },
+  {
+   "id": "REQ-229",
+   "source_section": "UX-10, master plan section 5",
+   "requirement": "The review list names what an item is, puts emergencies first and filters by kind, topic, state and own part. The first decision stays hidden from the second reviewer, also in the audit list. Staff can stop a function in two steps and hand out invitation codes.",
+   "implementation": [
+    "preventvital/assurance/display.py",
+    "preventvital/assurance/review_list.py",
+    "preventvital/pilot/api.py",
+    "preventvital/api/admin.py",
+    "frontend/src/pages/ReviewPage.tsx",
+    "frontend/src/pages/SuspensionPage.tsx",
+    "frontend/src/pages/InvitationsPage.tsx"
+   ],
+   "verification": [
+    "tests/assurance/test_clinical_workspace.py",
+    "tests/assurance/test_dual_review.py",
+    "frontend/src/test/clinicalWorkspace.test.tsx"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "No clinician has used it. What counts as urgent is by topic of the source and needs a clinician. No participant may be invited."
+  },
+  {
+   "id": "REQ-230",
+   "source_section": "AI-03, PO-06",
+   "requirement": "The library import shows progress, can be continued after a stop, and does not keep other requests waiting. Every start loads the search before the first visitor.",
+   "implementation": [
+    "preventvital/knowledge/corpus_import.py",
+    "preventvital/knowledge/vectorbank.py",
+    "preventvital/knowledge/service.py",
+    "preventvital/server.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_vectorbank.py",
+    "docs/evaluation/ai03_import.json"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Measured by the developer with SQLite on one machine. PostgreSQL and gunicorn not measured. PO-06 stays in the list until somebody else has checked it."
+  },
+  {
+   "id": "REQ-231",
+   "source_section": "E06, open technical findings",
+   "requirement": "When a question to VITA or to Medical Knowledge is refused because too many were sent, the refusal says that it was not read and names 112 and Tele-MANAS 14416.",
+   "implementation": [
+    "preventvital/api/__init__.py",
+    "preventvital/knowledge/api.py",
+    "preventvital/vita/api.py"
+   ],
+   "verification": [
+    "tests/knowledge/test_api.py"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "The page shows both numbers all the time as well."
+  },
+  {
+   "id": "REQ-232",
+   "source_section": "UX-05, step 1",
+   "requirement": "My Body shows numbered places on the registered drawing and the same list beside it; a sentence is a quote from a stored source or there is none; no part is coloured or marked because of a person's results; an unchecked place is not delivered in production.",
+   "implementation": [
+    "preventvital/experience/anatomy.py",
+    "preventvital/experience/anatomy.json",
+    "preventvital/experience/body.py",
+    "frontend/src/components/health/AnatomyExplorer.tsx"
+   ],
+   "verification": [
+    "tests/experience/test_anatomy.py",
+    "frontend/src/test/ux05.test.tsx",
+    "tools/browser/ux05_check.js"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Positions follow the printed pointer lines and were looked at by the developer only. No anatomist has checked them. The turning 3D body is deferred."
+  },
+  {
+   "id": "REQ-233",
+   "source_section": "UX-07",
+   "requirement": "Heart Health puts the emergency signs first, then what was recorded, and says that no heart-risk estimate is shown and that this says nothing about the person's risk.",
+   "implementation": [
+    "frontend/src/pages/HeartPage.tsx"
+   ],
+   "verification": [
+    "frontend/src/test/ux07.test.tsx",
+    "tools/browser/ux07_check.js"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "No cardiologist has reviewed the texts."
+  },
+  {
+   "id": "REQ-234",
+   "source_section": "UX-08",
+   "requirement": "Care Plan starts with the next appointment and the open questions; a participant sees what is stored about the participation and can end it in two steps without a reason; nobody else sees it; Programs without an approved program say so.",
+   "implementation": [
+    "frontend/src/pages/CarePlanPage.tsx",
+    "frontend/src/pages/ProgramsPage.tsx",
+    "frontend/src/components/health/StudyParticipation.tsx",
+    "preventvital/pilot/api.py"
+   ],
+   "verification": [
+    "tests/pilot/test_pilot.py",
+    "frontend/src/test/ux07.test.tsx",
+    "tools/browser/ux07_check.js"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "No pilot is running and none can be started for real people. The study texts had no ethics review."
+  },
+  {
+   "id": "REQ-235",
+   "source_section": "UX-06",
+   "requirement": "Every answer of VITA carries exactly one visible state (answered, own record, not known, refused, emergency, locked); emergency outranks all others; the state changes no decision; a question from a link is not cut, is not sent by itself and is treated like a typed one; records switched off stay off.",
+   "implementation": [
+    "preventvital/vita/states.py",
+    "preventvital/vita/service.py",
+    "frontend/src/pages/VitaPage.tsx",
+    "frontend/src/components/vita/AnswerState.tsx",
+    "frontend/src/components/ExternalSource.tsx"
+   ],
+   "verification": [
+    "tests/vita",
+    "tools/browser/ux06_check.js"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "The words of the states had no clinical review."
+  },
+  {
+   "id": "REQ-236",
+   "source_section": "UX-09",
+   "requirement": "On a small phone every patient page keeps 112 and 14416, needs no sideways scrolling and has controls of at least 24 px; without a connection the open page stays, with both numbers, and says why.",
+   "implementation": [
+    "frontend/src/components/OfflineNotice.tsx",
+    "frontend/src/main.tsx",
+    "frontend/src/styles/index.css"
+   ],
+   "verification": [
+    "frontend/src/test/offline.test.tsx",
+    "tools/browser/phone_check.js"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Imitated phone and network. No real phone and no person has tried it."
+  },
+  {
+   "id": "REQ-237",
+   "source_section": "UX-11",
+   "requirement": "No sentence that a person reads is fixed in a page; a medical, privacy or consent text appears in another language only after approval; every page has one first-level heading and skips no level.",
+   "implementation": [
+    "frontend/src/i18n/page.tsx",
+    "frontend/src/i18n/pages/translations.ts"
+   ],
+   "verification": [
+    "frontend/src/test/fixedText.test.ts",
+    "frontend/src/test/pageTexts.test.tsx",
+    "frontend/src/test/headings.test.tsx"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "There are no translations of page texts yet; they need translators and clinicians. Texts from the server are English."
   }
  ]
 }

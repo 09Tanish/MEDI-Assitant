@@ -36,7 +36,7 @@ These are separate from the brand palette. They are defined once in `tokens.css`
 
 | Status | Meaning (exact words used) | Text / soft / chart fill (light) | Dark |
 |---|---|---|---|
-| `status-within` (green) | "Within the printed range". Not proof of good health | #067647 / #ECFDF3 / #079455 | #75E0A7 / #0B2E1D / #17B26A |
+| `status-within` (neutral blue-grey, 2.0) | "Within the printed range". Not proof of good health | #364968 / #EEF2F8 / #5D7299 | #B9C7E0 / #1F2A40 / #7F93BA |
 | `status-outside` (amber) | "Above/Below the printed range", "Differs from the printed expected result", approved caution notices, and "Flagged for follow-up" (risk rules) | #93370D / #FFFAEB / #B54708 | #FEC84B / #2A1E08 / #F79009 |
 | `status-critical` (red) | "Lab marked critical" (the laboratory's own flag) and approved urgent guidance only | #B42318 / #FEF3F2 | #FDA29B / #3A1210 |
 | `status-info` (blue) | Educational information | #1849A9 / #EFF6FF / #075BD5 | #7DB4FF / #0F2347 / #528BFF |
@@ -48,14 +48,13 @@ Rules:
 2. "Above" and "below" share one amber style. There is no gradient of severity by distance from the range.
 3. Red appears only for the laboratory's critical flag or approved urgent guidance. Emergency signposting (112,
    Tele-MANAS 14416) has its own tokens and always comes first.
-4. Non-clinical success ("Recorded", "Confirmed", "Saved", "Yes") uses `primary`, never green, so green keeps one
-   meaning.
+4. Non-clinical success ("Recorded", "Confirmed", "Saved", "Yes") uses `primary`. No health status is green.
 
 ## Contrast (measured)
 
-`npm run contrast` checks **80 token pairs** (light and dark), including every status text, badge and chart fill.
-**All 80 pass** WCAG 2.2 AA (4.5:1 text, 3:1 non-text). The lowest values are the light within-range chart fill at
-3.91:1 (non-text) and the dark missing-data fill at 4.58:1. CI runs the check.
+`npm run contrast` checks 88 lines (light and dark): every text, badge and chart-mark pair against WCAG 2.2 AA
+(4.5:1 text, 3:1 non-text), and that the two chart colours stay apart (CIE76 difference of at least 8) for simulated
+protanopia and deuteranopia. All pass. CI runs the check.
 
 ## Typography, spacing, density
 
@@ -87,3 +86,19 @@ PreventVital components: see `CHART_COMPONENT_INVENTORY.md` (health and chart co
    range printed with that same result.
 4. Emergency content uses the emergency tokens, is always expanded, and appears first.
 5. Retrieval similarity or confidence percentages are never shown as medical confidence.
+
+## 2.0 foundation (UX-01)
+
+- **No green for health.** Ring, bands and badges show "within the printed range" in neutral blue-grey.
+- **Chart pair:** `chart-1` purple #7025B5 / `chart-2` teal #0B8F9C; dark #A56BE0 / #1FA79A.
+- **Small print:** cautions, limits and sources are at least 14 px (`text-sm`); 12 px is for labels and chips.
+- **Shared parts:** `components/health/index.ts` is the one list of their API (`ReviewState`, `Locked`, `StatePanel`,
+  `RangeLine`, `ValueCard`, `Disclosure`). Page headings stay `PageHeader`.
+- **Catalogue:** `/dev/catalogue` shows every part in every state with invented data. Development and testing only;
+  production answers 404. It is in no menu.
+- **Menu:** 36 px rows with a mouse (44 px with touch), a visible scroll bar, staff pages first for staff.
+- **Texts:** `src/i18n/en.ts` (groups `core`, `ui`, `medical`) and one file per language with a state per text
+  (`draft`, `translated`, `approved`). `t(key, vars)` for words; `<MedicalText k>` for medical sentences, which are
+  English with a notice unless approved. Page texts not yet moved stay in the pages (UX-11).
+- **Checks** (`src/test/foundation.test.tsx`): missing keys, approval rule, no judging word and no green in health
+  parts and pages. A sentence that denies a judgement is listed word for word in the test's allow list.

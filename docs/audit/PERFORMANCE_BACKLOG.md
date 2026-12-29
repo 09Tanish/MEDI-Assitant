@@ -18,6 +18,10 @@ Production loads the index before it takes requests and uses PostgreSQL, so the 
 
 **Acceptance:** progress is shown; other requests are answered during the import; no failed request at the first question.
 
-**Until then:** import before the server starts, or without the search model as in the demonstration instructions.
+**Measured by the developer on 2026-12-28 (AI-03), SQLite, 21,534 passages, one shared machine with 4 cores** ([data](../evaluation/ai03_import.json)): progress is shown; every write of another
+request during the import succeeded, the longest waited 3.8 seconds; the first eight questions after a start were all answered in less than 0.7 seconds. The import takes 19.8 minutes with the model, or 51 seconds
+with vectors made before. **The entry stays** until somebody else has checked it, also with PostgreSQL. How to import: [KNOWLEDGE_IMPORT.md](../operations/KNOWLEDGE_IMPORT.md).
+
+**Before AI-03:** import before the server starts, or without the search model as in the demonstration instructions.
 
 Source: `FINAL_POST_OPTIMIZATION_EVALUATION.md`, section 7.

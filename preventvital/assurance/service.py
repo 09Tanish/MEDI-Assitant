@@ -59,7 +59,8 @@ def _choice(value, field: str, allowed: tuple[str, ...]) -> str:
 # ------------------------------------------------------------------ incidents
 def incident_json(r: IncidentReport, *, staff: bool = False) -> dict:
     out = {"id": r.id, "category": r.category, "reported_severity": r.reported_severity, "status": r.status,
-           "capability_id": r.capability_id, "description": r.description, "created_at": r.created_at.isoformat(),
+           "capability_id": r.capability_id, "application": reg.get().application_of(r.capability_id) or "not_stated",
+           "description": r.description, "created_at": r.created_at.isoformat(),
            "updated_at": r.updated_at.isoformat()}
     if staff:
         out["triage"] = r.triage
@@ -202,7 +203,10 @@ def item_json(item: ReviewItem, rows: list[ReviewDecision] | None = None, *, ful
     out = {"id": item.id, "item_type": item.item_type, "ref": item.ref, "version": item.version, "title": item.title,
            "status": item.status, "content_checksum": item.content_checksum, "approves_content": item.subject_kind is not None,
            "required_reviewers": item.required_reviewers, "created_at": item.created_at.isoformat()}
-    hidden = bool(rows) and item.status == "open" and dual_review.state(item, rows or []) == "awaiting_reviews"
+    # Counted reviews, not the state: an item closed or withdrawn before both reviews were in must not show the first one
+    # to the person who may have to decide on the same content again (UX-10).
+    hidden = bool(rows) and sum(1 for r in dual_review._counted(rows or [], item) if r.kind == "review") < max(
+        dual_review.REQUIRED, item.required_reviewers)
     if rows is not None:
         agreed = out["consensus"] = consensus(item, rows)
         if hidden:

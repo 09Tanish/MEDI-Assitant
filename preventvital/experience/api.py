@@ -2,7 +2,7 @@
 Patient experience API (Phase 22). Everything about a person is read and written for the signed-in user only.
 
 GET    /api/v1/experience/body-systems                 educational body systems (no personal data, no sign-in)
-GET    /api/v1/experience/body-systems/<id>            function quotes with sources, conditions, tests
+GET    /api/v1/experience/body-systems/<id>            function quotes with sources, places on the drawing, conditions, tests
 GET    /api/v1/experience/le8-readiness                which LE8 inputs exist; no points and no total
 GET    /api/v1/experience/reports/compare?first=&second=
 GET    /api/v1/experience/reports/<id>/export.pdf      the owner's own confirmed report summary; not stored
@@ -20,6 +20,7 @@ from ..core import audit
 from ..core.authz import get_owned_or_404, require_user, roles_required
 from ..core.db import get_session, transaction
 from ..core.errors import ApiError
+from ..core.paging import Page
 from ..health.api import _body, _respond
 from ..labs.models import LabObservation, LabReport
 from ..core.models import ROLE_ADMIN, ROLE_CLINICIAN
@@ -173,9 +174,13 @@ def care_delete(item_id: str):
 def staff_workspace():
     user = require_user()
     rate_limit("clinical_admin", user.id)
+    detail = request.args.get("detail") or "full"
+    if detail not in ("full", "summary"):
+        raise ApiError(400, "invalid_field", "detail must be 'full' or 'summary'.", fields=["detail"])
+    page = Page.asked_for()
     s = get_session()
     try:
-        out = workspace.overview(s, _cfg())
+        out = workspace.overview(s, _cfg(), brief=detail == "summary", page=page)
     finally:
         s.rollback()
     audit.record("staff.workspace.view", actor_user_id=user.id)

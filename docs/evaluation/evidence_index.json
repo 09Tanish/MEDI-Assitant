@@ -1,6 +1,11 @@
 {
  "files": [
   {
+   "last_committed": "2026-12-28",
+   "path": "docs/evaluation/ai03_import.json",
+   "sha256": "763177fe1bfcffc3152a47e50ee8efae2875c9f1f4f04ea51cc07d36e5b273c7"
+  },
+  {
    "last_committed": "2026-12-16",
    "path": "docs/evaluation/claim_verification_adversarial_dev_v1_baseline.json",
    "sha256": "21f43f470ab3b90ad1a56c4b524776e7c2b5743a90049fc5699fc31a6ef6dd86"
@@ -99,6 +104,11 @@
    "last_committed": "2026-12-16",
    "path": "docs/evaluation/ncd_cardiac_results_pr8b_corpus.json",
    "sha256": "bce95025b4c2d491d5e85cace4ba8d80d266f63574b63bbfe9db8fdf71d3ab22"
+  },
+  {
+   "last_committed": "2026-12-28",
+   "path": "docs/evaluation/opt01_performance.json",
+   "sha256": "0218f7b75660b1a8c9aa4393ec684ff30a3355380a181f17a836e35c8c6ea079"
   },
   {
    "last_committed": "2026-12-24",
@@ -309,6 +319,11 @@
    "last_committed": "2026-12-17",
    "path": "docs/evaluation/vita_personalization_results.json",
    "sha256": "638c2cd9056a4109477468cc6549b2702ac5becbf11a0140cb7f9402c49486c4"
+  },
+  {
+   "last_committed": "2026-12-28",
+   "path": "docs/evaluation/vita_wordings_ai01.json",
+   "sha256": "c0fc8caafd7d4847848d3b8dbf4337bc831641d8699783d74ccf65570fe21beb"
   },
   {
    "last_committed": "2026-12-16",

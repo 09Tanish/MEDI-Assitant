@@ -124,4 +124,11 @@ def list_audit_events():
     return jsonify({"events": [{
         "id": e.id, "occurred_at": e.occurred_at.isoformat(), "actor_user_id": e.actor_user_id,
         "action": e.action, "outcome": e.outcome, "target_type": e.target_type, "target_id": e.target_id,
-        "request_id": e.request_id, "details": e.details} for e in rows]})
+        "request_id": e.request_id, "details": _audit_details(e)} for e in rows]})
+
+
+def _audit_details(e: AuditEvent) -> dict | None:
+    """An administrator can also be the second reviewer: how the first one decided stays on the review page, which hides it."""
+    if e.action == "assurance.review.decision" and e.details and "decision" in e.details:
+        return {**e.details, "decision": "see the review item"}
+    return e.details

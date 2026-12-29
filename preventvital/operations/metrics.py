@@ -20,7 +20,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from ..core.db import utcnow
 from ..config import MEDIBOT
-from ..version import VERSION, commit
+from ..version import commit, of
 from . import security_monitor
 
 BUCKETS = (0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0, 10.0, 30.0)
@@ -116,7 +116,7 @@ def _process(app: Flask, metrics: Metrics) -> list[str]:
         database = 0
     cpu = os.times()
     pool = getattr(ext.db.engine.pool, "checkedout", None)
-    out = _gauge("info", 1, f'version="{VERSION}",commit="{commit() or "unknown"}"')
+    out = _gauge("info", 1, f'version="{of(app.extensions["preventvital"].cfg["APPLICATION"])[0]}",commit="{commit() or "unknown"}"')
     out += _gauge("start_time_seconds", int(metrics.started))
     out += _gauge("requests_active", metrics.active)
     out += _gauge("process_cpu_seconds_total", round(cpu.user + cpu.system, 2), kind="counter")

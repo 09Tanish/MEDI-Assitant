@@ -42,7 +42,8 @@ describe("CitationCard", () => {
     expect(text).toContain("Population: adults")
     expect(text).toContain("Adults only")
     expect(text).not.toMatch(/0\.93|93 ?%|confidence|similarity/i)
-    expect(screen.getByRole("link", { name: /open original source/i })).toHaveAttribute("rel", "noopener noreferrer")
+    fireEvent.click(screen.getByRole("button", { name: /open original source/i }))     // UX-06: a notice comes first
+    expect(screen.getByRole("link", { name: /continue to the source/i })).toHaveAttribute("rel", "noopener noreferrer")
   })
 })
 
@@ -80,8 +81,8 @@ describe("navigation", () => {
     for (const reserved of ["My Journey", "My Doctor"]) expect(ALL_ITEMS.map((i) => i.label)).not.toContain(reserved)
     expect(navFor([])).toEqual([])
     expect(navFor(["user"])).toEqual([])
-    expect(navFor(["clinician"]).map((n) => n.key)).toEqual(["workspace", "review", "validation", "knowledge-admin"])
-    expect(navFor(["admin"]).map((n) => n.key)).toEqual(["workspace", "review", "validation", "research", "knowledge-admin"])
+    expect(navFor(["clinician"]).map((n) => n.key)).toEqual(["workspace", "review", "suspension", "invitations", "validation", "knowledge-admin"])
+    expect(navFor(["admin"]).map((n) => n.key)).toEqual(["workspace", "review", "suspension", "invitations", "validation", "research", "knowledge-admin"])
     expect(groupsFor(["user"]).map((g) => g.key)).not.toContain("staff")
     expect(MOBILE_ITEMS.length).toBeLessThanOrEqual(5)
   })
@@ -127,7 +128,7 @@ describe("RecordsUsed (Phase 11)", () => {
         reason: "consent_missing:lab_report_processing", personal: true, items: 0, evidence: 0, missing: 0,
         duration_ms: 1 }]} />)
     const text = container.textContent ?? ""
-    expect(text).toContain("Records used for this answer (1)")
+    expect(text).toContain("Which of my records were used (1)")
     expect(text).toContain("latest 2026-12-05")
     expect(text).toContain("needs the lab report processing consent")
     expect(screen.getByRole("link", { name: "Vital signs" })).toHaveAttribute("href", "/health-profile")

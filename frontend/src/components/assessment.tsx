@@ -2,6 +2,8 @@
 // They only display what the server returns: no thresholds, no ranking and no clinical wording are computed here.
 import { AlertOctagon, FlaskConical, ShieldQuestion } from "lucide-react"
 import { fmtDate } from "@/components/health/status"
+import { useTexts } from "@/i18n/page"
+import { assessment } from "@/i18n/pages/assessment"
 import { cn } from "@/lib/utils"
 
 export interface Reference { title: string; organization: string; section?: string | null; version?: string | null
@@ -25,20 +27,21 @@ export function DemoBanner({ label }: { label?: string | null }) {
 
 /** Laboratory-printed critical flags or approved critical-value rules: always first, never hidden. */
 export function CriticalNotices({ notices, text }: { notices?: CriticalNotice[]; text?: string | null }) {
+  const { t, rich } = useTexts(assessment)
   if (!notices?.length) return null
   return (
     <section role="alert" className="rounded-2xl border-2 border-status-critical/50 bg-status-critical-soft p-4">
       <h2 className="flex items-center gap-2 text-base font-bold text-status-critical">
-        <AlertOctagon className="size-5" aria-hidden="true" />Needs prompt attention</h2>
+        <AlertOctagon className="size-5" aria-hidden="true" />{t("prompt")}</h2>
       {text && <p className="mt-1 text-sm">{text}</p>}
       <ul className="mt-2 flex list-disc flex-col gap-1 pl-5 text-sm">
         {notices.map((n, i) => (
           <li key={i}><span className="font-semibold">{n.test_name || n.test_id}: {n.value} {n.unit ?? ""}</span>{" "}
             ({fmtDate(n.sample_date)}). {n.message}{n.source === "laboratory_printed_flag"
-              ? " Source: the laboratory's printed flag." : n.source ? " Source: an approved critical-value rule." : ""}</li>
+              ? ` ${t("sourceLab")}` : n.source ? ` ${t("sourceRule")}` : ""}</li>
         ))}
       </ul>
-      <p className="mt-2 text-sm font-semibold">If you feel unwell now, call <a className="underline" href="tel:112">112</a>.</p>
+      <p className="mt-2 text-sm font-semibold">{rich("unwell", { phone: <a className="underline" href="tel:112">112</a> })}</p>
     </section>
   )
 }
@@ -67,26 +70,28 @@ export function Bullets({ items, muted }: { items?: string[] | null; muted?: boo
 }
 
 export function References({ refs }: { refs?: Reference[] | null }) {
-  if (!refs?.length) return <p className="text-sm text-muted-foreground">No sources recorded.</p>
+  const { t } = useTexts(assessment)
+  if (!refs?.length) return <p className="text-sm text-muted-foreground">{t("noSources")}</p>
   return <Bullets muted items={refs.map((c) => `${c.title} — ${c.organization}${c.section ? ", " + c.section : ""}${
     c.version ? " (" + c.version + ")" : ""}`)} />
 }
 
 export function SupportingTable({ rows, caption }: { rows?: SupportingObservation[]; caption: string }) {
+  const { t } = useTexts(assessment)
   if (!rows?.length) return null
   return (
     <div className="mt-2 overflow-x-auto rounded-md" tabIndex={0} role="region" aria-label={caption}>
       <table className="w-full min-w-[28rem] text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead><tr className="border-b text-left text-xs text-muted-foreground">
-          <th className="py-1.5 pr-3 font-medium">Result</th><th className="py-1.5 pr-3 font-medium">As reported</th>
-          <th className="py-1.5 pr-3 font-medium">Sample date</th><th className="py-1.5 font-medium">Used</th></tr></thead>
+          <th className="py-1.5 pr-3 font-medium">{t("result")}</th><th className="py-1.5 pr-3 font-medium">{t("asReported")}</th>
+          <th className="py-1.5 pr-3 font-medium">{t("sampleDate")}</th><th className="py-1.5 font-medium">{t("used")}</th></tr></thead>
         <tbody>{rows.map((o, i) => (
           <tr key={i} className="border-b last:border-0">
             <td className="py-1.5 pr-3">{o.label}</td>
             <td className="py-1.5 pr-3 tabular-nums">{o.comparator ?? ""}{o.value_as_reported ?? ""} {o.unit_as_reported ?? ""}</td>
             <td className="py-1.5 pr-3">{fmtDate(o.sample_date)}</td>
-            <td className="py-1.5">{o.usable ? "Used" : "Not usable"}</td>
+            <td className="py-1.5">{o.usable ? t("wasUsed") : t("notUsable")}</td>
           </tr>))}</tbody>
       </table>
     </div>
@@ -94,13 +99,15 @@ export function SupportingTable({ rows, caption }: { rows?: SupportingObservatio
 }
 
 export function MissingList({ items }: { items?: MissingInfo[] }) {
+  const { t } = useTexts(assessment)
   if (!items?.length) return null
-  return <><SubLabel>Missing or unusable information</SubLabel>
-    <Bullets items={items.map((m) => `${m.label} (${m.required ? "required" : "optional"}): ${m.explanation}`)} /></>
+  return <><SubLabel>{t("missing")}</SubLabel>
+    <Bullets items={items.map((m) => t("missingItem", { label: m.label, need: t(m.required ? "required" : "optional"),
+      explanation: m.explanation }))} /></>
 }
 
 export function ReviewLine({ demo, by, date }: { demo: boolean; by?: string | null; date?: string | null }) {
-  return <p className="mt-3 text-xs text-muted-foreground">Review status: {demo
-    ? "synthetic demonstration, not clinically reviewed."
-    : `approved by ${by ?? "an approver"} on ${fmtDate(date)}. Approval of a configuration is not a diagnosis.`}</p>
+  const { t } = useTexts(assessment)
+  return <p className="mt-3 text-sm text-muted-foreground">{demo ? t("reviewDemo")
+    : t("reviewApproved", { by: by ?? t("anApprover"), date: fmtDate(date) })}</p>
 }

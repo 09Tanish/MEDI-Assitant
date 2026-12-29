@@ -146,3 +146,16 @@ health entries may be too much for a pilot: a clinician has to say.
 * Tested with invented data on one machine. No provider's snapshot, no other region and no database of real size was tried.
 
 Tests: `tests/integration/test_recovery_lock.py`, `tests/integration/test_deletions_after_restore.py`. Drill with real processes: `tools/recovery_drill.py`.
+
+## The list of deletions is gone, but the database is not
+
+The alert `ledger_missing` says so. Every line is also in the database since 2026-12-28.
+
+1. Make sure that the database was **never** put back from a backup or a snapshot. If it was, or nobody knows, use the newest encrypted copy with `recovery reconcile`.
+2. Write the file again. The program refuses when the database is locked or does not know every deletion.
+
+```bash
+flask --app preventvital_app preventvital recovery rebuild-list --database-was-not-restored
+```
+
+3. Run `maintenance` and make a new encrypted copy.

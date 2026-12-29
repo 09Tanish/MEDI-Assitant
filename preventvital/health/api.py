@@ -28,6 +28,8 @@ emergency card is added to the response. Numbers are never checked against thres
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
 from flask import current_app, jsonify, request
 
 from ..api import bp, client_ip, rate_limit
@@ -268,12 +270,16 @@ def vitals_delete(obs_id):
 
 @bp.get("/health/trends")
 def vitals_trends():
+    return trends_answer(request.args.get("kind", ""), _days, (request.args.get("source") or "")[:40] or None)
+
+
+def trends_answer(kind: str, days: Callable[[], int | None], source: str | None = None):
+    """The one way to a trend of readings, also for the combined answer (experience/combined.py): sign-in, limit, consent, data."""
     user = _user(svc.TRACKING)
-    kind = request.args.get("kind", "")
-    days = _days()
+    wanted = days()
     s = get_session()
     try:
-        return jsonify(svc.trends(s, user.id, kind, days, (request.args.get("source") or "")[:40] or None))
+        return jsonify(svc.trends(s, user.id, kind, wanted, source))
     finally:
         s.rollback()
 

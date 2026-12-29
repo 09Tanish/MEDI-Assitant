@@ -23,7 +23,8 @@ from flask import current_app, jsonify, request
 from sqlalchemy import func, select
 from werkzeug.exceptions import RequestEntityTooLarge
 
-from ..api import bp, client_ip, rate_limit
+from ..api import TOO_MANY_QUESTIONS, bp, client_ip, rate_limit
+from ..assurance import display
 from ..assurance import dual_review
 from . import content_policy
 from ..consent.service import has_consent
@@ -35,7 +36,7 @@ from ..core.paging import Page
 from ..core.models import ROLE_ADMIN, ROLE_CLINICIAN
 from . import answer, unanswered
 from .documents import DocumentError, load_document
-from .models import KnowledgeChunk, KnowledgeDocument
+from .models import MEDIBOT_PREFIX, KnowledgeChunk, KnowledgeDocument, KnowledgeSource, own_library
 from .retrieval import MODES
 from .service import KnowledgeError, get_service
 from .vectorstore import VectorStoreUnavailable
@@ -110,9 +111,15 @@ def source_json(d: KnowledgeDocument, *, admin: bool = False) -> dict:
 
 
 # ------------------------------------------------------------------ public
+@display.on_sources
+def _source_register(s):
+    """For the review list (UX-10): the real title and the source of an item."""
+    return s.scalars(select(KnowledgeSource))
+
+
 @bp.post("/knowledge/ask")
 def knowledge_ask():
-    rate_limit("knowledge_ask", client_ip())
+    rate_limit("knowledge_ask", client_ip(), TOO_MANY_QUESTIONS)
     data = json_body({"question", "mode", "category"}, {"question"})
     question = data.get("question")
     if not isinstance(question, str) or not question.strip():
@@ -157,7 +164,7 @@ def knowledge_sources():
     s = get_session()
     q = (
         select(KnowledgeDocument)
-        .where(KnowledgeDocument.status == "active", KnowledgeDocument.review_status.in_(_visible_review_statuses()))
+        .where(KnowledgeDocument.status == "active", KnowledgeDocument.review_status.in_(_visible_review_statuses()), own_library())
         .order_by(KnowledgeDocument.organization, KnowledgeDocument.title)
     )
     if request.args.get("category"):
@@ -168,7 +175,7 @@ def knowledge_sources():
 
 def _visible_doc(doc_key: str) -> KnowledgeDocument:
     doc = get_service().active(get_session(), doc_key)
-    if doc is None or doc.review_status not in _visible_review_statuses() \
+    if doc is None or doc.doc_key.startswith(MEDIBOT_PREFIX) or doc.review_status not in _visible_review_statuses() \
             or content_policy.document_problem(get_session(), _cfg(), doc):
         raise ApiError(404, "not_found", "Not found.")
     return doc
@@ -190,7 +197,8 @@ def knowledge_chunk(chunk_id):
     s = get_session()
     chunk = s.get(KnowledgeChunk, chunk_id[:32])
     doc = s.get(KnowledgeDocument, chunk.document_id) if chunk else None
-    if doc is None or doc.status != "active" or doc.review_status not in _visible_review_statuses() \
+    if doc is None or doc.doc_key.startswith(MEDIBOT_PREFIX) or doc.status != "active" \
+            or doc.review_status not in _visible_review_statuses() \
             or content_policy.document_problem(s, _cfg(), doc):
         raise ApiError(404, "not_found", "Not found.")
     return jsonify(
@@ -212,7 +220,7 @@ def knowledge_chunk(chunk_id):
 def knowledge_categories():
     s = get_session()
     docs = content_policy.released_documents(s, _cfg(), s.scalars(select(KnowledgeDocument).where(
-        KnowledgeDocument.status == "active", KnowledgeDocument.review_status == "approved")))
+        KnowledgeDocument.status == "active", KnowledgeDocument.review_status == "approved", own_library())))
     counts = Counter(d.category for d in docs)
     rows = sorted(counts.items(), key=lambda x: x[0] or "")
     return jsonify(

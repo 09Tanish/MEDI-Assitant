@@ -10,4 +10,4 @@ from preventvital.config import PREVENTVITAL
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
-    server.serve(create_app, PREVENTVITAL)
+    server.serve(create_app, PREVENTVITAL, server.load_search)

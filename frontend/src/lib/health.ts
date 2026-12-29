@@ -73,6 +73,8 @@ export interface LabReport {
   warnings?: { code: string; message: string; blocking: boolean }[]; blocking_warnings?: string[]
   document?: DocumentAnalysis | null
   unread_lines?: UnreadLinesState
+  /** UX-03: set when the same file was uploaded more than once; `counted_report_id` is the copy that counts. */
+  same_file?: { copies: number; counted_report_id: string } | null
 }
 // Audit package 3: lines the reader did not use, with the person's decision about each
 export interface UnreadLine {
@@ -116,12 +118,16 @@ export interface ReviewObservation {
     comparator: string | null; printed_flag: string | null; reference_range: { text: string } | null }
   warnings: { code: string; message: string; blocking: boolean }[]; blocking_warnings: string[]
   provenance?: Provenance | null
+  /** UX-03: fields still to be compared or corrected; the server refuses to save the report while any is open. */
+  unsure_fields?: VerifiableField[]
 }
 export interface ConfirmedObservation {
   observation_id: string; report_id: string; test_id: string | null; test_name: string; value: string | null
   comparator: string | null; unit: string | null; reference_range_text: string | null; printed_flag: string | null
   printed_flag_text: string | null; sample_date: string | null; canonical_value: string | null
   canonical_unit: string | null
+  /** false: the same file was uploaded again and this copy of the result is not counted. */
+  counted?: boolean
 }
 export interface VitalTrend {
   kind: string; label: string; window_days: number | null; source?: string | null; missing: string | null; note: string

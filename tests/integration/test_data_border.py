@@ -182,7 +182,7 @@ def test_the_database_refuses_medibot_every_table_that_is_not_in_the_list(border
             if right == "INSERT" and right in want:
                 continue                                        # an empty row is refused for its content, not for the right
             assert allowed(statement) is (right in want), (t, right)
-    assert tried == 5 * len(tables) == 350
+    assert tried == 5 * len(tables) == 355
     for statement in ("SELECT email FROM users", "SELECT action FROM audit_events", "SELECT content FROM review_items", "SELECT text FROM knowledge_chunks",
                       f"GRANT SELECT ON users TO {border.role}", "CREATE TABLE own (id int)", "ALTER TABLE users ADD x int",
                       "UPDATE recovery_locks SET released_at = now()", f"ALTER ROLE {border.role} SUPERUSER", "SELECT pg_read_file('/etc/passwd')",

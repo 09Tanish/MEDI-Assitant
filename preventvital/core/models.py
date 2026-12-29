@@ -253,6 +253,15 @@ class DataDeletionRequest(Base):
     summary: Mapped[dict | None] = mapped_column(JSON)
 
 
+class DeletionEntry(Base):
+    """A line of the list of deletions (privacy/ledger.py), saved together with the deletion. It names no person."""
+    __tablename__ = "deletion_entries"
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
+    line: Mapped[str] = mapped_column(String(80), nullable=False, index=True)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, nullable=False)
+
+
 @event.listens_for(AuditEvent, "before_update")
 @event.listens_for(AuditEvent, "before_delete")
 def _audit_is_append_only(*_args):

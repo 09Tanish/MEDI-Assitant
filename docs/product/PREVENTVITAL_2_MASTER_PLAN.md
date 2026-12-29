@@ -4,6 +4,8 @@
 **State:** approved by the owner on 2026-12-27; AI-04 started, then **plan changed and AI-04 paused the same day** by the [owner's requirement](../../governance/application_separation_authorization_2026-12-27.json) that
 the two applications in this repository are kept apart. This version contains that change. The owner approved the step-by-step separation the same day, accepted SEP-1 and started PreventVital's part of AI-04, then accepted that and started SEP-2, accepted it and started SEP-3, then accepted that and started SEP-4, which is built.
 
+> **State on 2026-12-29:** the engineering part of UX-01 to UX-12, AI-01 to AI-04 and OPT-01 is built ([completion report](../quality/COMPLETION_REPORT.md), [state](EXECUTION_STATE.md)). The parts that need people are open; nothing is approved. The text below is the plan as it was written on 2026-12-27.
+>
 > **A plan, not a product. Nothing in it is built, installed or approved.** Written by the AI system that built the software. No designer, clinician, patient, lawyer or accessibility tester has taken part. Implementation begins only after
 > the owner approves this plan, package by package. PreventVital stays a restricted research prototype.
 

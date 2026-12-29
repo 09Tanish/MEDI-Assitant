@@ -10,6 +10,8 @@ Register version `hazards-1.1.0`. Structure follows ISO 14971 concepts (hazard, 
 
 **Severity, probability and risk-acceptability criteria are NOT estimated: they must be defined and scored by the clinical risk committee [CLINICAL]. No acceptable-risk threshold has been invented.**
 
+SEP-5: 'application' says for which of the two applications the safety officer has assessed the hazard. Nobody has, so every one is 'not_assigned' and counts for BOTH. The capability shows where it was found, not where it ends. No hazard was closed, divided or lowered.
+
 ## Verified facts
 
 * Every control and verification reference below resolves to a file or test in this repository (`tools/check_traceability.py`, run in CI).
@@ -484,7 +486,7 @@ Register version `hazards-1.1.0`. Structure follows ISO 14971 concepts (hazard, 
 * Hazardous situation: Sensitive text held or disclosed contrary to the user's choice
 * Harm: Privacy harm
 * Causes: Storage without consent; no purge for inactive users; plaintext storage; text in audit logs or the knowledge index
-* Capability: `vita_conversation_memory`
+* Capability: `vita_conversation_memory`, `medibot_conversation_memory`
 * Existing controls:
   * Storage only with conversation_memory and health_data_storage consent; encrypted; withdrawal and erasure delete (`preventvital/vita/conversations.py`)
   * Retention purge for all users (`preventvital/cli.py`)
@@ -1229,7 +1231,8 @@ Register version `hazards-1.1.0`. Structure follows ISO 14971 concepts (hazard, 
   * Restore accepts the newest ledger (`tools/backup.py`)
   * A restored database answers only emergencies until deletions, withdrawals, integrity, staff rights, sessions and release state are checked and a second person opens it (`preventvital/operations/recovery.py`)
   * Encrypted copies of the list with a key of their own (`preventvital/privacy/ledger_copy.py`)
-* Verification: `tests/integration/test_operations.py::test_an_erased_account_stays_erased_after_restoring_an_older_backup`, `tests/integration/test_deletions_after_restore.py`, `tests/integration/test_recovery_lock.py`
+  * Every line is saved in the database together with the deletion; maintenance repairs the file (`preventvital/privacy/ledger.py`)
+* Verification: `tests/integration/test_operations.py::test_an_erased_account_stays_erased_after_restoring_an_older_backup`, `tests/integration/test_deletions_after_restore.py`, `tests/integration/test_recovery_lock.py`, `tests/integration/test_ledger_durability.py`
 * Severity / probability / acceptability: not_estimated / not_estimated / pending_committee_criteria [CLINICAL]
 * Residual risk (formal evaluation): not_evaluated [CLINICAL]
 * Note of the engineer (not an evaluation): Older versions of the program do not know the lock. A lost list loses the newest deletions; then the server stays closed.

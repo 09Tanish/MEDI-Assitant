@@ -17,10 +17,11 @@ from cryptography.fernet import Fernet, InvalidToken
 
 from ..core.keystore import secret
 from .ledger import LEDGER_NAME, complete_until
+from .ledger import LINE as ONE_LINE
 
 MAGIC, FORMAT = b"PVLG1\n", 1
 SEALS = "audit-seals.jsonl"          # core/audit_seal.COPIES
-LINE = r"^(?:[a-z]+:)?[0-9a-f]{32}(?:@\d{1,18})?$"      # every kind, also one that is newer than this program
+LINE = rf"^{ONE_LINE}$"
 
 
 class LedgerCopyError(RuntimeError):

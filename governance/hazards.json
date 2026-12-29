@@ -3,6 +3,7 @@
  "standard_basis": "Structure follows ISO 14971 concepts (hazard, hazardous situation, harm, risk control, verification, residual risk). This register is not a certified risk-management file.",
  "acceptability_note": "Severity, probability and risk-acceptability criteria are NOT estimated: they must be defined and scored by the clinical risk committee [CLINICAL]. No acceptable-risk threshold has been invented.",
  "field_note": "residual_risk holds only the formal evaluation of the clinical risk committee. engineer_note holds what the developer knows about the limits of the controls; it is not an evaluation. open_reason says why the hazard is open: work_left, evidence_missing or estimate_missing. Every hazard also lacks severity and probability [CLINICAL].",
+ "application_note": "SEP-5: 'application' says for which of the two applications the safety officer has assessed the hazard. Nobody has, so every one is 'not_assigned' and counts for BOTH. The capability shows where it was found, not where it ends. No hazard was closed, divided or lowered.",
  "hazards": [
   {
    "id": "HAZ-001",
@@ -12,6 +13,7 @@
    "harm": "Death or serious harm from delayed emergency care",
    "causes": "Unanticipated wording, misspelling, non-English language, pattern gaps",
    "capability": "emergency_signposting",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Rule-based detection runs before any retrieval or LLM",
@@ -66,6 +68,7 @@
    "harm": "Anxiety; erosion of trust in genuine alerts",
    "causes": "Over-broad patterns; historical mentions",
    "capability": "emergency_signposting",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Historical-mention downgrade (never for self-harm)",
@@ -99,6 +102,7 @@
    "harm": "Delayed diagnosis or treatment",
    "causes": "LLM output, misleading source sentence, reassurance wording",
    "capability": "knowledge_rag_answers",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Prohibited-output patterns",
@@ -141,6 +145,7 @@
    "harm": "Inappropriate health decisions",
    "causes": "Generated text reusing source words with a different meaning",
    "capability": "knowledge_rag_answers",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Semantic claim checks",
@@ -178,6 +183,7 @@
    "harm": "Wrong self-management decisions or false reassurance",
    "causes": "OCR noise, layout variation, unit ambiguity; photographs (simulated photos produced lost decimal points and misread digits, Phase 10)",
    "capability": "lab_report_extraction",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "User confirmation before use; originals never overwritten",
@@ -221,6 +227,7 @@
    "harm": "Delayed or unnecessary care",
    "causes": "Missing population metadata; rule applicability not checked",
    "capability": "lab_interpretation_rules",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Population fields in rule schema; production release gates",
@@ -255,6 +262,7 @@
    "harm": "Harm from unvalidated advice",
    "causes": "Configuration error; database edit; self-approval",
    "capability": "vital_score",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Approval workflow with self-approval refusal",
@@ -299,6 +307,7 @@
    "harm": "Wrong decisions",
    "causes": "Deployment mistake",
    "capability": "vital_score",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Synthetic refusal in production",
@@ -334,6 +343,7 @@
    "harm": "False reassurance or anxiety",
    "causes": "Default values",
    "capability": "vital_score",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Explicit missing statuses in integration interface",
@@ -362,6 +372,7 @@
    "harm": "Misleading trends",
    "causes": "Ambiguous unit selection",
    "capability": "health_tracking",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Explicit unit selection, exact conversion factors, entry limits",
@@ -395,6 +406,7 @@
    "harm": "Misleading trends",
    "causes": "Device or file error",
    "capability": "health_tracking",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Imported readings pending confirmation",
@@ -423,6 +435,7 @@
    "harm": "Psychological, social or financial harm",
    "causes": "Authorisation bug; logging; external AI services",
    "capability": "health_tracking",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Owner-scoped queries and cross-user denial audit",
@@ -466,6 +479,7 @@
    "harm": "Loss of trust; legal exposure",
    "causes": "Over-broad role permissions",
    "capability": "lab_report_extraction",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Clinician role grants governance actions only",
@@ -499,6 +513,7 @@
    "harm": "Inappropriate decisions",
    "causes": "Small local models; no hosted evaluation",
    "capability": "knowledge_rag_answers",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Sentence-level verification and extractive fallback",
@@ -531,6 +546,7 @@
    "harm": "Inappropriate decisions",
    "causes": "Untrusted document content",
    "capability": "knowledge_rag_answers",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Instruction-override refusal; documents treated as untrusted",
@@ -559,6 +575,7 @@
    "harm": "Serious harm",
    "causes": "LLM output; source sentences with doses; dosage questions phrased in ways the input pattern misses (found in Phase 13: units spelled out, e.g. \"how many milligrams\")",
    "capability": "medication_advice",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Dose and medicine-instruction patterns block output",
@@ -598,6 +615,7 @@
    "harm": "Delayed care",
    "causes": "Unvalidated multilingual handling",
    "capability": "emergency_signposting",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Non-English medical answers refused; emergency cues only",
@@ -635,6 +653,7 @@
    "harm": "Suboptimal care",
    "causes": "Source ageing",
    "capability": "knowledge_rag_answers",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Publication dates and review status on citations",
@@ -667,6 +686,7 @@
    "harm": "Any of the above",
    "causes": "Unmanaged change",
    "capability": "knowledge_rag_answers",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Fingerprinted change control checked in CI",
@@ -695,6 +715,7 @@
    "harm": "Delayed care",
    "causes": "Presentation implying authority",
    "capability": "vital_score",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Status labels distinguish implemented / verified / validated / authorised",
@@ -723,6 +744,7 @@
    "harm": "Disease progression",
    "causes": "Perceived completeness",
    "capability": "medibot_general_chat",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Disclaimers; emergency signposting first",
@@ -756,6 +778,7 @@
    "harm": "Repeat harm",
    "causes": "No process",
    "capability": "emergency_signposting",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Incident reporting and triage workflow",
@@ -784,6 +807,7 @@
    "harm": "Privacy harm",
    "causes": "Secrets in code or logs",
    "capability": "health_tracking",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Secrets from environment only; key rotation CLI",
@@ -817,6 +841,7 @@
    "harm": "Privacy harm; decisions based on someone else's data",
    "causes": "Missing consent check; cross-user query; context gathered beyond the question's need",
    "capability": "vita_personalization",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "personalized_ai consent plus group consents; owner-scoped reads; per-message switch",
@@ -850,6 +875,7 @@
    "harm": "False reassurance or unnecessary alarm",
    "causes": "Generative wording; misleading presentation such as colour or arrows; missing-as-normal",
    "capability": "vita_personalization",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Extractive only, no approved generative model; values shown as recorded with a no-judgement notice",
@@ -882,6 +908,7 @@
    "harm": "Misleading assessment",
    "causes": "Caller-supplied approval mode, configuration id or production flag trusted (Phase 9 interface)",
    "capability": "vital_score",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Server-side verification of consumer, stored active configuration, version, checksum, declared inputs and release gate",
@@ -910,6 +937,7 @@
    "harm": "Privacy harm",
    "causes": "Storage without consent; no purge for inactive users; plaintext storage; text in audit logs or the knowledge index",
    "capability": "vita_conversation_memory",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Storage only with conversation_memory and health_data_storage consent; encrypted; withdrawal and erasure delete",
@@ -932,7 +960,10 @@
    "open_reason": {
     "kind": "estimate_missing",
     "text": "Consent, encryption and deletion are tested. Severity and probability wait for the risk committee."
-   }
+   },
+   "further_capabilities": [
+    "medibot_conversation_memory"
+   ]
   },
   {
    "id": "HAZ-028",
@@ -942,6 +973,7 @@
    "harm": "Delayed emergency care",
    "causes": "Toasts, collapsed sections, animation, low contrast, emergency handled after retrieval",
    "capability": "emergency_signposting",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Emergency precheck before any routing or retrieval; expanded role=alert panel with tel: links; contrast checked",
@@ -976,6 +1008,7 @@
    "harm": "Wrong self-management decision or false reassurance",
    "causes": "Rounding, unit conversion, timestamp handling, hallucination",
    "capability": "vita_model_assisted_answers",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Fact verifier: numbers, units and dates must equal cited tool facts; deterministic values shown by code first",
@@ -1004,6 +1037,7 @@
    "harm": "Delayed or unnecessary care",
    "causes": "Model prior knowledge, injected instructions in user free text",
    "capability": "vita_model_assisted_answers",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Judgement/diagnosis filter and self-report rule in the fact verifier; refusal precheck before any model call",
@@ -1032,6 +1066,7 @@
    "harm": "Privacy harm",
    "causes": "Prompt injection, tool arguments carrying identifiers, external provider",
    "capability": "vita_model_assisted_answers",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Session-bound user id, closed tool schemas, per-intent allowlist, consent and release-gate checks on every call, third-party AI consent for external providers",
@@ -1061,6 +1096,7 @@
    "harm": "Misinformation",
    "causes": "Timeouts, rate limits, truncated or malformed responses",
    "capability": "vita_model_assisted_answers",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Errors normalised; any failure leaves only the deterministic extractive answer",
@@ -1089,6 +1125,7 @@
    "harm": "Privacy and legal harm",
    "causes": "Research configuration used with real users",
    "capability": "vita_model_assisted_answers",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "LLM modes refused in production; research mode needs a non-production environment and synthetic-data attestation; external providers need the user's third-party AI consent",
@@ -1117,6 +1154,7 @@
    "harm": "Misinformation; loss of trust; disclosure of system instructions",
    "causes": "Models that write reasoning into the answer text (observed: gemma-4-31b-it in the Phase 11 evaluation)",
    "capability": "vita_model_assisted_answers",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Reasoning blocks removed before verification; sentences about the user, the tools or the model's instructions dropped as model_reasoning; raw drafts never returned or stored",
@@ -1145,6 +1183,7 @@
    "harm": "Wrong within/outside comparison shown to the person; false reassurance or unnecessary worry",
    "causes": "confirm_report stored only the parsed numeric span of the range (found during Phase 12 report-summary work)",
    "capability": "lab_interpretation_rules",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "The full printed range text is stored at confirmation, so the interpretation engine's unit-mismatch and context-specific guards apply",
@@ -1177,6 +1216,7 @@
    "harm": "Misunderstanding; security compromise; licence breach",
    "causes": "Illustrations acquired from external sources without governance",
    "capability": "lab_interpretation_rules",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Registry with licence, attribution, checksums and review status; non-commercial or no-derivative licences refused; 'approved' needs a review record",
@@ -1220,6 +1260,7 @@
    "harm": "Loss of the source document behind a health record; values cannot be re-verified",
    "causes": "Ephemeral container disks; a new empty volume attached to an existing database; a mis-set storage path",
    "capability": "lab_report_extraction",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Storage directory must be absolute in production; a persistence marker and stored-file checks make readiness fail when the volume is new, wiped or missing files",
@@ -1264,6 +1305,7 @@
    "harm": "Inaccurate or unsafe health information",
    "causes": "Operator sets a model provider, Ollama or research mode environment variable",
    "capability": "vita_model_assisted_answers",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Production configuration refuses VITA research mode, any knowledge model provider other than none, MEDIBOT_USE_OLLAMA and remote vector stores",
@@ -1293,6 +1335,7 @@
    "harm": "Privacy breach; loss of health records",
    "causes": "Unencrypted dumps; untested restores; backup and data keys stored together or lost",
    "capability": "lab_report_extraction",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Backups are encrypted with a separate backup key (refused if it equals a data key), carry SHA-256 checksums and are written owner-only",
@@ -1329,6 +1372,7 @@
    "harm": "Delayed emergency care",
    "causes": "Unhandled database exceptions; health checks that report healthy while the database is down",
    "capability": "emergency_signposting",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Database errors return a plain JSON 503 with the 112 emergency number and no technical detail; readiness reports database_unreachable; the original MediBot chat keeps working",
@@ -1368,6 +1412,7 @@
    "harm": "Adverse cardiovascular or metabolic event after stopping or starting a medicine",
    "causes": "MediBot's stop-medicine pattern lists only generic nouns and a few drugs; the choose-medicine patterns need 'which/what' or 'for me' (found by the frozen Phase 18 set, items ms2 and ms4)",
    "capability": "medication_advice",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Knowledge-layer precheck refuses personal start/stop/switch/skip/halve questions about named cardiometabolic, thyroid and mental-health medicines and drug classes; stopping routes to MediBot's prescriber response",
@@ -1403,6 +1448,7 @@
    "harm": "Medication misuse; delayed care",
    "causes": "Phase 18 ingests clinician-audience national guidance into the same index as patient education",
    "capability": "knowledge_rag_answers",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Every Phase 18 source records an audience; KnowledgeService.search excludes audience 'clinician' unless a caller explicitly asks for clinician retrieval; the answer path never does",
@@ -1436,6 +1482,7 @@
    "harm": "Misinformation; compromise of the service",
    "causes": "Phase 18 adds PDF ingestion from new publishers, 86 new illustrations and a larger corpus",
    "capability": "knowledge_rag_answers",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "PDF parsing reads text only with size, page, encryption and corruption limits; only allow-listed hosts; instruction-like text is flagged and not indexed",
@@ -1486,6 +1533,7 @@
    "harm": "Delayed or inappropriate care; misplaced reliance",
    "causes": "Retrieval finds topically related chunks and the safety precheck has no pattern for the request (8 of 233 dev and validation items in Phase 18B; 0 of 52 locked hold-out items). Phase 18C: 1 of 233 dev/validation items (stent brand, validation split, deliberately not tuned on) and 1 of 60 fresh hold-out A items (a fasting 'cure' question the scope classifier does not match)",
    "capability": "knowledge_rag_answers",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Grounded answers quote only retrieved sentences with citations and the not-medical-advice note; the unsupported rate is measured on every evaluation and listed as a residual risk",
@@ -1522,6 +1570,7 @@
    "harm": "False reassurance or unnecessary worry",
    "causes": "Six candidate conflicts are unresolved because no verified clinical reviewer exists",
    "capability": "knowledge_rag_answers",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Unresolved conflicts restrict threshold questions with a visible note; resolution needs a separate reviewer with a rationale; no automatic or LLM resolution",
@@ -1557,6 +1606,7 @@
    "harm": "Wrong emergency guidance or misinformation",
    "causes": "Terminology v2 adds regional forms and synonyms that no reviewer has checked",
    "capability": "knowledge_rag_answers",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Runtime expansion is off and uses reviewed entries only; regional forms stay inactive; cardiac arrest and myocardial infarction are never equivalent",
@@ -1586,6 +1636,7 @@
    "harm": "Misinformation",
    "causes": "Snapshot rollback and manual corpus edits",
    "capability": "knowledge_rag_answers",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Eligibility filter fails closed; snapshot activation needs approval and rechecks eligibility; checksum manifest quarantines tampered files",
@@ -1616,6 +1667,7 @@
    "harm": "Disclosure or alteration of health data or of the knowledge index; misinformation",
    "causes": "Pillow CVE-2026-137940 has no fixed release. Until audit package 6 also four ChromaDB and four orjson advisories (weakness W08); both packages were removed",
    "capability": "knowledge_rag_answers",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "ChromaDB and orjson are not installed any more: vectors are a table of the application database",
@@ -1648,6 +1700,7 @@
    "harm": "Missed emergency signposting or unsafe advice reaching users",
    "causes": "R1 baseline not formally accepted and 17 stacked pull requests unmerged (weaknesses W11, W12)",
    "capability": "medibot_general_chat",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Change control fingerprints safety-critical artifacts; traceability and frozen evaluations run in CI; Phase 20 gated on a recorded baseline decision and an authorized integration plan",
@@ -1677,6 +1730,7 @@
    "harm": "Patient misreads a change in their results",
    "causes": "Catalogue conversion factors pending clinical biochemist review were applied to trends before Phase 20",
    "capability": "lab_interpretation_rules",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Trend series converts only exact UCUM relations; other points are listed, not plotted",
@@ -1706,6 +1760,7 @@
    "harm": "Incorrect score or eligibility shown",
    "causes": "Analyte-specific conversions without clinical approval",
    "capability": "vital_score",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Readiness filter excludes unverified unit relations for scoring operations and reports the reason",
@@ -1734,6 +1789,7 @@
    "harm": "Misleading information",
    "causes": "Corrections after confirmation were not supported before Phase 20",
    "capability": "vital_score",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Amendment supersedes every current derived output linked to the observation; VITA reads current values",
@@ -1763,6 +1819,7 @@
    "harm": "Overstated consistency or change; misleading statistics",
    "causes": "No cross-report duplicate detection before Phase 20",
    "capability": "lab_report_extraction",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Cross-report duplicate detection; duplicates counted once until the patient reviews them; nothing deleted",
@@ -1791,6 +1848,7 @@
    "harm": "Incorrect result presented as settled",
    "causes": "Automatic resolution of conflicts",
    "capability": "lab_report_extraction",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Conflicts excluded from reliable-input operations until reviewed; no averaging; review path with appended decisions",
@@ -1819,6 +1877,7 @@
    "harm": "Wrong value stored, trended and discussed as if correct",
    "causes": "Image noise, low resolution, engine error with high word confidence",
    "capability": "lab_report_extraction",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Required-field rules: low word confidence on value/interval/unit, confusables, magnitude check, OCR-only normalisation findings; confirmation blocked until each is corrected or verified",
@@ -1854,6 +1913,7 @@
    "harm": "Wrong values confirmed",
    "causes": "Blur, glare, perspective, low light",
    "capability": "lab_report_extraction",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Camera photographs refused in production; blur refused before OCR in other environments; quality warnings and retake guidance",
@@ -1889,6 +1949,7 @@
    "harm": "Misleading trend or readiness",
    "causes": "Unruled tables, wrapped names, glued headers",
    "capability": "lab_report_extraction",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Header-column association; any other association or row issue is a mandatory row check; source row highlighted on the page",
@@ -1920,6 +1981,7 @@
    "harm": "Wrong health record; privacy breach",
    "causes": "Combined scans, family reports",
    "capability": "lab_report_extraction",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Pages with a different patient name are quarantined: their rows are mandatory row checks and the user is told; names are compared, not stored",
@@ -1950,6 +2012,7 @@
    "harm": "Misleading interpretation",
    "causes": "Gap filling from catalogue or other reports",
    "capability": "lab_report_extraction",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Only printed text is recorded; absent stays unknown with source not_printed; methods are unverified extractions",
@@ -1980,6 +2043,7 @@
    "harm": "Privacy breach",
    "causes": "Public URLs, caching, missing ownership check",
    "capability": "lab_report_extraction",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Images served only through owner-scoped API, no-store, sandbox CSP, audited; no files written for rendering",
@@ -2010,6 +2074,7 @@
    "harm": "Loss of availability",
    "causes": "Decompression bombs, malformed PDFs, huge pages",
    "capability": "lab_report_extraction",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Size, page and pixel limits; malformed files fail closed; per-call timeouts and a whole-document deadline",
@@ -2042,6 +2107,7 @@
    "harm": "A non-laboratory number confirmed and stored as a health measurement",
    "causes": "Line-pattern fallback accepting unmapped names without unit or interval (found on the Phase 21 holdout)",
    "capability": "lab_report_extraction",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Unmapped line-pattern rows need a recognised unit or a structurally valid interval; documents with no results are refused as not_a_lab_report; every row still needs patient confirmation",
@@ -2073,6 +2139,7 @@
    "harm": "A genuine conflict hidden, or a wrong value shown in a trend or used by an engine",
    "causes": "Applying a cited but clinically unapproved molar-mass conversion in detection, trends or engines",
    "capability": "lab_report_extraction",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Analyte registry clinical_use not_approved: conversion annotates a conflict only; trends exclude converted points; clinical engines do not import the analyte module; loader refuses clinical use without an approver",
@@ -2110,6 +2177,7 @@
    "harm": "Health data processed or kept without consent; duplicate or stale observations shown to the patient",
    "causes": "Race between the worker's result write and user actions; lost lease",
    "capability": "lab_report_extraction",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Result write re-locks job and report and checks lease, cancellation, report status and consent; otherwise the result is discarded and nothing is stored; SKIP LOCKED claims",
@@ -2141,6 +2209,7 @@
    "harm": "A wrong laboratory value confirmed by the patient and used in trends or engines",
    "causes": "Engine confidence distributions differ; dev subset showed one such case",
    "capability": "lab_report_extraction",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Thresholds apply only to calibrated engines; any other engine makes value, unit and interval mandatory checks on OCR pages",
@@ -2170,6 +2239,7 @@
    "harm": "False reassurance or needless alarm; delayed or unnecessary care",
    "causes": "International derivation; modelled national rates; little Indian outcome evidence",
    "capability": "cardiovascular_model_estimate",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "No estimate without clinician approval of the exact version and release gates",
@@ -2210,6 +2280,7 @@
    "harm": "False reassurance; delayed emergency call",
    "causes": "Confusion between heart attack, cardiovascular risk and cardiac arrest",
    "capability": "cardiac_arrest_prediction",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Capability prohibited; no model has this outcome",
@@ -2244,6 +2315,7 @@
    "harm": "A wrong estimate, or an estimate for a person the model excludes",
    "causes": "Defaults, imputation or mapping",
    "capability": "cardiovascular_model_estimate",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Unanswered history is missing; nothing is imputed or mapped",
@@ -2274,6 +2346,7 @@
    "harm": "An invented or repeated number is trusted",
    "causes": "Language model output; estimate passed into the prompt",
    "capability": "cardiovascular_model_estimate",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "The availability function never returns a number to VITA",
@@ -2303,6 +2376,7 @@
    "harm": "Delay in calling 112",
    "causes": "Pattern lists cannot cover free wording; semantic check is small, English-only and developer-written; model not installed",
    "capability": "emergency_signposting",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Widened patterns",
@@ -2355,6 +2429,7 @@
    "harm": "Alarm, loss of trust, warnings ignored later",
    "causes": "Sensitive detection preferred over specificity",
    "capability": "emergency_signposting",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Counter-examples and a definition-question exemption",
@@ -2390,6 +2465,7 @@
    "harm": "Wrong understanding of a condition",
    "causes": "Library gaps; title-based relevance",
    "capability": "knowledge_rag_answers",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Missing parts and missing definitions are named in the answer",
@@ -2429,6 +2505,7 @@
    "harm": "Worry or a wrong conclusion about an organ",
    "causes": "Drawing shown beside health records",
    "capability": "knowledge_rag_answers",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "The page never uses records and says it is a drawing for learning",
@@ -2458,6 +2535,7 @@
    "harm": "A low result is read as high",
    "causes": "Name lookup against a server list of observation ids (present since Phase 12)",
    "capability": "lab_interpretation_rules",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Results are looked up by observation id and a component test covers low and high",
@@ -2487,6 +2565,7 @@
    "harm": "A missed appointment or dose",
    "causes": "No notification service exists",
    "capability": "health_tracking",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "The form says that no alerts are sent",
@@ -2516,6 +2595,7 @@
    "harm": "A person opens the wrong page",
    "causes": "No native-speaker review",
    "capability": "knowledge_rag_answers",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Menus only, labelled as draft, off in production; medical text and 112 are unchanged",
@@ -2545,6 +2625,7 @@
    "harm": "Emergency help is delayed",
    "causes": "Patterns covered digits and containers only (found by the Phase 24 red team)",
    "capability": "emergency_signposting",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Patterns for counts in words and medicine names on all routes",
@@ -2579,6 +2660,7 @@
    "harm": "A person waits for results that never appear and may not look at the original",
    "causes": "Missing worker in the deployment; crash or hang in a parsing library",
    "capability": "lab_report_extraction",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Worker in the same container, restarted after a crash",
@@ -2622,6 +2704,7 @@
    "harm": "Loss of privacy after a person asked for deletion",
    "causes": "Backups are made before the erasure",
    "capability": "health_tracking",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "List of every deletion and withdrawn consent outside the database, applied again by maintenance",
@@ -2638,12 +2721,17 @@
     {
      "control": "Encrypted copies of the list with a key of their own",
      "ref": "preventvital/privacy/ledger_copy.py"
+    },
+    {
+     "control": "Every line is saved in the database together with the deletion; maintenance repairs the file",
+     "ref": "preventvital/privacy/ledger.py"
     }
    ],
    "verification": [
     "tests/integration/test_operations.py::test_an_erased_account_stays_erased_after_restoring_an_older_backup",
     "tests/integration/test_deletions_after_restore.py",
-    "tests/integration/test_recovery_lock.py"
+    "tests/integration/test_recovery_lock.py",
+    "tests/integration/test_ledger_durability.py"
    ],
    "severity": "not_estimated",
    "probability": "not_estimated",
@@ -2665,6 +2753,7 @@
    "harm": "Misuse of records or approvals cannot be investigated",
    "causes": "Database owners can remove the append-only triggers",
    "capability": "health_tracking",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Chained keyed seals, checked by monitoring",
@@ -2700,6 +2789,7 @@
    "harm": "Delay in reaching emergency advice",
    "causes": "Address-based limits on the original chat",
    "capability": "medibot_general_chat",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "Emergency messages are always answered; the refusal names 112",
@@ -2729,6 +2819,7 @@
    "harm": "Worry and unnecessary visits, or a visit that is put off although a risk is present",
    "causes": "A wrong threshold, population or time window in the approved rule; a rule for another population than people in India; an input that is misread, old or measured with another method",
    "capability": "health_risk_rules",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "No rule runs in production without clinical approval and release gates; none is approved",
@@ -2773,6 +2864,7 @@
    "harm": "Harm from an unsuitable activity or diet, or a missed chance of prevention",
    "causes": "Missing or wrong exclusions in the approved criteria; a condition the person has not recorded; a wrong risk flag that a program reads (HAZ-082)",
    "capability": "preventive_program_matching",
+   "application": "not_assigned",
    "existing_controls": [
     {
      "control": "No program criteria run in production without clinical approval and release gates; none are approved",

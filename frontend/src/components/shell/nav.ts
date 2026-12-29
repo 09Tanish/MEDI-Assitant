@@ -1,6 +1,6 @@
 import {
   Activity, BookOpenText, CalendarDays, ClipboardCheck, DatabaseZap, FileText, FlaskConical, Gauge, HeartPulse, House, LayoutDashboard, LibraryBig, LineChart,
-  Microscope, PersonStanding, Settings, ShieldCheck, ShieldPlus, Sparkles, type LucideIcon, UserRound,
+  Microscope, OctagonPause, PersonStanding, Settings, ShieldCheck, ShieldPlus, Sparkles, Ticket, type LucideIcon, UserRound,
 } from "lucide-react"
 
 export interface NavItem {
@@ -36,6 +36,10 @@ export const GROUPS: NavGroup[] = [
       parent: "Clinical assurance" },
     { key: "review", label: "Clinical Review", href: "/review", icon: ClipboardCheck, roles: ["clinician", "admin"],
       parent: "Clinical assurance" },
+    { key: "suspension", label: "Emergency Stop", href: "/suspension", icon: OctagonPause, roles: ["clinician", "admin"],
+      parent: "Clinical assurance" },
+    { key: "invitations", label: "Invitations", href: "/invitations", icon: Ticket, roles: ["clinician", "admin"],
+      parent: "Clinical assurance" },
     { key: "validation", label: "Validation Status", href: "/validation", icon: ShieldCheck,
       roles: ["clinician", "admin"], parent: "Clinical assurance" },
     { key: "research", label: "Research Admin", href: "/research", icon: Microscope, roles: ["admin"],
@@ -51,12 +55,21 @@ export const GROUPS: NavGroup[] = [
 export function groupsFor(roles: string[] | undefined): NavGroup[] {
   const r = new Set(roles ?? [])
   const allowed = (x: { roles?: string[] }) => !x.roles || x.roles.some((y) => r.has(y))
-  return GROUPS.filter(allowed).map((g) => ({ ...g, items: g.items.filter(allowed) })).filter((g) => g.items.length)
+  const list = GROUPS.filter(allowed).map((g) => ({ ...g, items: g.items.filter(allowed) })).filter((g) => g.items.length)
+  // Staff see their work first; their own patient pages follow under a heading of their own (U-05).
+  const staff = list.filter((g) => g.roles)
+  return staff.length ? [...staff, ...list.filter((g) => !g.roles).map((g) => (g.key === "me" ? { ...g, label: "My own pages" } : g))] : list
 }
 
 export const ALL_ITEMS: NavItem[] = GROUPS.flatMap((g) => g.items)
 export const itemFor = (key: string) => ALL_ITEMS.find((i) => i.key === key)
 export const MOBILE_ITEMS = ALL_ITEMS.filter((i) => i.mobile)
+/** The bar at the bottom of a phone: staff find their work there first. */
+export function mobileFor(roles: string[] | undefined): NavItem[] {
+  if (!navFor(roles).length) return MOBILE_ITEMS
+  return [{ ...itemFor("workspace")!, short: "Work" }, { ...itemFor("review")!, short: "Review" },
+    ...MOBILE_ITEMS.filter((i) => i.key === "overview" || i.key === "labs")]
+}
 export { FlaskConical, ShieldPlus }
 
 // Back-compatibility for components and tests written against the Phase 10 navigation.

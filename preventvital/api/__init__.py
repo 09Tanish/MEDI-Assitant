@@ -35,6 +35,11 @@ def _limiter(name: str):
     return ext.chat_limiter if name in IN_PROCESS else ext.limiter
 
 
+# A question that is not read could be a call for help, so the refusal names the numbers itself.
+TOO_MANY_QUESTIONS = ("Too many questions in a short time. Please wait and ask again. This question was not read. "
+                      "In an emergency call 112 now. For thoughts of suicide or self-harm call Tele-MANAS 14416.")
+
+
 def rate_limit(name: str, key: str, message: str = "Too many attempts. Please wait and try again.") -> None:
     limiter = _limiter(name)
     limit, window = current_app.extensions["preventvital"].cfg["RATE_LIMITS"][name]

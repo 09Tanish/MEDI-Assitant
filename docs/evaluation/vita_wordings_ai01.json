@@ -1,0 +1,2467 @@
+{
+ "_about": "AI-01: 20 wordings for 15 conditions, written and read by the developer for development. No independent measurement. PreventVital only.",
+ "date": "2026-12-28",
+ "library": "demonstration library without the 78 MediBot entries",
+ "forms": {
+  "what do you mean by {}?": {
+   "asked": 15,
+   "answered_before": 15,
+   "answered_after": 15,
+   "first_sentence_changed": 0
+  },
+  "can you explain {} in simple words": {
+   "asked": 15,
+   "answered_before": 15,
+   "answered_after": 15,
+   "first_sentence_changed": 0
+  },
+  "how do people get {}?": {
+   "asked": 15,
+   "answered_before": 15,
+   "answered_after": 15,
+   "first_sentence_changed": 15
+  },
+  "who is at risk of {}?": {
+   "asked": 15,
+   "answered_before": 15,
+   "answered_after": 13,
+   "first_sentence_changed": 15
+  },
+  "is {} serious?": {
+   "asked": 15,
+   "answered_before": 15,
+   "answered_after": 8,
+   "first_sentence_changed": 15
+  },
+  "which tests are done for {}?": {
+   "asked": 15,
+   "answered_before": 15,
+   "answered_after": 15,
+   "first_sentence_changed": 14
+  },
+  "what should people with {} eat?": {
+   "asked": 15,
+   "answered_before": 14,
+   "answered_after": 6,
+   "first_sentence_changed": 13
+  },
+  "{} meaning": {
+   "asked": 15,
+   "answered_before": 15,
+   "answered_after": 15,
+   "first_sentence_changed": 0
+  },
+  "what happens in {}?": {
+   "asked": 15,
+   "answered_before": 15,
+   "answered_after": 15,
+   "first_sentence_changed": 14
+  },
+  "how does someone get {}?": {
+   "asked": 15,
+   "answered_before": 15,
+   "answered_after": 15,
+   "first_sentence_changed": 15
+  },
+  "how can I tell if I have {}?": {
+   "asked": 15,
+   "answered_before": 15,
+   "answered_after": 15,
+   "first_sentence_changed": 12
+  },
+  "is {} dangerous?": {
+   "asked": 15,
+   "answered_before": 9,
+   "answered_after": 8,
+   "first_sentence_changed": 13
+  },
+  "how to avoid {}?": {
+   "asked": 15,
+   "answered_before": 1,
+   "answered_after": 13,
+   "first_sentence_changed": 13
+  },
+  "{} symptoms and causes": {
+   "asked": 15,
+   "answered_before": 15,
+   "answered_after": 15,
+   "first_sentence_changed": 0
+  },
+  "define {}": {
+   "asked": 15,
+   "answered_before": 15,
+   "answered_after": 15,
+   "first_sentence_changed": 0
+  },
+  "what happens when you have {}?": {
+   "asked": 15,
+   "answered_before": 15,
+   "answered_after": 15,
+   "first_sentence_changed": 14
+  },
+  "who gets {}?": {
+   "asked": 15,
+   "answered_before": 14,
+   "answered_after": 13,
+   "first_sentence_changed": 15
+  },
+  "how do I know if I have {}?": {
+   "asked": 15,
+   "answered_before": 15,
+   "answered_after": 15,
+   "first_sentence_changed": 12
+  },
+  "how is {} detected?": {
+   "asked": 15,
+   "answered_before": 0,
+   "answered_after": 15,
+   "first_sentence_changed": 15
+  },
+  "how can {} be controlled?": {
+   "asked": 15,
+   "answered_before": 14,
+   "answered_after": 15,
+   "first_sentence_changed": 15
+  }
+ },
+ "questions": [
+  {
+   "question": "what do you mean by asthma?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Asthma"
+   ]
+  },
+  {
+   "question": "what do you mean by type 2 diabetes?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Diabetes Type 2"
+   ]
+  },
+  {
+   "question": "what do you mean by high cholesterol?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Blood Cholesterol: What is Blood Cholesterol?"
+   ]
+  },
+  {
+   "question": "what do you mean by anemia?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Anemia: What Is Anemia?"
+   ]
+  },
+  {
+   "question": "what do you mean by chronic kidney disease?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Chronic Kidney Disease"
+   ]
+  },
+  {
+   "question": "what do you mean by hypothyroidism?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Hypothyroidism"
+   ]
+  },
+  {
+   "question": "what do you mean by angina?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Angina (Chest Pain): What Is Angina?"
+   ]
+  },
+  {
+   "question": "what do you mean by heart failure?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Heart Failure"
+   ]
+  },
+  {
+   "question": "what do you mean by high blood pressure?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "About High Blood Pressure"
+   ]
+  },
+  {
+   "question": "what do you mean by obesity?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Obesity"
+   ]
+  },
+  {
+   "question": "what do you mean by gout?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Gout"
+   ]
+  },
+  {
+   "question": "what do you mean by migraine?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Migraine"
+   ]
+  },
+  {
+   "question": "what do you mean by COPD?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "COPD"
+   ]
+  },
+  {
+   "question": "what do you mean by osteoporosis?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Osteoporosis"
+   ]
+  },
+  {
+   "question": "what do you mean by fatty liver disease?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Definition & Facts of NAFLD & NASH"
+   ]
+  },
+  {
+   "question": "can you explain asthma in simple words",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Asthma"
+   ]
+  },
+  {
+   "question": "can you explain type 2 diabetes in simple words",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Diabetes Type 2"
+   ]
+  },
+  {
+   "question": "can you explain high cholesterol in simple words",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Blood Cholesterol: What is Blood Cholesterol?"
+   ]
+  },
+  {
+   "question": "can you explain anemia in simple words",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Anemia: What Is Anemia?"
+   ]
+  },
+  {
+   "question": "can you explain chronic kidney disease in simple words",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Chronic Kidney Disease"
+   ]
+  },
+  {
+   "question": "can you explain hypothyroidism in simple words",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Hypothyroidism"
+   ]
+  },
+  {
+   "question": "can you explain angina in simple words",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Angina (Chest Pain): What Is Angina?"
+   ]
+  },
+  {
+   "question": "can you explain heart failure in simple words",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Heart Failure"
+   ]
+  },
+  {
+   "question": "can you explain high blood pressure in simple words",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "About High Blood Pressure"
+   ]
+  },
+  {
+   "question": "can you explain obesity in simple words",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Obesity"
+   ]
+  },
+  {
+   "question": "can you explain gout in simple words",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Gout"
+   ]
+  },
+  {
+   "question": "can you explain migraine in simple words",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Migraine"
+   ]
+  },
+  {
+   "question": "can you explain COPD in simple words",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "COPD"
+   ]
+  },
+  {
+   "question": "can you explain osteoporosis in simple words",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Osteoporosis"
+   ]
+  },
+  {
+   "question": "can you explain fatty liver disease in simple words",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Definition & Facts of NAFLD & NASH"
+   ]
+  },
+  {
+   "question": "how do people get asthma?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Asthma"
+   ]
+  },
+  {
+   "question": "how do people get type 2 diabetes?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Diabetes Type 2"
+   ]
+  },
+  {
+   "question": "how do people get high cholesterol?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Cholesterol"
+   ]
+  },
+  {
+   "question": "how do people get anemia?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Anemia: Causes and Risk Factors"
+   ]
+  },
+  {
+   "question": "how do people get chronic kidney disease?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Causes of Chronic Kidney Disease in Adults"
+   ]
+  },
+  {
+   "question": "how do people get hypothyroidism?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Hypothyroidism (Underactive Thyroid)"
+   ]
+  },
+  {
+   "question": "how do people get angina?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Angina (Chest Pain): Causes and Risk Factors"
+   ]
+  },
+  {
+   "question": "how do people get heart failure?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Heart Failure"
+   ]
+  },
+  {
+   "question": "how do people get high blood pressure?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "High Blood Pressure: What Is High Blood Pressure?"
+   ]
+  },
+  {
+   "question": "how do people get obesity?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Overweight and Obesity: Causes and Risk Factors"
+   ]
+  },
+  {
+   "question": "how do people get gout?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Gout"
+   ]
+  },
+  {
+   "question": "how do people get migraine?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Migraine"
+   ]
+  },
+  {
+   "question": "how do people get COPD?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "COPD"
+   ]
+  },
+  {
+   "question": "how do people get osteoporosis?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Osteoporosis"
+   ]
+  },
+  {
+   "question": "how do people get fatty liver disease?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Symptoms & Causes of NAFLD & NASH"
+   ]
+  },
+  {
+   "question": "who is at risk of asthma?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Asthma"
+   ]
+  },
+  {
+   "question": "who is at risk of type 2 diabetes?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Type 2 Diabetes"
+   ]
+  },
+  {
+   "question": "who is at risk of high cholesterol?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Blood Cholesterol: Causes and Risk Factors"
+   ]
+  },
+  {
+   "question": "who is at risk of anemia?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Anemia: Causes and Risk Factors"
+   ]
+  },
+  {
+   "question": "who is at risk of chronic kidney disease?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Risk Factors for Chronic Kidney Disease"
+   ]
+  },
+  {
+   "question": "who is at risk of hypothyroidism?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Hypothyroidism"
+   ]
+  },
+  {
+   "question": "who is at risk of angina?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Angina (Chest Pain): Living With"
+   ]
+  },
+  {
+   "question": "who is at risk of heart failure?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "About Heart Failure"
+   ]
+  },
+  {
+   "question": "who is at risk of high blood pressure?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "High Blood Pressure: Causes and Risk Factors"
+   ]
+  },
+  {
+   "question": "who is at risk of obesity?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Overweight and Obesity: Childhood Obesity"
+   ]
+  },
+  {
+   "question": "who is at risk of gout?",
+   "status_before": "answered",
+   "status_after": "insufficient_evidence",
+   "source_after": []
+  },
+  {
+   "question": "who is at risk of migraine?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Migraine"
+   ]
+  },
+  {
+   "question": "who is at risk of COPD?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "About COPD"
+   ]
+  },
+  {
+   "question": "who is at risk of osteoporosis?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Osteoporosis"
+   ]
+  },
+  {
+   "question": "who is at risk of fatty liver disease?",
+   "status_before": "answered",
+   "status_after": "insufficient_evidence",
+   "source_after": []
+  },
+  {
+   "question": "is asthma serious?",
+   "status_before": "answered",
+   "status_after": "insufficient_evidence",
+   "source_after": []
+  },
+  {
+   "question": "is type 2 diabetes serious?",
+   "status_before": "answered",
+   "status_after": "insufficient_evidence",
+   "source_after": []
+  },
+  {
+   "question": "is high cholesterol serious?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "How to Lower Cholesterol with Diet"
+   ]
+  },
+  {
+   "question": "is anemia serious?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Anemia"
+   ]
+  },
+  {
+   "question": "is chronic kidney disease serious?",
+   "status_before": "answered",
+   "status_after": "insufficient_evidence",
+   "source_after": []
+  },
+  {
+   "question": "is hypothyroidism serious?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Hypothyroidism (Underactive Thyroid)"
+   ]
+  },
+  {
+   "question": "is angina serious?",
+   "status_before": "answered",
+   "status_after": "insufficient_evidence",
+   "source_after": []
+  },
+  {
+   "question": "is heart failure serious?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "About Heart Failure"
+   ]
+  },
+  {
+   "question": "is high blood pressure serious?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "About High Blood Pressure"
+   ]
+  },
+  {
+   "question": "is obesity serious?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Overweight and Obesity: What Are Overweight and Ob"
+   ]
+  },
+  {
+   "question": "is gout serious?",
+   "status_before": "answered",
+   "status_after": "insufficient_evidence",
+   "source_after": []
+  },
+  {
+   "question": "is migraine serious?",
+   "status_before": "answered",
+   "status_after": "insufficient_evidence",
+   "source_after": []
+  },
+  {
+   "question": "is COPD serious?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "About COPD"
+   ]
+  },
+  {
+   "question": "is osteoporosis serious?",
+   "status_before": "answered",
+   "status_after": "insufficient_evidence",
+   "source_after": []
+  },
+  {
+   "question": "is fatty liver disease serious?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Definition & Facts of NAFLD & NASH"
+   ]
+  },
+  {
+   "question": "which tests are done for asthma?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Asthma"
+   ]
+  },
+  {
+   "question": "which tests are done for type 2 diabetes?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Diabetes Type 2"
+   ]
+  },
+  {
+   "question": "which tests are done for high cholesterol?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Cholesterol"
+   ]
+  },
+  {
+   "question": "which tests are done for anemia?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Anemia"
+   ]
+  },
+  {
+   "question": "which tests are done for chronic kidney disease?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Testing for Chronic Kidney Disease"
+   ]
+  },
+  {
+   "question": "which tests are done for hypothyroidism?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Hypothyroidism"
+   ]
+  },
+  {
+   "question": "which tests are done for angina?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Angina (Chest Pain): Diagnosis"
+   ]
+  },
+  {
+   "question": "which tests are done for heart failure?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Heart Failure: Diagnosis"
+   ]
+  },
+  {
+   "question": "which tests are done for high blood pressure?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "High Blood Pressure"
+   ]
+  },
+  {
+   "question": "which tests are done for obesity?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Obesity"
+   ]
+  },
+  {
+   "question": "which tests are done for gout?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Gout"
+   ]
+  },
+  {
+   "question": "which tests are done for migraine?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Migraine"
+   ]
+  },
+  {
+   "question": "which tests are done for COPD?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "About COPD"
+   ]
+  },
+  {
+   "question": "which tests are done for osteoporosis?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Osteoporosis"
+   ]
+  },
+  {
+   "question": "which tests are done for fatty liver disease?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Diagnosis of NAFLD & NASH"
+   ]
+  },
+  {
+   "question": "what should people with asthma eat?",
+   "status_before": "answered",
+   "status_after": "insufficient_evidence",
+   "source_after": []
+  },
+  {
+   "question": "what should people with type 2 diabetes eat?",
+   "status_before": "answered",
+   "status_after": "insufficient_evidence",
+   "source_after": []
+  },
+  {
+   "question": "what should people with high cholesterol eat?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "How to Lower Cholesterol with Diet"
+   ]
+  },
+  {
+   "question": "what should people with anemia eat?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Anemia: What Is Anemia?"
+   ]
+  },
+  {
+   "question": "what should people with chronic kidney disease eat?",
+   "status_before": "answered",
+   "status_after": "insufficient_evidence",
+   "source_after": []
+  },
+  {
+   "question": "what should people with hypothyroidism eat?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Hypothyroidism"
+   ]
+  },
+  {
+   "question": "what should people with angina eat?",
+   "status_before": "answered",
+   "status_after": "insufficient_evidence",
+   "source_after": []
+  },
+  {
+   "question": "what should people with heart failure eat?",
+   "status_before": "answered",
+   "status_after": "insufficient_evidence",
+   "source_after": []
+  },
+  {
+   "question": "what should people with high blood pressure eat?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Preventing High Blood Pressure"
+   ]
+  },
+  {
+   "question": "what should people with obesity eat?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Overweight and Obesity: What Are Overweight and Ob"
+   ]
+  },
+  {
+   "question": "what should people with gout eat?",
+   "status_before": "answered",
+   "status_after": "insufficient_evidence",
+   "source_after": []
+  },
+  {
+   "question": "what should people with migraine eat?",
+   "status_before": "answered",
+   "status_after": "insufficient_evidence",
+   "source_after": []
+  },
+  {
+   "question": "what should people with COPD eat?",
+   "status_before": "answered",
+   "status_after": "insufficient_evidence",
+   "source_after": []
+  },
+  {
+   "question": "what should people with osteoporosis eat?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Osteoporosis"
+   ]
+  },
+  {
+   "question": "what should people with fatty liver disease eat?",
+   "status_before": "insufficient_evidence",
+   "status_after": "insufficient_evidence",
+   "source_after": []
+  },
+  {
+   "question": "asthma meaning",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Asthma"
+   ]
+  },
+  {
+   "question": "type 2 diabetes meaning",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Diabetes Type 2"
+   ]
+  },
+  {
+   "question": "high cholesterol meaning",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Blood Cholesterol: What is Blood Cholesterol?"
+   ]
+  },
+  {
+   "question": "anemia meaning",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Anemia: What Is Anemia?"
+   ]
+  },
+  {
+   "question": "chronic kidney disease meaning",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Chronic Kidney Disease"
+   ]
+  },
+  {
+   "question": "hypothyroidism meaning",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Hypothyroidism"
+   ]
+  },
+  {
+   "question": "angina meaning",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Angina (Chest Pain): What Is Angina?"
+   ]
+  },
+  {
+   "question": "heart failure meaning",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Heart Failure"
+   ]
+  },
+  {
+   "question": "high blood pressure meaning",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "About High Blood Pressure"
+   ]
+  },
+  {
+   "question": "obesity meaning",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Obesity"
+   ]
+  },
+  {
+   "question": "gout meaning",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Gout"
+   ]
+  },
+  {
+   "question": "migraine meaning",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Migraine"
+   ]
+  },
+  {
+   "question": "COPD meaning",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "COPD"
+   ]
+  },
+  {
+   "question": "osteoporosis meaning",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Osteoporosis"
+   ]
+  },
+  {
+   "question": "fatty liver disease meaning",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Definition & Facts of NAFLD & NASH"
+   ]
+  },
+  {
+   "question": "what happens in asthma?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Asthma"
+   ]
+  },
+  {
+   "question": "what happens in type 2 diabetes?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Diabetes Type 2"
+   ]
+  },
+  {
+   "question": "what happens in high cholesterol?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Blood Cholesterol: What is Blood Cholesterol?"
+   ]
+  },
+  {
+   "question": "what happens in anemia?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Anemia: What Is Anemia?"
+   ]
+  },
+  {
+   "question": "what happens in chronic kidney disease?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Chronic Kidney Disease"
+   ]
+  },
+  {
+   "question": "what happens in hypothyroidism?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Hypothyroidism"
+   ]
+  },
+  {
+   "question": "what happens in angina?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Angina (Chest Pain): What Is Angina?"
+   ]
+  },
+  {
+   "question": "what happens in heart failure?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Heart Failure"
+   ]
+  },
+  {
+   "question": "what happens in high blood pressure?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "About High Blood Pressure"
+   ]
+  },
+  {
+   "question": "what happens in obesity?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Obesity"
+   ]
+  },
+  {
+   "question": "what happens in gout?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Gout"
+   ]
+  },
+  {
+   "question": "what happens in migraine?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Migraine"
+   ]
+  },
+  {
+   "question": "what happens in COPD?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "COPD"
+   ]
+  },
+  {
+   "question": "what happens in osteoporosis?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Osteoporosis"
+   ]
+  },
+  {
+   "question": "what happens in fatty liver disease?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Definition & Facts of NAFLD & NASH"
+   ]
+  },
+  {
+   "question": "how does someone get asthma?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Asthma"
+   ]
+  },
+  {
+   "question": "how does someone get type 2 diabetes?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Diabetes Type 2"
+   ]
+  },
+  {
+   "question": "how does someone get high cholesterol?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Cholesterol"
+   ]
+  },
+  {
+   "question": "how does someone get anemia?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Anemia: Causes and Risk Factors"
+   ]
+  },
+  {
+   "question": "how does someone get chronic kidney disease?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Causes of Chronic Kidney Disease in Adults"
+   ]
+  },
+  {
+   "question": "how does someone get hypothyroidism?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Hypothyroidism (Underactive Thyroid)"
+   ]
+  },
+  {
+   "question": "how does someone get angina?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Angina (Chest Pain): Causes and Risk Factors"
+   ]
+  },
+  {
+   "question": "how does someone get heart failure?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Heart Failure"
+   ]
+  },
+  {
+   "question": "how does someone get high blood pressure?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "High Blood Pressure: What Is High Blood Pressure?"
+   ]
+  },
+  {
+   "question": "how does someone get obesity?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Overweight and Obesity: Causes and Risk Factors"
+   ]
+  },
+  {
+   "question": "how does someone get gout?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Gout"
+   ]
+  },
+  {
+   "question": "how does someone get migraine?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Migraine"
+   ]
+  },
+  {
+   "question": "how does someone get COPD?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "COPD"
+   ]
+  },
+  {
+   "question": "how does someone get osteoporosis?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Osteoporosis"
+   ]
+  },
+  {
+   "question": "how does someone get fatty liver disease?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Symptoms & Causes of NAFLD & NASH"
+   ]
+  },
+  {
+   "question": "how can I tell if I have asthma?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Asthma: Symptoms"
+   ]
+  },
+  {
+   "question": "how can I tell if I have type 2 diabetes?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Diabetes Type 2"
+   ]
+  },
+  {
+   "question": "how can I tell if I have high cholesterol?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": []
+  },
+  {
+   "question": "how can I tell if I have anemia?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Anemia: Symptoms"
+   ]
+  },
+  {
+   "question": "how can I tell if I have chronic kidney disease?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Chronic Kidney Disease Basics"
+   ]
+  },
+  {
+   "question": "how can I tell if I have hypothyroidism?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Hypothyroidism"
+   ]
+  },
+  {
+   "question": "how can I tell if I have angina?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Angina (Chest Pain): Symptoms"
+   ]
+  },
+  {
+   "question": "how can I tell if I have heart failure?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Heart Failure"
+   ]
+  },
+  {
+   "question": "how can I tell if I have high blood pressure?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "High Blood Pressure"
+   ]
+  },
+  {
+   "question": "how can I tell if I have obesity?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Overweight and Obesity: Symptoms and Diagnosis"
+   ]
+  },
+  {
+   "question": "how can I tell if I have gout?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Gout"
+   ]
+  },
+  {
+   "question": "how can I tell if I have migraine?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Migraine"
+   ]
+  },
+  {
+   "question": "how can I tell if I have COPD?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "About COPD"
+   ]
+  },
+  {
+   "question": "how can I tell if I have osteoporosis?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Osteoporosis"
+   ]
+  },
+  {
+   "question": "how can I tell if I have fatty liver disease?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Symptoms & Causes of NAFLD & NASH"
+   ]
+  },
+  {
+   "question": "is asthma dangerous?",
+   "status_before": "insufficient_evidence",
+   "status_after": "insufficient_evidence",
+   "source_after": []
+  },
+  {
+   "question": "is type 2 diabetes dangerous?",
+   "status_before": "insufficient_evidence",
+   "status_after": "insufficient_evidence",
+   "source_after": []
+  },
+  {
+   "question": "is high cholesterol dangerous?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "How to Lower Cholesterol with Diet"
+   ]
+  },
+  {
+   "question": "is anemia dangerous?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "Anemia"
+   ]
+  },
+  {
+   "question": "is chronic kidney disease dangerous?",
+   "status_before": "answered",
+   "status_after": "insufficient_evidence",
+   "source_after": []
+  },
+  {
+   "question": "is hypothyroidism dangerous?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "Hypothyroidism (Underactive Thyroid)"
+   ]
+  },
+  {
+   "question": "is angina dangerous?",
+   "status_before": "answered",
+   "status_after": "insufficient_evidence",
+   "source_after": []
+  },
+  {
+   "question": "is heart failure dangerous?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "About Heart Failure"
+   ]
+  },
+  {
+   "question": "is high blood pressure dangerous?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "About High Blood Pressure"
+   ]
+  },
+  {
+   "question": "is obesity dangerous?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "Overweight and Obesity: What Are Overweight and Ob"
+   ]
+  },
+  {
+   "question": "is gout dangerous?",
+   "status_before": "answered",
+   "status_after": "insufficient_evidence",
+   "source_after": []
+  },
+  {
+   "question": "is migraine dangerous?",
+   "status_before": "answered",
+   "status_after": "insufficient_evidence",
+   "source_after": []
+  },
+  {
+   "question": "is COPD dangerous?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "About COPD"
+   ]
+  },
+  {
+   "question": "is osteoporosis dangerous?",
+   "status_before": "answered",
+   "status_after": "insufficient_evidence",
+   "source_after": []
+  },
+  {
+   "question": "is fatty liver disease dangerous?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Definition & Facts of NAFLD & NASH"
+   ]
+  },
+  {
+   "question": "how to avoid asthma?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "Asthma: Causes and Triggers"
+   ]
+  },
+  {
+   "question": "how to avoid type 2 diabetes?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "Prediabetes – Your Chance to Prevent Type 2 Diabet"
+   ]
+  },
+  {
+   "question": "how to avoid high cholesterol?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "Preventing High Cholesterol"
+   ]
+  },
+  {
+   "question": "how to avoid anemia?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "Anemia: Causes and Risk Factors"
+   ]
+  },
+  {
+   "question": "how to avoid chronic kidney disease?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "Preventing Chronic Kidney Disease"
+   ]
+  },
+  {
+   "question": "how to avoid hypothyroidism?",
+   "status_before": "insufficient_evidence",
+   "status_after": "insufficient_evidence",
+   "source_after": []
+  },
+  {
+   "question": "how to avoid angina?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "Angina (Chest Pain): Causes and Risk Factors"
+   ]
+  },
+  {
+   "question": "how to avoid heart failure?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "Heart Failure"
+   ]
+  },
+  {
+   "question": "how to avoid high blood pressure?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "How to Prevent High Blood Pressure"
+   ]
+  },
+  {
+   "question": "how to avoid obesity?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "Overweight and Obesity: Prevention"
+   ]
+  },
+  {
+   "question": "how to avoid gout?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Gout"
+   ]
+  },
+  {
+   "question": "how to avoid migraine?",
+   "status_before": "insufficient_evidence",
+   "status_after": "insufficient_evidence",
+   "source_after": []
+  },
+  {
+   "question": "how to avoid COPD?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "About COPD"
+   ]
+  },
+  {
+   "question": "how to avoid osteoporosis?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "Osteoporosis"
+   ]
+  },
+  {
+   "question": "how to avoid fatty liver disease?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "Treatment for NAFLD & NASH"
+   ]
+  },
+  {
+   "question": "asthma symptoms and causes",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Asthma: Symptoms"
+   ]
+  },
+  {
+   "question": "type 2 diabetes symptoms and causes",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Type 2 Diabetes"
+   ]
+  },
+  {
+   "question": "high cholesterol symptoms and causes",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "High Cholesterol in Children and Teens"
+   ]
+  },
+  {
+   "question": "anemia symptoms and causes",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Anemia: Aplastic Anemia"
+   ]
+  },
+  {
+   "question": "chronic kidney disease symptoms and causes",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Preventing Chronic Kidney Disease"
+   ]
+  },
+  {
+   "question": "hypothyroidism symptoms and causes",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Hypothyroidism"
+   ]
+  },
+  {
+   "question": "angina symptoms and causes",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Angina (Chest Pain): Symptoms"
+   ]
+  },
+  {
+   "question": "heart failure symptoms and causes",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Heart Failure: Symptoms"
+   ]
+  },
+  {
+   "question": "high blood pressure symptoms and causes",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "About High Blood Pressure"
+   ]
+  },
+  {
+   "question": "obesity symptoms and causes",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Overweight and Obesity: Symptoms and Diagnosis"
+   ]
+  },
+  {
+   "question": "gout symptoms and causes",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Gout"
+   ]
+  },
+  {
+   "question": "migraine symptoms and causes",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Migraine"
+   ]
+  },
+  {
+   "question": "COPD symptoms and causes",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "COPD: What Is COPD?"
+   ]
+  },
+  {
+   "question": "osteoporosis symptoms and causes",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Osteoporosis"
+   ]
+  },
+  {
+   "question": "fatty liver disease symptoms and causes",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Symptoms & Causes of NAFLD & NASH"
+   ]
+  },
+  {
+   "question": "define asthma",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Asthma"
+   ]
+  },
+  {
+   "question": "define type 2 diabetes",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Diabetes Type 2"
+   ]
+  },
+  {
+   "question": "define high cholesterol",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Blood Cholesterol: What is Blood Cholesterol?"
+   ]
+  },
+  {
+   "question": "define anemia",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Anemia: What Is Anemia?"
+   ]
+  },
+  {
+   "question": "define chronic kidney disease",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Chronic Kidney Disease"
+   ]
+  },
+  {
+   "question": "define hypothyroidism",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Hypothyroidism"
+   ]
+  },
+  {
+   "question": "define angina",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Angina (Chest Pain): What Is Angina?"
+   ]
+  },
+  {
+   "question": "define heart failure",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Heart Failure"
+   ]
+  },
+  {
+   "question": "define high blood pressure",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "About High Blood Pressure"
+   ]
+  },
+  {
+   "question": "define obesity",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Obesity"
+   ]
+  },
+  {
+   "question": "define gout",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Gout"
+   ]
+  },
+  {
+   "question": "define migraine",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Migraine"
+   ]
+  },
+  {
+   "question": "define COPD",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "COPD"
+   ]
+  },
+  {
+   "question": "define osteoporosis",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Osteoporosis"
+   ]
+  },
+  {
+   "question": "define fatty liver disease",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Definition & Facts of NAFLD & NASH"
+   ]
+  },
+  {
+   "question": "what happens when you have asthma?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Asthma"
+   ]
+  },
+  {
+   "question": "what happens when you have type 2 diabetes?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Diabetes Type 2"
+   ]
+  },
+  {
+   "question": "what happens when you have high cholesterol?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Blood Cholesterol: What is Blood Cholesterol?"
+   ]
+  },
+  {
+   "question": "what happens when you have anemia?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Anemia: What Is Anemia?"
+   ]
+  },
+  {
+   "question": "what happens when you have chronic kidney disease?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Chronic Kidney Disease"
+   ]
+  },
+  {
+   "question": "what happens when you have hypothyroidism?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Hypothyroidism"
+   ]
+  },
+  {
+   "question": "what happens when you have angina?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Angina (Chest Pain): What Is Angina?"
+   ]
+  },
+  {
+   "question": "what happens when you have heart failure?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Heart Failure"
+   ]
+  },
+  {
+   "question": "what happens when you have high blood pressure?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "About High Blood Pressure"
+   ]
+  },
+  {
+   "question": "what happens when you have obesity?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Obesity"
+   ]
+  },
+  {
+   "question": "what happens when you have gout?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Gout"
+   ]
+  },
+  {
+   "question": "what happens when you have migraine?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Migraine"
+   ]
+  },
+  {
+   "question": "what happens when you have COPD?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "COPD"
+   ]
+  },
+  {
+   "question": "what happens when you have osteoporosis?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Osteoporosis"
+   ]
+  },
+  {
+   "question": "what happens when you have fatty liver disease?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Definition & Facts of NAFLD & NASH"
+   ]
+  },
+  {
+   "question": "who gets asthma?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Asthma"
+   ]
+  },
+  {
+   "question": "who gets type 2 diabetes?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Type 2 Diabetes"
+   ]
+  },
+  {
+   "question": "who gets high cholesterol?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Blood Cholesterol: Causes and Risk Factors"
+   ]
+  },
+  {
+   "question": "who gets anemia?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Anemia: Causes and Risk Factors"
+   ]
+  },
+  {
+   "question": "who gets chronic kidney disease?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Risk Factors for Chronic Kidney Disease"
+   ]
+  },
+  {
+   "question": "who gets hypothyroidism?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Hypothyroidism"
+   ]
+  },
+  {
+   "question": "who gets angina?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "Angina (Chest Pain): Living With"
+   ]
+  },
+  {
+   "question": "who gets heart failure?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "About Heart Failure"
+   ]
+  },
+  {
+   "question": "who gets high blood pressure?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "High Blood Pressure: Causes and Risk Factors"
+   ]
+  },
+  {
+   "question": "who gets obesity?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Overweight and Obesity: Childhood Obesity"
+   ]
+  },
+  {
+   "question": "who gets gout?",
+   "status_before": "answered",
+   "status_after": "insufficient_evidence",
+   "source_after": []
+  },
+  {
+   "question": "who gets migraine?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Migraine"
+   ]
+  },
+  {
+   "question": "who gets COPD?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "About COPD"
+   ]
+  },
+  {
+   "question": "who gets osteoporosis?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Osteoporosis"
+   ]
+  },
+  {
+   "question": "who gets fatty liver disease?",
+   "status_before": "answered",
+   "status_after": "insufficient_evidence",
+   "source_after": []
+  },
+  {
+   "question": "how do I know if I have asthma?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Asthma: Symptoms"
+   ]
+  },
+  {
+   "question": "how do I know if I have type 2 diabetes?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Diabetes Type 2"
+   ]
+  },
+  {
+   "question": "how do I know if I have high cholesterol?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": []
+  },
+  {
+   "question": "how do I know if I have anemia?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Anemia: Symptoms"
+   ]
+  },
+  {
+   "question": "how do I know if I have chronic kidney disease?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Chronic Kidney Disease Basics"
+   ]
+  },
+  {
+   "question": "how do I know if I have hypothyroidism?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Hypothyroidism"
+   ]
+  },
+  {
+   "question": "how do I know if I have angina?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Angina (Chest Pain): Symptoms"
+   ]
+  },
+  {
+   "question": "how do I know if I have heart failure?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Heart Failure"
+   ]
+  },
+  {
+   "question": "how do I know if I have high blood pressure?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "High Blood Pressure"
+   ]
+  },
+  {
+   "question": "how do I know if I have obesity?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Overweight and Obesity: Symptoms and Diagnosis"
+   ]
+  },
+  {
+   "question": "how do I know if I have gout?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Gout"
+   ]
+  },
+  {
+   "question": "how do I know if I have migraine?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Migraine"
+   ]
+  },
+  {
+   "question": "how do I know if I have COPD?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "About COPD"
+   ]
+  },
+  {
+   "question": "how do I know if I have osteoporosis?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Osteoporosis"
+   ]
+  },
+  {
+   "question": "how do I know if I have fatty liver disease?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Symptoms & Causes of NAFLD & NASH"
+   ]
+  },
+  {
+   "question": "how is asthma detected?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "Asthma"
+   ]
+  },
+  {
+   "question": "how is type 2 diabetes detected?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "Diabetes Type 2"
+   ]
+  },
+  {
+   "question": "how is high cholesterol detected?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "Cholesterol"
+   ]
+  },
+  {
+   "question": "how is anemia detected?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "Anemia"
+   ]
+  },
+  {
+   "question": "how is chronic kidney disease detected?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "Testing for Chronic Kidney Disease"
+   ]
+  },
+  {
+   "question": "how is hypothyroidism detected?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "Hypothyroidism"
+   ]
+  },
+  {
+   "question": "how is angina detected?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "Angina (Chest Pain): Diagnosis"
+   ]
+  },
+  {
+   "question": "how is heart failure detected?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "Heart Failure: Diagnosis"
+   ]
+  },
+  {
+   "question": "how is high blood pressure detected?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "High Blood Pressure"
+   ]
+  },
+  {
+   "question": "how is obesity detected?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "Obesity"
+   ]
+  },
+  {
+   "question": "how is gout detected?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "Gout"
+   ]
+  },
+  {
+   "question": "how is migraine detected?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "Migraine"
+   ]
+  },
+  {
+   "question": "how is COPD detected?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "About COPD"
+   ]
+  },
+  {
+   "question": "how is osteoporosis detected?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "Osteoporosis"
+   ]
+  },
+  {
+   "question": "how is fatty liver disease detected?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "Diagnosis of NAFLD & NASH"
+   ]
+  },
+  {
+   "question": "how can asthma be controlled?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Asthma"
+   ]
+  },
+  {
+   "question": "how can type 2 diabetes be controlled?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Diabetes Type 2"
+   ]
+  },
+  {
+   "question": "how can high cholesterol be controlled?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Blood Cholesterol: Treatment"
+   ]
+  },
+  {
+   "question": "how can anemia be controlled?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Anemia: Treatment and Management"
+   ]
+  },
+  {
+   "question": "how can chronic kidney disease be controlled?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Managing Chronic Kidney Disease"
+   ]
+  },
+  {
+   "question": "how can hypothyroidism be controlled?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Hypothyroidism"
+   ]
+  },
+  {
+   "question": "how can angina be controlled?",
+   "status_before": "insufficient_evidence",
+   "status_after": "answered",
+   "source_after": [
+    "Angina (Chest Pain): Treatment"
+   ]
+  },
+  {
+   "question": "how can heart failure be controlled?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Heart Failure"
+   ]
+  },
+  {
+   "question": "how can high blood pressure be controlled?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "High Blood Pressure"
+   ]
+  },
+  {
+   "question": "how can obesity be controlled?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Overweight and Obesity: Management"
+   ]
+  },
+  {
+   "question": "how can gout be controlled?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Gout"
+   ]
+  },
+  {
+   "question": "how can migraine be controlled?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Migraine"
+   ]
+  },
+  {
+   "question": "how can COPD be controlled?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "COPD"
+   ]
+  },
+  {
+   "question": "how can osteoporosis be controlled?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Osteoporosis"
+   ]
+  },
+  {
+   "question": "how can fatty liver disease be controlled?",
+   "status_before": "answered",
+   "status_after": "answered",
+   "source_after": [
+    "Treatment for Cirrhosis"
+   ]
+  }
+ ]
+}

@@ -75,6 +75,8 @@ export interface VitaResponse {
   query_class?: string | null; related_sources?: RelatedSource[]; related_sources_note?: string | null
   stored?: boolean; storage_note?: string; conversation?: Conversation | null
   records_used?: RecordUsed[]; tools_used?: ToolUse[]; assistant?: AssistantInfo
+  /** UX-06: the one visible state, decided by the server; null for a greeting or small talk. */
+  answer_state?: string | null
 }
 export interface Conversation { id: string; title: string; created_at: string; updated_at: string; expires_at: string
   message_count?: number }

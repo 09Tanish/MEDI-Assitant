@@ -56,9 +56,9 @@ describe("SourceVerification", () => {
       return new Response(JSON.stringify(url.includes("/auth/csrf") ? { csrf_token: "t" } : { ok: true }), { status: 200 })
     }))
     wrap(<VerifyFields reportId="r1" o={ob()} editable onCorrect={() => {}} />)
-    expect(screen.getByText("Must check")).toBeInTheDocument()            // required field
-    expect(screen.getByText("Check")).toBeInTheDocument()                 // highlighted, not required
-    expect(screen.getByText(": must be checked before confirming")).toBeInTheDocument()
+    // UX-03: every highlighted field has to be checked, mandatory in the extraction or not
+    expect(screen.getAllByText("Must check")).toHaveLength(2)
+    expect(screen.getAllByText(": must be checked before confirming")).toHaveLength(2)
     expect(screen.queryByText("Matches report", { selector: "span" })).toBeNull()   // nothing pre-verified
     expect(calls).toHaveLength(0)
     fireEvent.click(screen.getByRole("button", { name: "Matches report: Value" }))
@@ -76,10 +76,11 @@ describe("SourceVerification", () => {
     expect(screen.getByText("Corrected")).toBeInTheDocument()
   })
 
-  it("counts only included results with required checks or blocking warnings", () => {
-    const done = ob({ id: "o2", blocking_warnings: [], provenance: prov({ open_required_fields: [] }) })
-    const excludedOne = ob({ id: "o3" })
-    expect(verificationProgress([ob(), done, excludedOne], new Set(["o3"]))).toEqual({ total: 2, open: 1, done: 1 })
+  it("counts the included unsure results and which of them are still open", () => {
+    const done = ob({ id: "o2", blocking_warnings: [], unsure_fields: [] })
+    const sure = ob({ id: "o4", blocking_warnings: [], provenance: prov({ uncertain_fields: [], open_uncertain_fields: [] }) })
+    const setAside = ob({ id: "o3" })
+    expect(verificationProgress([ob(), done, sure, setAside], new Set(["o3"]))).toEqual({ total: 2, open: 1, done: 1 })
   })
 
   it("explains photo quality and quarantined pages in words", () => {

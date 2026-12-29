@@ -125,6 +125,15 @@ def groups_and_exclusions(s: Session, user_id: str, views: list[dict] | None = N
     return groups, D.effective_exclusions(groups, decisions, fingerprint)
 
 
+def same_file_repeats(s: Session, user_id: str) -> set[str]:
+    """UX-03: results that repeat the same file's result and are therefore counted once (never a different file)."""
+    groups, excluded = groups_and_exclusions(s, user_id)
+    return {i for g in groups if g["kind"] == "duplicate_upload" for i in g["observation_ids"] if i in excluded}
+
+
+labs.find_repeats_with(same_file_repeats)
+
+
 # --------------------------------------------------------------------------------------------- review
 def decide(s: Session, user_id: str, group_id: str, decision: str, *, kept_observation_id: str | None = None,
            reason: str | None = None) -> dict:

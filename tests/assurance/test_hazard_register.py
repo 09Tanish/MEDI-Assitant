@@ -22,7 +22,7 @@ def errors():
     def check(change):
         caps, hazards = copy.deepcopy(list(r.capabilities.values())), copy.deepcopy(r.hazards)
         change(caps, hazards)
-        return reg.validate(r.intended_use, list(r.gates.values()), caps, r.claims, hazards)
+        return reg.validate(r.intended_uses, list(r.gates.values()), caps, r.claims, hazards)
     return check
 
 
@@ -45,8 +45,10 @@ def test_an_open_hazard_needs_a_reason(errors, reason):
 def test_a_gated_capability_needs_its_own_hazard(errors):
     def remove(caps, hazards):
         hazards[:] = [h for h in hazards if h["id"] not in ("HAZ-082", "HAZ-083")]
+        for h in hazards:
+            h.pop("further_capabilities", None)
     assert errors(remove) == [f"capability {c}: behind release gates but without a hazard of its own"
-                              for c in ("health_risk_rules", "preventive_program_matching")]
+                              for c in ("health_risk_rules", "preventive_program_matching", "medibot_conversation_memory")]
 
 
 def test_generated_text_counts_the_register():

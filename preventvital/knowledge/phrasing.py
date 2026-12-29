@@ -68,11 +68,45 @@ _NOT_BARE = re.compile(r"\b(what|which|who|when|where|why|how|is|are|was|were|do
                        r"treating|because|cures?|best|worst|normal)\b", re.I)
 
 
+# Everyday wordings of a question about one part of one condition (AI-01). Only the search reads the result: the checks for
+# emergencies, refusals and false claims see the words of the person, before this.
+_HAVE = r"(?:have|has|had|got)(?: got)?"
+_WORDINGS: tuple[tuple[re.Pattern, str], ...] = tuple((re.compile(rf"^(?:{p})$", re.I), out) for p, out in (
+    (r"how (?:do|does|can|did) (?:people|someone|somebody|a person|you|we|i|one) (?:get|develop|catch) (?P<x>.+)", "What are the causes of {}?"),
+    (r"(?:who|what kind of people) (?:gets?|can get|develops?) (?P<x>.+)|who is (?:at risk (?:of|for)|more likely to get|likely to get) (?P<y>.+)",
+     "What are the risk factors for {}?"),
+    (rf"how (?:do|can|would|will) (?:i|you|we|someone|people) (?:tell|know|find out|recogni[sz]e) (?:if|whether|that) (?:i|you|we|they|someone) (?:{_HAVE}) (?P<x>.+)",
+     "What are the symptoms of {}?"),
+    (r"(?:is|are) (?P<x>.+?) (?:very |really |so )?(?:serious|dangerous|harmful)|how (?:serious|dangerous|harmful) (?:is|are) (?P<y>.+)|why (?:is|are) (?P<z>.+?) (?:dangerous|harmful)",
+     "What are the complications of {}?"),
+    (r"how (?:is|are|do doctors|can doctors|does a doctor) (?:(?:detect|find|check for|confirm|test for|identify) )?(?P<x>.+?)(?: (?:detected|found|checked|confirmed|identified|tested))?"
+     r"|(?:which|what) (?:tests?|blood tests?) (?:is|are) (?:done|used|needed) (?:for|to (?:detect|find|confirm|check for)) (?P<y>.+)", "How is {} diagnosed?"),
+    (r"how (?:to|can (?:i|you|we|people|one)|do (?:i|you|we|people)) (?:avoid|prevent|stop getting|keep from getting) (?:getting )?(?P<x>.+)", "How can you prevent {}?"),
+    (r"how (?:can|is|are|do (?:i|you|people)) (?:control|manage)?\s*(?P<x>.+?) (?:be )?(?:controlled|managed)", "How is {} treated?"),
+    (r"what (?:should|can|do) (?:people|someone|a person|patients?|i|you|we) (?:with|who have) (?P<x>.+?) eat|what (?:should|can) (?:i|you|we) eat (?:with|if (?:i|you|we) have) (?P<y>.+)",
+     "What is the diet for {}?"),
+    (r"what happens (?:in|with|when (?:you|people|someone) (?:have|has|get|gets)) (?P<x>.+)", "What is {}?"),
+))
+_CHECKED = re.compile(r"\b(detect|find|found|check|confirm|test|identif)", re.I)
+
+
+def _worded(q: str) -> str | None:
+    for rx, out in _WORDINGS:
+        m = rx.match(q)
+        if m is None or (out.endswith("diagnosed?") and not _CHECKED.search(q)):
+            continue
+        x = re.sub(r"^(?:an?|the)\s+", "", next(g for g in m.groups() if g), flags=re.I)
+        return None if _NOT_BARE.search(x) or re.search(r"\b(it|this|that|these|those|better|worse|well|sick|ill|older?)\b|,", x, re.I) or len(x.split()) > 5 else out.format(x)
+    return None
+
+
 def plain_question(question: str) -> str:
     """The same question in the wording the passage choice reads; other questions come back as they were."""
     q = without_opening(question).strip().rstrip("?.! ").strip()
     for _ in range(3):
         q = _ASK.sub("", q)
+    if worded := _worded(q):
+        return worded
     m = _MEANS.match(q)
     q = f"explain {m.group('x')}" if m else q
     lead = _ABOUT.match(q)

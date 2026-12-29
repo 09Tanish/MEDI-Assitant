@@ -66,6 +66,7 @@ def _register_pages(app: Flask) -> None:
     # module scripts and stylesheets only (script-src 'self'); style-src adds a per-response nonce, see _spa.
     spa_pages = {
         "/vita": ("vita", "VITA AI"), "/overview": ("overview", "Home"), "/settings": ("settings", "Settings"),
+        "/my-data": ("my-data", "My Data"),
         "/labs": ("labs", "My Reports"), "/trends": ("trends", "My Trends"),
         "/health-profile": ("health-profile", "Health Profile"), "/vital-score": ("vital-score", "Vital Score"),
         "/risks": ("risks", "Risk Insights"), "/programs": ("programs", "Preventive Programs"),
@@ -76,6 +77,8 @@ def _register_pages(app: Flask) -> None:
         # Phase 22
         "/body": ("body", "My Body"), "/heart": ("heart", "Heart Health"), "/care-plan": ("care-plan", "Care Plan"),
         "/workspace": ("workspace", "Staff Workspace"),
+        # UX-10: staff pages; every call behind them checks the role.
+        "/suspension": ("suspension", "Emergency Stop"), "/invitations": ("invitations", "Invitations"),
         # Audit package 2: account recovery and creation. The links in account mail lead to the last two.
         "/account/forgot-password": ("forgot-password", "Forgot Password"),
         "/account/create": ("create-account", "Create Account"),
@@ -101,6 +104,7 @@ def _register_pages(app: Flask) -> None:
         # The only CSP difference from every other page: a per-response nonce for the scroll-lock <style> element
         # that the interface's dialogs and menus insert. Scripts stay 'self' only; no 'unsafe-inline' anywhere.
         resp.headers["Content-Security-Policy"] = CSP.replace("style-src 'self'", f"style-src 'self' 'nonce-{nonce}'")
+        resp.headers["Cache-Control"] = "no-store"       # a page is never kept: it is per response (nonce) and notices
         return resp
 
     def _ui_languages() -> str:
@@ -117,6 +121,10 @@ def _register_pages(app: Flask) -> None:
                 and app.extensions["preventvital"].cfg["ILLUSTRATION_POLICY"] != "research_labelled"):
             abort(404)
         return None
+
+    # UX-01: the catalogue of interface parts (invented data) is for developers. In production there is no such address.
+    if app.extensions["preventvital"].cfg["ENV_NAME"] in ("development", "testing"):
+        spa_pages["/dev/catalogue"] = ("catalogue", "Part catalogue")
 
     for path, (page, title) in spa_pages.items():
         app.add_url_rule(path, f"spa_{page.replace('-', '_')}", (lambda p=path, g=page, t=title: _spa(p, g, t)),
@@ -170,6 +178,7 @@ def _account_routes() -> None:
     from .dataexport import api as _dataexport_api  # noqa: F401  (everything about one person, for that person)
     from .pilot import api as _pilot_api  # noqa: F401  (invitations, enrolment, withdrawal, emergency stop; off by default)
     from .operations import api as _operations_api  # noqa: F401  (security status for administrators)
+    from .experience import combined  # noqa: F401  (one answer for Home and for Trends; uses the views above)
 
 
 def init_foundation(app: Flask, db_path: str | None = None, env_name: str | None = None,

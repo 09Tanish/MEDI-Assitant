@@ -2,8 +2,13 @@
 # PreventVital research MVP image (Phase 13). The built React bundle is committed in static/app, so no Node here.
 # Ubuntu 24.04 LTS: Python 3.12 (the CI version), tesseract-ocr for lab reports, and the PostgreSQL 16 client whose
 # pg_dump/pg_restore match the PostgreSQL 16 database used in CI and in render.yaml (tools/backup.py).
-FROM ubuntu:24.04
-LABEL org.opencontainers.image.title="PreventVital research MVP" org.opencontainers.image.version="0.13.0-R1-rc.1" org.opencontainers.image.description="Research MVP release candidate. Not a clinical service."
+#
+# SEP-6: one image for each application. Nothing here is released.
+#   docker build --target preventvital --build-arg GIT_COMMIT=$(git rev-parse HEAD) -t preventvital .
+#   docker build --target medibot      --build-arg GIT_COMMIT=$(git rev-parse HEAD) -t medibot .
+# Without --target: both on one server, as before (development, research demonstration).
+# Fixed by its checksum. To renew it: docker buildx imagetools inspect ubuntu:24.04. The newest updates are installed below anyway.
+FROM ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09 AS base
 
 ARG WITH_SEMANTIC_EMBEDDINGS=0
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -63,19 +68,46 @@ RUN --mount=type=secret,id=build_ca,required=false \
 
 # The NLTK word lists are no longer downloaded: they lay in the home folder of root, where the application cannot read, so
 # MediBot has always used its built-in normaliser here (audit package 6; about 170 MB).
-COPY . .
+# No code is in this stage, so a change of the code does not rebuild it.
 RUN useradd --system --uid 10001 --home /app preventvital \
- && mkdir -p /data && chown preventvital /data && chmod 700 /data \
- && python -m compileall -q app.py preventvital_app.py medibot_app.py medibot_settings.py medical_safety preventvital chatbot migrations
-
+ && mkdir -p /data && chown preventvital /data && chmod 700 /data
 USER preventvital
 EXPOSE 8000
 VOLUME ["/data"]
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
   CMD python -c "import urllib.request,os; urllib.request.urlopen('http://127.0.0.1:%s/api/health' % os.environ.get('PORT','8000'), timeout=4)"
-# AUD-07-005: which commit this image was built from (docker build --build-arg GIT_COMMIT=$(git rev-parse HEAD) .).
-# Last, so that a new commit does not rebuild the layers above.
+ENTRYPOINT ["deploy/entrypoint.sh"]
+
+# The files of one application: tools/one_application.py removes what belongs to the other (governance/applications.json).
+FROM base AS files-both
+USER 0
+COPY . .
+RUN python -m compileall -q *.py medical_safety preventvital chatbot migrations
+FROM files-both AS files-preventvital
+RUN python tools/one_application.py preventvital
+FROM files-both AS files-medibot
+RUN python tools/one_application.py medibot
+
+# AUD-07-005: which commit an image was built from. Last, so that a new commit does not rebuild the layers above.
+FROM base AS medibot
+COPY --from=files-medibot /app /app
+ENV START_APPLICATION=medibot IMAGE_APPLICATION=medibot
+LABEL org.opencontainers.image.title="MediBot research prototype" org.opencontainers.image.version="0.13.0-R1-rc.1" org.opencontainers.image.description="Research prototype. Not a clinical service."
 ARG GIT_COMMIT=unknown
 ENV PREVENTVITAL_COMMIT=$GIT_COMMIT
 LABEL org.opencontainers.image.revision=$GIT_COMMIT
-ENTRYPOINT ["deploy/entrypoint.sh"]
+
+FROM base AS preventvital
+COPY --from=files-preventvital /app /app
+ENV START_APPLICATION=preventvital IMAGE_APPLICATION=preventvital
+LABEL org.opencontainers.image.title="PreventVital research MVP" org.opencontainers.image.version="0.13.0-R1-rc.1" org.opencontainers.image.description="Research MVP release candidate. Not a clinical service."
+ARG GIT_COMMIT=unknown
+ENV PREVENTVITAL_COMMIT=$GIT_COMMIT
+LABEL org.opencontainers.image.revision=$GIT_COMMIT
+
+FROM base AS both
+COPY --from=files-both /app /app
+LABEL org.opencontainers.image.title="PreventVital research MVP" org.opencontainers.image.version="0.13.0-R1-rc.1" org.opencontainers.image.description="Joint development server of two applications. Never a release."
+ARG GIT_COMMIT=unknown
+ENV PREVENTVITAL_COMMIT=$GIT_COMMIT
+LABEL org.opencontainers.image.revision=$GIT_COMMIT

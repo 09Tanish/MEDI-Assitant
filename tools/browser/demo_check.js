@@ -47,7 +47,7 @@ async function visit(b, who, pages, view) {
     check(`${tag}: call 112 is on the screen`, s.call); check(`${tag}: call 14416 is on the screen`, s.crisis); check(`${tag}: says that the data is invented`, s.demo);
     check(`${tag}: fits the width`, s.wide <= 1, s.wide); check(`${tag}: no script error`, !errors.length, errors.slice(0, 3));
     check(`${tag}: shows content, no failure message`, s.text.length > 80 && !/something went wrong|could not (be )?load|try again later/i.test(s.text), s.text.slice(0, 200));
-    if (/vital-score|risks|programs/.test(path)) check(`${tag}: stays closed without approval`, /unavailable|not available|no approved/i.test(s.text), s.text.slice(0, 300));
+    if (/vital-score|risks|programs/.test(path)) check(`${tag}: stays closed without approval`, /unavailable|not available|no approved|is switched off\s+No program approved by a clinician/i.test(s.text), s.text.slice(0, 300));
     if (out) await p.screenshot({ path: `${out}/${who}-${view}-${path.slice(1).replace("/", "-")}.png` });
     if (path === "/vita") await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));   // axe counts a button half behind the fixed question box as small
     const bad = await axeRun(p);

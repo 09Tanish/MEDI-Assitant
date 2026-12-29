@@ -131,6 +131,8 @@
     const av = el("div", "avatar"); av.append(el("i", isEmergency ? "bi bi-exclamation-triangle-fill" : "bi bi-heart-pulse"));
     const bubble = el("div", "bubble");
     if (resp.title) bubble.append(el("h3", null, resp.title));
+    // MB-01: the numbers are always on the page. After emergency help, or a message that nothing has checked, they stay prominent.
+    if (isEmergency || resp.emergency || resp.type === "error") $("#helpNow").classList.add("lasting");
     if (isEmergency && resp.emergency) {   // PO-03: directly under the title, before the guidance text
       const call = el("a", "call-btn", `Call ${resp.emergency.number}`);
       call.href = `tel:${resp.emergency.number}`;
@@ -173,6 +175,7 @@
   function resetChatView() {
     messagesEl.replaceChildren();
     welcomeEl.classList.remove("d-none");
+    $("#helpNow").classList.remove("lasting");
     $("#emergencyBanner").classList.add("d-none");
     updateSymptomMemory([]);
     exportBtn.disabled = true;

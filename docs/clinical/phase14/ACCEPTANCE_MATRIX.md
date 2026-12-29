@@ -34,6 +34,7 @@ decision was ever recorded.** "Open now" counts passed decisions.
 | `who_cvd_risk_estimate` | needed | needed | needed | needed | needed | needed | needed | needed | needed | needed | needed | 0 of 11 |
 | `vita_personalization` | needed | needed | needed | – | needed | needed | needed | needed | – | – | needed | 0 of 8 |
 | `vita_conversation_memory` | – | – | – | – | needed | needed | needed | needed | – | – | needed | 0 of 5 |
+| `medibot_conversation_memory` | – | – | – | – | needed | needed | needed | needed | – | – | needed | 0 of 5 |
 | `vita_model_assisted_answers` | needed | needed | needed | needed | needed | needed | needed | needed | needed | needed | needed | 0 of 11 |
 | `diagnostic_output` | – | – | – | – | – | – | – | – | – | – | – | **prohibited** |
 | `medication_advice` | – | – | – | – | – | – | – | – | – | – | – | **prohibited** |
@@ -66,6 +67,7 @@ Emergency figures: [EMERGENCY_FIGURES.md](../../evaluation/EMERGENCY_FIGURES.md)
 | `cardiovascular_model_estimate` | Arithmetic only | P-07, P-04 | Observed/expected 0.80 to 1.25 for women and men; slope 0.8 to 1.2; no main group shut out | A decision that uses it |
 | `vita_personalization` | Yes, synthetic | P-02, P-04 | 100 of 100 without judging a value; number and unit right | Consent understood by 88 of 100 |
 | `vita_conversation_memory` | Yes | P-04, R-5 | Deletion and taking back consent work and are understood | Privacy opinion |
+| `medibot_conversation_memory` | Yes | P-04, R-5 | Deletion and taking back consent work and are understood | Privacy opinion |
 | `vita_model_assisted_answers` | Research only | P-02, R-5 | Limits of VITA, and 0 invented numbers or citations in 1,000 sentences | Approved model and privacy framework; none exists |
 | `diagnostic_output`, `medication_advice`, `cardiac_arrest_prediction` | – | – | **Prohibited.** No validation is planned | – |
 

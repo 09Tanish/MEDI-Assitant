@@ -1,0 +1,39 @@
+{
+ "version": "intended-use-medibot-0.1.0-draft",
+ "status": "draft",
+ "status_note": "Proposed by the development team. NOT approved: intended-use approval is a release gate that needs a named, qualified clinician and a regulatory assessment [CLINICAL] [LEGAL].",
+ "application": "medibot",
+ "product": "MediBot",
+ "intended_purpose": "Give adults in India general health information in a chat, without an account and without using health records, and signpost to emergency services. Its symptom checker shows general information about conditions that go with chosen symptoms. It does not diagnose, treat, prescribe, or replace a clinician.",
+ "intended_users": [
+  "adult lay users (18 years and older)"
+ ],
+ "intended_population": "Adults in India. Pregnancy, children and adolescents are outside the proposed population.",
+ "use_environment": "Personal web browser; no account; no clinical setting; no access to records of PreventVital.",
+ "languages": {
+  "answers": [
+   "en"
+  ],
+  "emergency_signposting_only": [
+   "hi",
+   "te",
+   "hi-Latn",
+   "te-Latn"
+  ]
+ },
+ "not_intended_for": [
+  "diagnosis of any disease or condition",
+  "treatment, dosing, starting, stopping or changing medicines",
+  "triage decisions by or for clinicians",
+  "monitoring of acute or unstable conditions",
+  "use by or for children, adolescents or during pregnancy for personalised output",
+  "replacing emergency services: the emergency feature only signposts to 112 / Tele-MANAS 14416",
+  "employer, insurer or third-party decision making"
+ ],
+ "personalised_clinical_outputs_policy": "None is offered. Age, sex and conditions a visitor types in are used for the running session only.",
+ "pending_decisions": [
+  "Whether a symptom checker makes MediBot a medical device under the Medical Devices Rules 2017 [LEGAL]. It has to be judged apart from PreventVital",
+  "Whether the symptom checker is offered at all [CLINICAL]",
+  "Accountable clinical safety officer [CLINICAL]"
+ ]
+}

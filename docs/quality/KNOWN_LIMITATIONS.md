@@ -81,7 +81,7 @@ names where it is recorded in more detail.
 
 ## Process
 
-24. None of the 50 pull requests (#1 to #50, 2026-12-27) has been reviewed or merged. The candidate is a stack of unreviewed
+24. None of the 51 pull requests (#1 to #51, 2026-12-29) has been reviewed or merged. The candidate is a stack of unreviewed
     changes (W12). On 2026-12-18, with 17 pull requests,
     the owner recorded a conditional engineering baseline (`ac7b82e`) for Phase 20 research engineering only. This is not
     R1 release acceptance, deployment, clinical release or merge authorization (`docs/quality/R1_BASELINE_DECISION.md`).
@@ -344,7 +344,7 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 
 ## Final corrections (2026-12-24)
 
-149. Importing the library with the search model shows no progress and keeps a SQLite database locked until it ends (PO-06, deferred by the owner;
+149. **Corrected in code on 2026-12-28 (AI-03), independent check open.** Before: importing the library with the search model shows no progress and keeps a SQLite database locked until it ends (PO-06, deferred by the owner;
      `docs/audit/PERFORMANCE_BACKLOG.md`).
 150. The installation by the README is tested on Linux with Python 3.12 and 3.13 only. The lock file also covers macOS and Windows, untested.
 151. On a tall axis a value directly next to a printed limit cannot be told apart by eye. The words and the table give the exact comparison.
@@ -391,9 +391,10 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 177. The names of the two people in a recovery are typed in and not checked. After a restore, cancelled deletion requests, changed addresses and corrections are as in the backup; approvals withdrawn since then
      count again until a person withdraws them, so clinical functions stay stopped.
 178. No backup, copy of the list of deletions, alert or exercise runs anywhere: no host, storage, schedule or person on duty exists. Limits for lost data and time are proposals (24 and 4 hours).
-179. A rebuilt image has the newest system updates, a running one ages. Flaws without an update and the two PostgreSQL programs in the image are not listed by any check. The base image is not
-     fixed by its checksum and no image is signed.
-180. The program does not check whether the connection to the database is encrypted.
+179. A rebuilt image has the newest system updates, a running one ages. Flaws without an update and the two PostgreSQL programs in the image are not listed by any check. No image is signed.
+     The base image is fixed by its checksum since 2026-12-28 (E06); a person has to renew it.
+180. **Corrected on 2026-12-28 (E06).** In production `maintenance` reports an unencrypted connection to a database on another computer. It reports it and does not refuse to start. An address of this computer counts as local; if something there passes the connection on to another computer, it is not noticed.
+     Earlier text: The program does not check whether the connection to the database is encrypted.
 181. Prices in the cost comparison were read through a search service; some could not be confirmed at the provider ([comparison](../operations/phase17/HOSTING_AND_COSTS.md)).
 182. **Cause not found.** In 2 of 10 runs on the Windows test machine during Phase 17 the browser could not load one file (`ERR_NO_BUFFER_SPACE`, no memory for a connection in Windows). It was not seen
      in the runs before. The page then says that it could not be shown, names 112 and offers to load again. The check was not relaxed; a failed run has to be looked at and repeated. Seen again on 2026-12-27 in 1 of 2 runs of #45; the repeated run passed. Both first runs of #50 failed one page or step: one named this error, in the other the browser never sent the request that saves a report and the check did not say why. Since then it names refused and failed requests.
@@ -409,3 +410,18 @@ item below is tracked, with its assigned phase, acceptance criteria and closure 
 192. The other direction has no such wall: PreventVital's role owns all tables, because it deletes old chats and makes the backup. It cannot read chats that MediBot encrypted with its own key.
 193. MediBot's role can add false lines to the audit log and can read names and registrations of reviewers and the reasons of releases and stops. The directory with the list of deletions is common to both applications; a stranger on MediBot's server could damage it. Only the encrypted copies protect it.
 194. Roles were tested on PostgreSQL 16 on test machines, not at a hosting provider. Whether a provider lets the owner create a second role has to be checked there. In development without PostgreSQL there is no wall, only a file for each application; people who used a separate start before SEP-4 find a new, empty file, and the start names the old one.
+
+## Completion run (2026-12-28)
+
+195. Every line of the list of deletions is now also saved in the database, together with the deletion, and `maintenance` writes a missing line into the file. A full disk or a stop
+     between the two loses nothing. **HAZ-079 stays open:** when the database and the file are lost together, the deletions since the newest encrypted copy are lost.
+     Such copies must lie elsewhere, and no such place exists yet (178).
+196. PreventVital and MediBot have separate images, versions and release lists (SEP-6), but both images still contain the program code of `preventvital/` and `chatbot/`.
+197. Until 2026-12-28 an image built on a developer's computer also held the folder `database/demo` with the invented demonstration data and its sign-in. CI had no such folder. Images built
+     locally before then should be deleted. Now only `medical_knowledge.json` is taken from that folder.
+198. After documents were changed on a running server, the next question about the library builds the word index again (46 seconds seen once). Other such questions are then asked to try again;
+     emergency messages are answered as always.
+199. "Urgent" in the list of reviews (65 of 353) goes by the topic of the source. It also marks some articles about how often something happens. A clinician has to confirm the topics.
+200. The numbers on the drawings of My Body were placed by the developer along the printed pointer lines. In a first version 26 of 62 stood beside or at the edge of their part and were moved. **No anatomist
+     has checked them.** On a phone of 320 px a number covers a small part such as a valve; the list beside the drawing has the same names. In production no unchecked place is shown.
+201. The words about a person's own study participation (Care Plan) say what the program stores. No ethics committee has seen them. No pilot is running.

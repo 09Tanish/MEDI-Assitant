@@ -129,8 +129,24 @@ def execute_deletion(s: Session, req: DataDeletionRequest) -> dict:
 
 
 def due_requests(s: Session) -> list[DataDeletionRequest]:
-    return list(s.scalars(select(DataDeletionRequest).where(DataDeletionRequest.status == "scheduled",
-                                                            DataDeletionRequest.scheduled_for <= utcnow())))
+    """Without the requests that the person took back: a restored backup still shows them as waiting."""
+    taken_back = set(ledger.ids("cancel"))
+    return [r for r in s.scalars(select(DataDeletionRequest).where(DataDeletionRequest.status == "scheduled",
+                                                                   DataDeletionRequest.scheduled_for <= utcnow()))
+            if r.id not in taken_back]
+
+
+def cancel_deletion(s: Session, req: DataDeletionRequest) -> None:
+    req.status = "cancelled"
+    ledger.record_after_commit(s, "cancel", [req.id])
+
+
+@ledger.after_restore("cancel")
+def _cancel_again(s: Session, numbers: list[str]) -> int:
+    rows = [r for r in ledger.present(s, DataDeletionRequest.id, numbers) if r.status == "scheduled"]
+    for row in rows:
+        row.status = "cancelled"
+    return len(rows)
 
 
 # ------------------------------------------------------------- erasures survive a restore (privacy/ledger.py)

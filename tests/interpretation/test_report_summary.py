@@ -6,7 +6,7 @@ values and ranges; no clinical threshold is introduced by the summary.
 from __future__ import annotations
 
 from preventvital.labs.models import LabObservation
-from tests.interpretation.conftest import LABS, confirm_report, consented, sample, upload
+from tests.interpretation.conftest import LABS, confirm_report, consented, sample, upload, verify_unsure
 
 
 def summary(api, rid):
@@ -126,6 +126,7 @@ def test_missing_sample_date_is_reported(patient):
     data, ext = sample("report_text_basic")
     rid = upload(patient, data, "synthetic" + ext).get_json()["report"]["id"]
     obs = patient.get(f"{LABS}/reports/{rid}/observations").get_json()["observations"]
+    verify_unsure(patient, rid)
     assert patient.post(f"{LABS}/reports/{rid}/confirm", {"exclude": []}).status_code == 200
     s = summary(patient, rid)
     assert len(obs) == s["totals"]["observations"]

@@ -1,0 +1,88 @@
+{
+ "_about": "What must be true before one application may be released (SEP-6). Each application has its own list, number, tag and image. A release of one authorizes nothing for the other. The developer fills in no authorization. Checked by tools/release_check.py.",
+ "version": "1.0.0",
+ "applications": {
+  "preventvital": {
+   "version": "0.13.0-R1-rc.1",
+   "tag": "preventvital-v0.13.0-R1-rc.1",
+   "image_target": "preventvital",
+   "state": "not_eligible",
+   "open_blockers": [
+    {
+     "id": "RB-1",
+     "text": "Recognition of crisis messages needs an independent evaluation."
+    },
+    {
+     "id": "RB-2-RB-3",
+     "text": "Two corrected release blockers need an independent check."
+    },
+    {
+     "id": "REGULATORY",
+     "text": "Fifteen regulatory blockers are open (governance/phase16_regulatory_plan.json)."
+    },
+    {
+     "id": "HAZARDS",
+     "text": "83 hazards are open; no safety officer has assigned them to an application or evaluated them."
+    },
+    {
+     "id": "REVIEW",
+     "text": "No second engineer has reviewed the pull requests; main is not protected."
+    },
+    {
+     "id": "INTENDED-USE",
+     "text": "The intended use is a draft without a responsible person."
+    },
+    {
+     "id": "PV-CONTENT",
+     "text": "No text of the library, no rule, range or calculation has a clinical approval."
+    },
+    {
+     "id": "PV-REAL-REPORTS",
+     "text": "Reading of reports is measured with invented and a few public reports only."
+    }
+   ],
+   "authorization": null
+  },
+  "medibot": {
+   "version": "0.13.0-R1-rc.1",
+   "tag": "medibot-v0.13.0-R1-rc.1",
+   "image_target": "medibot",
+   "state": "not_eligible",
+   "open_blockers": [
+    {
+     "id": "RB-1",
+     "text": "Recognition of crisis messages needs an independent evaluation."
+    },
+    {
+     "id": "RB-2-RB-3",
+     "text": "Two corrected release blockers need an independent check."
+    },
+    {
+     "id": "REGULATORY",
+     "text": "Fifteen regulatory blockers are open (governance/phase16_regulatory_plan.json)."
+    },
+    {
+     "id": "HAZARDS",
+     "text": "83 hazards are open; no safety officer has assigned them to an application or evaluated them."
+    },
+    {
+     "id": "REVIEW",
+     "text": "No second engineer has reviewed the pull requests; main is not protected."
+    },
+    {
+     "id": "INTENDED-USE",
+     "text": "The intended use is a draft without a responsible person."
+    },
+    {
+     "id": "MB-CONTENT",
+     "text": "None of the 78 entries has a clinical review."
+    },
+    {
+     "id": "MB-SYMPTOMS",
+     "text": "The symptom checker has never been evaluated."
+    }
+   ],
+   "authorization": null
+  }
+ }
+}

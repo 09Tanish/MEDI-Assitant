@@ -841,6 +841,7 @@ export interface Answers {
   }
   "GET /api/v1/admin/assurance/incidents": {
     incidents: Array<{
+      application: string
       capability_id: null
       category: string
       created_at: string
@@ -864,9 +865,11 @@ export interface Answers {
     page?: number
     per_page?: number
     total?: number
+    page_size?: number
   }
   "PATCH /api/v1/admin/assurance/incidents/{incident_id}": {
     incident: {
+      application: string
       capability_id: null
       category: string
       created_at: string
@@ -944,10 +947,35 @@ export interface Answers {
       status: string
       title: string
       version: number
+      workflow_state?: string
+      heading: string
+      kind: string
+      mine: {
+        assigned: boolean
+        decided: boolean
+      }
+      source: null | {
+        guideline_version: null
+        license: null
+        organization: string
+        publication_date: null
+        retrieval_date: null
+        source_id: string
+        title: string
+        url: null
+      }
+      topics: Array<string>
+      urgent: boolean
     }>
     page?: number
     per_page?: number
     total?: number
+    page_size?: number
+    facets?: {
+      state: Record<string, number>
+      kind: Record<string, number>
+      topic: Record<string, number>
+    }
   }
   "POST /api/v1/admin/assurance/review-items": {
     item: {
@@ -969,6 +997,11 @@ export interface Answers {
       content: {
         steps?: Array<string>
         text?: string
+        ref?: string
+        task_id?: string
+        task_type?: string
+        title?: string
+        emergency_term?: boolean
       }
       content_checksum: string
       created_at: string
@@ -1002,6 +1035,11 @@ export interface Answers {
       }
       content: {
         steps: Array<string>
+        ref?: string
+        task_id?: string
+        task_type?: string
+        title?: string
+        emergency_term?: boolean
       }
       content_checksum: string
       created_at: string
@@ -1023,6 +1061,24 @@ export interface Answers {
       status: string
       title: string
       version: number
+      heading: string
+      kind: string
+      mine: {
+        assigned: boolean
+        decided: boolean
+      }
+      source: null | {
+        guideline_version: null
+        license: null
+        organization: string
+        publication_date: null
+        retrieval_date: null
+        source_id: string
+        title: string
+        url: null
+      }
+      topics: Array<string>
+      urgent: boolean
     }
   }
   "POST /api/v1/admin/assurance/review-items/{item_id}/assignments": {
@@ -1106,6 +1162,8 @@ export interface Answers {
       actor_user_id: null | string
       details: null | {
         count?: number
+        decision?: string
+        error_code?: string
         fields?: Array<string>
         notice_version?: string
         purpose?: string
@@ -2236,6 +2294,9 @@ export interface Answers {
         title: string
       }>
       total: number
+      page?: number
+      per_page?: number
+      page_size?: number
     }
   }
   "GET /api/v1/admin/knowledge/claims": {
@@ -2655,6 +2716,7 @@ export interface Answers {
     page?: number
     per_page?: number
     total?: number
+    page_size?: number
   }
   "POST /api/v1/admin/knowledge/documents": {
     document: {
@@ -4884,6 +4946,18 @@ export interface Answers {
     }
     real_participants_possible: boolean
   }
+  "GET /api/v1/admin/pilot/invitations": {
+    invitations: Array<{
+      created_at: string
+      expires_at: string
+      id: string
+      state: string
+      study_number: string
+    }>
+    page?: number
+    per_page?: number
+    total?: number
+  }
   "POST /api/v1/admin/pilot/invitations": {
     invitation: {
       code: string
@@ -6065,22 +6139,54 @@ export interface Answers {
     window_hours: number
   }
   "GET /api/v1/admin/service/suspension": {
+    applications: {
+      medibot: boolean
+      preventvital: boolean
+    }
     by_server_setting: boolean
-    last: {
+    history: Array<{
       action: string
-      actor_user_id: string
+      actor_email: null | string
+      application: string
       at: string
       reason: string
+    }>
+    last: null | {
+      action: string
+      actor_user_id: string
+      application: string
+      at: string
+      reason: string
+    }
+    names: {
+      medibot: string
+      preventvital: string
     }
     suspended: boolean
   }
   "POST /api/v1/admin/service/suspension": {
+    applications: {
+      medibot: boolean
+      preventvital: boolean
+    }
     by_server_setting: boolean
-    last: {
+    history: Array<{
       action: string
-      actor_user_id: string
+      actor_email: null | string
+      application: string
       at: string
       reason: string
+    }>
+    last: null | {
+      action: string
+      actor_user_id: string
+      application: string
+      at: string
+      reason: string
+    }
+    names: {
+      medibot: string
+      preventvital: string
     }
     suspended: boolean
   }
@@ -6484,6 +6590,7 @@ export interface Answers {
       type: string
     }
     incident: {
+      application: string
       capability_id: null
       category: string
       created_at: string
@@ -6497,6 +6604,7 @@ export interface Answers {
   }
   "GET /api/v1/assurance/incidents": {
     incidents: Array<{
+      application: string
       capability_id: null
       category: string
       created_at: string
@@ -6509,6 +6617,7 @@ export interface Answers {
   }
   "GET /api/v1/assurance/registry": {
     capabilities: Array<{
+      application: string
       category: string
       enforcement: string
       id: string
@@ -6517,6 +6626,7 @@ export interface Answers {
       required_gates: Array<string>
     }>
     claims: Array<{
+      application: string
       capability: string
       category: string
       clinical_approval_status: string
@@ -6552,6 +6662,7 @@ export interface Answers {
       status: string
     }>
     intended_use: {
+      application: string
       intended_population: string
       intended_purpose: string
       intended_users: Array<string>
@@ -6567,12 +6678,54 @@ export interface Answers {
       status_note: string
       use_environment: string
       version: string
+      earlier_version?: string
+    }
+    intended_uses: {
+      medibot: {
+        application: string
+        intended_population: string
+        intended_purpose: string
+        intended_users: Array<string>
+        languages: {
+          answers: Array<string>
+          emergency_signposting_only: Array<string>
+        }
+        not_intended_for: Array<string>
+        pending_decisions: Array<string>
+        personalised_clinical_outputs_policy: string
+        product: string
+        status: string
+        status_note: string
+        use_environment: string
+        version: string
+        earlier_version?: string
+      }
+      preventvital: {
+        application: string
+        intended_population: string
+        intended_purpose: string
+        intended_users: Array<string>
+        languages: {
+          answers: Array<string>
+          emergency_signposting_only: Array<string>
+        }
+        not_intended_for: Array<string>
+        pending_decisions: Array<string>
+        personalised_clinical_outputs_policy: string
+        product: string
+        status: string
+        status_note: string
+        use_environment: string
+        version: string
+        earlier_version?: string
+      }
     }
     registry_version: string
   }
   "GET /api/v1/assurance/release-status": {
     capabilities: Array<{
       all_passed: boolean
+      application?: null | string
       capability: string
       category: string
       cleared_for_clinical_use: boolean
@@ -7209,6 +7362,7 @@ export interface Answers {
     review_status: string
     systems: Array<{
       id: string
+      lab_tests: Array<string>
       map_region: string
       name: string
       system: string
@@ -7216,6 +7370,32 @@ export interface Answers {
     version: string
   }
   "GET /api/v1/experience/body-systems/{system_id}": {
+    anatomy: null | {
+      drawing: string
+      places: Array<{
+        id: string
+        name: string
+        number: number
+        review_state: string
+        sentence: null | {
+          quote: string
+          source: {
+            chunk_id: string
+            doc_key: string
+            license: null | string
+            organization: string
+            publication_date: null | string
+            review_status: string
+            section: null | string
+            title: string
+            url: null | string
+          }
+        }
+        sentence_status: string
+        x: number
+        y: number
+      }>
+    }
     conditions: Array<{
       condition_id: string
       name: string
@@ -7610,7 +7790,7 @@ export interface Answers {
       days_since_last?: null
       item: string
       label: string
-      last_recorded?: null
+      last_recorded?: null | string
       pending_confirmation?: number
       section: string
       state: string
@@ -8073,6 +8253,7 @@ export interface Answers {
     page?: number
     per_page?: number
     total?: number
+    page_size?: number
   }
   "POST /api/v1/health/vitals": {
     emergency?: {
@@ -8797,6 +8978,7 @@ export interface Answers {
       canonical_value: null | string
       comparator: null
       confirmed_at: string
+      counted: boolean
       loinc: null | string
       observation_id: string
       printed_flag: null | string
@@ -8814,6 +8996,7 @@ export interface Answers {
     page?: number
     per_page?: number
     total?: number
+    page_size?: number
   }
   "GET /api/v1/labs/observations/{obs_id}/card": {
     basis: string
@@ -9383,6 +9566,7 @@ export interface Answers {
   }
   "GET /api/v1/labs/reports": {
     page?: number
+    page_size?: number
     per_page?: number
     reports: Array<{
       confirmed_at: null | string
@@ -9396,6 +9580,10 @@ export interface Answers {
       original_filename: string
       page_count: number
       processed_at: string
+      same_file: null | {
+        copies: number
+        counted_report_id: string
+      }
       sample_date: string
       size_bytes: number
       status: string
@@ -9469,6 +9657,10 @@ export interface Answers {
       original_filename: string
       page_count: number
       processed_at: string
+      same_file: null | {
+        copies: number
+        counted_report_id: string
+      }
       sample_date: null | string
       size_bytes: number
       stats: {
@@ -9680,7 +9872,9 @@ export interface Answers {
         value: string
       }
       corrections: {
+        printed_name?: null | string
         reference_range?: null | string
+        test_id?: null | string
         unit?: string
         value?: string
         verified_fields?: Array<string>
@@ -9798,6 +9992,7 @@ export interface Answers {
       scorable: boolean
       source_page: number
       status: string
+      unsure_fields: Array<string>
       warnings: Array<{
         blocking: boolean
         code: string
@@ -9892,7 +10087,7 @@ export interface Answers {
         checked: boolean
         lines: Array<{
           bbox: Array<number>
-          decision: string
+          decision: null | string
           id: string
           page: number
           reason: string
@@ -9997,7 +10192,7 @@ export interface Answers {
         checked: boolean
         lines: Array<{
           bbox: Array<number>
-          decision: string
+          decision: null | string
           id: string
           page: number
           reason: string
@@ -10034,6 +10229,9 @@ export interface Answers {
         value: string
       }
       corrections: {
+        printed_name?: null | string
+        reference_range?: null | string
+        test_id?: null | string
         unit?: string
         value?: string
         verified_fields?: Array<string>
@@ -10151,6 +10349,7 @@ export interface Answers {
       scorable: boolean
       source_page: number
       status: string
+      unsure_fields: Array<string>
       warnings: Array<{
         blocking: boolean
         code: string
@@ -10165,7 +10364,13 @@ export interface Answers {
       blocking_warnings: Array<string>
       confidence: number
       confirmed: null
-      corrections: Record<string, never>
+      corrections: {
+        printed_name?: null | string
+        reference_range?: null | string
+        test_id?: null | string
+        unit?: null | string
+        value?: null | string
+      }
       effective: {
         canonical_reference_range: null
         canonical_unit: null | string
@@ -10222,6 +10427,7 @@ export interface Answers {
       scorable: boolean
       source_page: number
       status: string
+      unsure_fields: Array<string>
       warnings: Array<{
         blocking: boolean
         code: string
@@ -10333,6 +10539,7 @@ export interface Answers {
       confidence: number
       confirmed: null
       corrections: {
+        printed_name?: null | string
         reference_range?: null | string
         test_id?: null | string
         unit?: string
@@ -10452,6 +10659,7 @@ export interface Answers {
       scorable: boolean
       source_page: number
       status: string
+      unsure_fields: Array<string>
       warnings: Array<{
         blocking: boolean
         code: string
@@ -10811,7 +11019,9 @@ export interface Answers {
       lab_name: null | string
       metadata: {
         confirmed: null
-        corrections: Record<string, never>
+        corrections: {
+          sample_date?: string
+        }
         effective: {
           lab_name?: string
           patient_age: number
@@ -10859,7 +11069,7 @@ export interface Answers {
         checked: boolean
         lines: Array<{
           bbox: Array<number>
-          decision: string
+          decision: null | string
           id: string
           page: number
           reason: string
@@ -10880,6 +11090,7 @@ export interface Answers {
   "GET /api/v1/labs/trends": {
     notice: string
     tests: Array<{
+      comparable: number
       results: number
       test_id: string
       test_name: string
@@ -11035,6 +11246,16 @@ export interface Answers {
     }
     withdrawn_purposes: Array<string>
   }
+  "GET /api/v1/me/deletion-requests": {
+    deletion_requests: Array<{
+      completed_at: null | string
+      id: string
+      requested_at: string
+      scheduled_for: string
+      scope: string
+      status: string
+    }>
+  }
   "POST /api/v1/me/deletion-requests": {
     deletion_request: {
       completed_at: null | string
@@ -11136,6 +11357,7 @@ export interface Answers {
         id: string
         kind: string
         record: {
+          default_kept_observation_id?: string
           detector: string
           observation_ids: Array<string>
           reasons: Array<string>
@@ -11200,6 +11422,7 @@ export interface Answers {
         observation_id: string
       }>
       incident_reports: Array<{
+        application?: string
         capability_id: null
         category: string
         created_at: string
@@ -11398,7 +11621,9 @@ export interface Answers {
         source_page: number
         status: string
         updated_at: string
-        user_values: null
+        user_values: null | {
+          verified_fields: Array<string>
+        }
         warnings: Array<string>
       }>
       lab_reports: Array<{
@@ -11495,15 +11720,19 @@ export interface Answers {
       }>
       lab_revisions: Array<{
         changes: {
-          sample_date: {
+          sample_date?: {
             from: string
             to: string
+          }
+          verified_fields?: {
+            from: Array<unknown>
+            to: Array<string>
           }
         }
         created_at: string
         id: string
         kind: string
-        observation_id: null
+        observation_id: null | string
         reason: null
         report_id: string
         sequence: number
@@ -11536,6 +11765,7 @@ export interface Answers {
         content: {
           open_it_at?: string
           response?: {
+            answer_state?: null | string
             assistant: {
               mode: string
               reason: string
@@ -11597,6 +11827,57 @@ export interface Answers {
       }>
     }
   }
+  "GET /api/v1/me/home": {
+    care: {
+      body: unknown
+      status: number
+    }
+    consents: {
+      body: unknown
+      status: number
+    }
+    data_quality: {
+      body: unknown
+      status: number
+    }
+    enrollments: {
+      body: unknown
+      status: number
+    }
+    goals: {
+      body: unknown
+      status: number
+    }
+    latest_report: null | {
+      body: unknown
+      report_id: string
+      status: number
+    }
+    program_readiness: {
+      body: unknown
+      status: number
+    }
+    reports: {
+      body: unknown
+      status: number
+    }
+    risk_readiness: {
+      body: unknown
+      status: number
+    }
+    score_readiness: {
+      body: unknown
+      status: number
+    }
+    vita: {
+      body: unknown
+      status: number
+    }
+    vitals: {
+      body: unknown
+      status: number
+    }
+  }
   "GET /api/v1/me/profile": {
     profile: {
       age_status?: string
@@ -11635,15 +11916,37 @@ export interface Answers {
       language: null
     }
   }
+  "GET /api/v1/me/trends": {
+    list: {
+      status: number
+      body: unknown
+    }
+    labs: Record<string, {
+      status: number
+      body: unknown
+    }>
+    vitals: Record<string, {
+      status: number
+      body: unknown
+    }>
+  }
   "POST /api/v1/pilot/enrolment": {
     participation: string
     study_number: string
   }
   "GET /api/v1/pilot/status": {
+    contact?: null | string
     eligibility: null
     mode: string
-    participation: null
-    study_number: null
+    participation: null | string
+    record?: {
+      consent_version: string
+      criteria_version: string
+      ended_at: null | string
+      ended_by: null | string
+      enrolled_at: string
+    }
+    study_number: null | string
   }
   "POST /api/v1/pilot/withdrawal": {
     message: string
@@ -12631,6 +12934,7 @@ export interface Answers {
     page?: number
     per_page?: number
     total?: number
+    page_size?: number
   }
   "POST /api/v1/vita/conversations": {
     created_at: string
@@ -12651,6 +12955,7 @@ export interface Answers {
       created_at: string
       id: string
       response?: {
+        answer_state?: null | string
         assistant: {
           mode: string
           reason: string
@@ -12812,6 +13117,7 @@ export interface Answers {
     deleted: number
   }
   "POST /api/v1/vita/messages": {
+    answer_state: null | string
     assistant: {
       mode: string
       reason: string

@@ -12,7 +12,7 @@ from sqlalchemy import select, text
 from preventvital.labs.models import LabExtractionJob, LabObservation, LabReport, LabRevision
 from preventvital.models import AuditEvent
 
-from .conftest import cfg, consented, needs_ocr, sample, upload
+from .conftest import cfg, consented, needs_ocr, sample, upload, verify_unsure
 
 BASE = "/api/v1/labs"
 
@@ -314,6 +314,7 @@ def test_confirmation_requires_sample_date_and_resolved_warnings(lab_api):
     resp = lab_api.post(f"{BASE}/reports/{rid}/confirm", {})
     assert resp.status_code == 409 and tsh["id"] in resp.get_json()["observations"]
     assert all(o["status"] == "pending" for o in _obs(lab_api, rid))       # nothing half-confirmed
+    verify_unsure(lab_api, rid, [tsh["id"]])
     resp = lab_api.post(f"{BASE}/reports/{rid}/confirm", {"exclude": [tsh["id"]]})
     assert resp.status_code == 200, resp.get_json()
     statuses = {o["id"]: o["status"] for o in resp.get_json()["observations"]}
@@ -326,6 +327,7 @@ def test_confirmed_history_and_locking(uploaded):
     obs = _obs(api, rid)
     excluded = _by_name(obs)["Triglycerides"]["id"]
     assert api.patch(f"{BASE}/reports/{rid}/metadata", {"sample_date": "2026-03-12"}).status_code == 200
+    verify_unsure(api, rid, [excluded])
     resp = api.post(f"{BASE}/reports/{rid}/confirm", {"exclude": [excluded]})
     assert resp.status_code == 200 and resp.get_json()["report"]["status"] == "confirmed"
     history = api.get(BASE + "/observations").get_json()["observations"]
@@ -362,6 +364,7 @@ def test_user_delete_removes_file_and_results(uploaded, app):
     api, report = uploaded
     rid = report["id"]
     api.patch(f"{BASE}/reports/{rid}/metadata", {"sample_date": "2026-03-12"})
+    verify_unsure(api, rid)
     assert api.post(f"{BASE}/reports/{rid}/confirm", {}).status_code == 200
     assert _files(app)
     assert api.delete(f"{BASE}/reports/{rid}").status_code == 200

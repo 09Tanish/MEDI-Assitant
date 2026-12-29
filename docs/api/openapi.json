@@ -4260,6 +4260,9 @@
            "items": {
             "type": "object",
             "properties": {
+             "application": {
+              "type": "string"
+             },
              "capability_id": {
               "type": "null"
              },
@@ -4337,6 +4340,7 @@
              }
             },
             "required": [
+             "application",
              "capability_id",
              "category",
              "created_at",
@@ -4357,6 +4361,9 @@
            "type": "integer"
           },
           "total": {
+           "type": "integer"
+          },
+          "page_size": {
            "type": "integer"
           }
          },
@@ -4427,6 +4434,9 @@
           "incident": {
            "type": "object",
            "properties": {
+            "application": {
+             "type": "string"
+            },
             "capability_id": {
              "type": "null"
             },
@@ -4504,6 +4514,7 @@
             }
            },
            "required": [
+            "application",
             "capability_id",
             "category",
             "created_at",
@@ -4801,6 +4812,81 @@
              },
              "version": {
               "type": "integer"
+             },
+             "workflow_state": {
+              "type": "string"
+             },
+             "heading": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "mine": {
+              "type": "object",
+              "properties": {
+               "assigned": {
+                "type": "boolean"
+               },
+               "decided": {
+                "type": "boolean"
+               }
+              },
+              "required": [
+               "assigned",
+               "decided"
+              ]
+             },
+             "source": {
+              "type": [
+               "null",
+               "object"
+              ],
+              "properties": {
+               "guideline_version": {
+                "type": "null"
+               },
+               "license": {
+                "type": "null"
+               },
+               "organization": {
+                "type": "string"
+               },
+               "publication_date": {
+                "type": "null"
+               },
+               "retrieval_date": {
+                "type": "null"
+               },
+               "source_id": {
+                "type": "string"
+               },
+               "title": {
+                "type": "string"
+               },
+               "url": {
+                "type": "null"
+               }
+              },
+              "required": [
+               "guideline_version",
+               "license",
+               "organization",
+               "publication_date",
+               "retrieval_date",
+               "source_id",
+               "title",
+               "url"
+              ]
+             },
+             "topics": {
+              "type": "array",
+              "items": {
+               "type": "string"
+              }
+             },
+             "urgent": {
+              "type": "boolean"
              }
             },
             "required": [
@@ -4808,12 +4894,18 @@
              "consensus",
              "content_checksum",
              "created_at",
+             "heading",
              "id",
              "item_type",
+             "kind",
+             "mine",
              "ref",
              "required_reviewers",
+             "source",
              "status",
              "title",
+             "topics",
+             "urgent",
              "version"
             ]
            }
@@ -4826,6 +4918,37 @@
           },
           "total": {
            "type": "integer"
+          },
+          "page_size": {
+           "type": "integer"
+          },
+          "facets": {
+           "type": "object",
+           "properties": {
+            "state": {
+             "type": "object",
+             "additionalProperties": {
+              "type": "integer"
+             }
+            },
+            "kind": {
+             "type": "object",
+             "additionalProperties": {
+              "type": "integer"
+             }
+            },
+            "topic": {
+             "type": "object",
+             "additionalProperties": {
+              "type": "integer"
+             }
+            }
+           },
+           "required": [
+            "kind",
+            "state",
+            "topic"
+           ]
           }
          },
          "required": [
@@ -4956,6 +5079,21 @@
               },
               "text": {
                "type": "string"
+              },
+              "ref": {
+               "type": "string"
+              },
+              "task_id": {
+               "type": "string"
+              },
+              "task_type": {
+               "type": "string"
+              },
+              "title": {
+               "type": "string"
+              },
+              "emergency_term": {
+               "type": "boolean"
               }
              }
             },
@@ -5131,6 +5269,21 @@
                "items": {
                 "type": "string"
                }
+              },
+              "ref": {
+               "type": "string"
+              },
+              "task_id": {
+               "type": "string"
+              },
+              "task_type": {
+               "type": "string"
+              },
+              "title": {
+               "type": "string"
+              },
+              "emergency_term": {
+               "type": "boolean"
               }
              },
              "required": [
@@ -5214,6 +5367,78 @@
             },
             "version": {
              "type": "integer"
+            },
+            "heading": {
+             "type": "string"
+            },
+            "kind": {
+             "type": "string"
+            },
+            "mine": {
+             "type": "object",
+             "properties": {
+              "assigned": {
+               "type": "boolean"
+              },
+              "decided": {
+               "type": "boolean"
+              }
+             },
+             "required": [
+              "assigned",
+              "decided"
+             ]
+            },
+            "source": {
+             "type": [
+              "null",
+              "object"
+             ],
+             "properties": {
+              "guideline_version": {
+               "type": "null"
+              },
+              "license": {
+               "type": "null"
+              },
+              "organization": {
+               "type": "string"
+              },
+              "publication_date": {
+               "type": "null"
+              },
+              "retrieval_date": {
+               "type": "null"
+              },
+              "source_id": {
+               "type": "string"
+              },
+              "title": {
+               "type": "string"
+              },
+              "url": {
+               "type": "null"
+              }
+             },
+             "required": [
+              "guideline_version",
+              "license",
+              "organization",
+              "publication_date",
+              "retrieval_date",
+              "source_id",
+              "title",
+              "url"
+             ]
+            },
+            "topics": {
+             "type": "array",
+             "items": {
+              "type": "string"
+             }
+            },
+            "urgent": {
+             "type": "boolean"
             }
            },
            "required": [
@@ -5224,12 +5449,18 @@
             "created_at",
             "decisions",
             "decisions_hidden",
+            "heading",
             "id",
             "item_type",
+            "kind",
+            "mine",
             "ref",
             "required_reviewers",
+            "source",
             "status",
             "title",
+            "topics",
+            "urgent",
             "version"
            ]
           }
@@ -6047,6 +6278,12 @@
               "properties": {
                "count": {
                 "type": "integer"
+               },
+               "decision": {
+                "type": "string"
+               },
+               "error_code": {
+                "type": "string"
                },
                "fields": {
                 "type": "array",
@@ -7968,6 +8205,16 @@
       "ROLE_ADMIN, ROLE_CLINICIAN"
      ]
     },
+    "parameters": [
+     {
+      "name": "detail",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
     "responses": {
      "200": {
       "description": "Success",
@@ -11272,6 +11519,15 @@
             },
             "total": {
              "type": "integer"
+            },
+            "page": {
+             "type": "integer"
+            },
+            "per_page": {
+             "type": "integer"
+            },
+            "page_size": {
+             "type": "integer"
             }
            },
            "required": [
@@ -13220,6 +13476,9 @@
            "type": "integer"
           },
           "total": {
+           "type": "integer"
+          },
+          "page_size": {
            "type": "integer"
           }
          },
@@ -23786,6 +24045,78 @@
    }
   },
   "/api/v1/admin/pilot/invitations": {
+   "get": {
+    "operationId": "get_admin_pilot_invitations",
+    "summary": "Admin pilot invitations.",
+    "x-access": {
+     "signed_in": true,
+     "roles": [
+      "ROLE_ADMIN, ROLE_CLINICIAN"
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "invitations": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "created_at": {
+              "type": "string"
+             },
+             "expires_at": {
+              "type": "string"
+             },
+             "id": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "study_number": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "created_at",
+             "expires_at",
+             "id",
+             "state",
+             "study_number"
+            ]
+           }
+          },
+          "page": {
+           "type": "integer"
+          },
+          "per_page": {
+           "type": "integer"
+          },
+          "total": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "invitations"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   },
    "post": {
     "operationId": "post_admin_pilot_invite",
     "summary": "Admin pilot invite.",
@@ -29577,16 +29908,70 @@
         "schema": {
          "type": "object",
          "properties": {
+          "applications": {
+           "type": "object",
+           "properties": {
+            "medibot": {
+             "type": "boolean"
+            },
+            "preventvital": {
+             "type": "boolean"
+            }
+           },
+           "required": [
+            "medibot",
+            "preventvital"
+           ]
+          },
           "by_server_setting": {
            "type": "boolean"
           },
+          "history": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "action": {
+              "type": "string"
+             },
+             "actor_email": {
+              "type": [
+               "null",
+               "string"
+              ]
+             },
+             "application": {
+              "type": "string"
+             },
+             "at": {
+              "type": "string"
+             },
+             "reason": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "action",
+             "actor_email",
+             "application",
+             "at",
+             "reason"
+            ]
+           }
+          },
           "last": {
-           "type": "object",
+           "type": [
+            "null",
+            "object"
+           ],
            "properties": {
             "action": {
              "type": "string"
             },
             "actor_user_id": {
+             "type": "string"
+            },
+            "application": {
              "type": "string"
             },
             "at": {
@@ -29599,8 +29984,24 @@
            "required": [
             "action",
             "actor_user_id",
+            "application",
             "at",
             "reason"
+           ]
+          },
+          "names": {
+           "type": "object",
+           "properties": {
+            "medibot": {
+             "type": "string"
+            },
+            "preventvital": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "medibot",
+            "preventvital"
            ]
           },
           "suspended": {
@@ -29608,8 +30009,11 @@
           }
          },
          "required": [
+          "applications",
           "by_server_setting",
+          "history",
           "last",
+          "names",
           "suspended"
          ]
         }
@@ -29642,6 +30046,7 @@
         "additionalProperties": false,
         "properties": {
          "action": {},
+         "application": {},
          "reason": {}
         },
         "required": [
@@ -29660,16 +30065,70 @@
         "schema": {
          "type": "object",
          "properties": {
+          "applications": {
+           "type": "object",
+           "properties": {
+            "medibot": {
+             "type": "boolean"
+            },
+            "preventvital": {
+             "type": "boolean"
+            }
+           },
+           "required": [
+            "medibot",
+            "preventvital"
+           ]
+          },
           "by_server_setting": {
            "type": "boolean"
           },
+          "history": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "action": {
+              "type": "string"
+             },
+             "actor_email": {
+              "type": [
+               "null",
+               "string"
+              ]
+             },
+             "application": {
+              "type": "string"
+             },
+             "at": {
+              "type": "string"
+             },
+             "reason": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "action",
+             "actor_email",
+             "application",
+             "at",
+             "reason"
+            ]
+           }
+          },
           "last": {
-           "type": "object",
+           "type": [
+            "null",
+            "object"
+           ],
            "properties": {
             "action": {
              "type": "string"
             },
             "actor_user_id": {
+             "type": "string"
+            },
+            "application": {
              "type": "string"
             },
             "at": {
@@ -29682,8 +30141,24 @@
            "required": [
             "action",
             "actor_user_id",
+            "application",
             "at",
             "reason"
+           ]
+          },
+          "names": {
+           "type": "object",
+           "properties": {
+            "medibot": {
+             "type": "string"
+            },
+            "preventvital": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "medibot",
+            "preventvital"
            ]
           },
           "suspended": {
@@ -29691,8 +30166,11 @@
           }
          },
          "required": [
+          "applications",
           "by_server_setting",
+          "history",
           "last",
+          "names",
           "suspended"
          ]
         }
@@ -31711,6 +32189,9 @@
           "incident": {
            "type": "object",
            "properties": {
+            "application": {
+             "type": "string"
+            },
             "capability_id": {
              "type": "null"
             },
@@ -31737,6 +32218,7 @@
             }
            },
            "required": [
+            "application",
             "capability_id",
             "category",
             "created_at",
@@ -31789,6 +32271,9 @@
            "items": {
             "type": "object",
             "properties": {
+             "application": {
+              "type": "string"
+             },
              "capability_id": {
               "type": "null"
              },
@@ -31815,6 +32300,7 @@
              }
             },
             "required": [
+             "application",
              "capability_id",
              "category",
              "created_at",
@@ -31860,6 +32346,9 @@
            "items": {
             "type": "object",
             "properties": {
+             "application": {
+              "type": "string"
+             },
              "category": {
               "type": "string"
              },
@@ -31886,6 +32375,7 @@
              }
             },
             "required": [
+             "application",
              "category",
              "enforcement",
              "id",
@@ -31900,6 +32390,9 @@
            "items": {
             "type": "object",
             "properties": {
+             "application": {
+              "type": "string"
+             },
              "capability": {
               "type": "string"
              },
@@ -31941,6 +32434,7 @@
              }
             },
             "required": [
+             "application",
              "capability",
              "category",
              "clinical_approval_status",
@@ -32049,6 +32543,9 @@
           "intended_use": {
            "type": "object",
            "properties": {
+            "application": {
+             "type": "string"
+            },
             "intended_population": {
              "type": "string"
             },
@@ -32111,9 +32608,13 @@
             },
             "version": {
              "type": "string"
+            },
+            "earlier_version": {
+             "type": "string"
             }
            },
            "required": [
+            "application",
             "intended_population",
             "intended_purpose",
             "intended_users",
@@ -32128,6 +32629,193 @@
             "version"
            ]
           },
+          "intended_uses": {
+           "type": "object",
+           "properties": {
+            "medibot": {
+             "type": "object",
+             "properties": {
+              "application": {
+               "type": "string"
+              },
+              "intended_population": {
+               "type": "string"
+              },
+              "intended_purpose": {
+               "type": "string"
+              },
+              "intended_users": {
+               "type": "array",
+               "items": {
+                "type": "string"
+               }
+              },
+              "languages": {
+               "type": "object",
+               "properties": {
+                "answers": {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                },
+                "emergency_signposting_only": {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               },
+               "required": [
+                "answers",
+                "emergency_signposting_only"
+               ]
+              },
+              "not_intended_for": {
+               "type": "array",
+               "items": {
+                "type": "string"
+               }
+              },
+              "pending_decisions": {
+               "type": "array",
+               "items": {
+                "type": "string"
+               }
+              },
+              "personalised_clinical_outputs_policy": {
+               "type": "string"
+              },
+              "product": {
+               "type": "string"
+              },
+              "status": {
+               "type": "string"
+              },
+              "status_note": {
+               "type": "string"
+              },
+              "use_environment": {
+               "type": "string"
+              },
+              "version": {
+               "type": "string"
+              },
+              "earlier_version": {
+               "type": "string"
+              }
+             },
+             "required": [
+              "application",
+              "intended_population",
+              "intended_purpose",
+              "intended_users",
+              "languages",
+              "not_intended_for",
+              "pending_decisions",
+              "personalised_clinical_outputs_policy",
+              "product",
+              "status",
+              "status_note",
+              "use_environment",
+              "version"
+             ]
+            },
+            "preventvital": {
+             "type": "object",
+             "properties": {
+              "application": {
+               "type": "string"
+              },
+              "intended_population": {
+               "type": "string"
+              },
+              "intended_purpose": {
+               "type": "string"
+              },
+              "intended_users": {
+               "type": "array",
+               "items": {
+                "type": "string"
+               }
+              },
+              "languages": {
+               "type": "object",
+               "properties": {
+                "answers": {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                },
+                "emergency_signposting_only": {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               },
+               "required": [
+                "answers",
+                "emergency_signposting_only"
+               ]
+              },
+              "not_intended_for": {
+               "type": "array",
+               "items": {
+                "type": "string"
+               }
+              },
+              "pending_decisions": {
+               "type": "array",
+               "items": {
+                "type": "string"
+               }
+              },
+              "personalised_clinical_outputs_policy": {
+               "type": "string"
+              },
+              "product": {
+               "type": "string"
+              },
+              "status": {
+               "type": "string"
+              },
+              "status_note": {
+               "type": "string"
+              },
+              "use_environment": {
+               "type": "string"
+              },
+              "version": {
+               "type": "string"
+              },
+              "earlier_version": {
+               "type": "string"
+              }
+             },
+             "required": [
+              "application",
+              "intended_population",
+              "intended_purpose",
+              "intended_users",
+              "languages",
+              "not_intended_for",
+              "pending_decisions",
+              "personalised_clinical_outputs_policy",
+              "product",
+              "status",
+              "status_note",
+              "use_environment",
+              "version"
+             ]
+            }
+           },
+           "required": [
+            "medibot",
+            "preventvital"
+           ]
+          },
           "registry_version": {
            "type": "string"
           }
@@ -32138,6 +32826,7 @@
           "gates",
           "hazards",
           "intended_use",
+          "intended_uses",
           "registry_version"
          ]
         }
@@ -32169,6 +32858,12 @@
             "properties": {
              "all_passed": {
               "type": "boolean"
+             },
+             "application": {
+              "type": [
+               "null",
+               "string"
+              ]
              },
              "capability": {
               "type": "string"
@@ -35762,6 +36457,12 @@
              "id": {
               "type": "string"
              },
+             "lab_tests": {
+              "type": "array",
+              "items": {
+               "type": "string"
+              }
+             },
              "map_region": {
               "type": "string"
              },
@@ -35774,6 +36475,7 @@
             },
             "required": [
              "id",
+             "lab_tests",
              "map_region",
              "name",
              "system"
@@ -35823,6 +36525,130 @@
         "schema": {
          "type": "object",
          "properties": {
+          "anatomy": {
+           "type": [
+            "null",
+            "object"
+           ],
+           "properties": {
+            "drawing": {
+             "type": "string"
+            },
+            "places": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "id": {
+                "type": "string"
+               },
+               "name": {
+                "type": "string"
+               },
+               "number": {
+                "type": "integer"
+               },
+               "review_state": {
+                "type": "string"
+               },
+               "sentence": {
+                "type": [
+                 "null",
+                 "object"
+                ],
+                "properties": {
+                 "quote": {
+                  "type": "string"
+                 },
+                 "source": {
+                  "type": "object",
+                  "properties": {
+                   "chunk_id": {
+                    "type": "string"
+                   },
+                   "doc_key": {
+                    "type": "string"
+                   },
+                   "license": {
+                    "type": [
+                     "null",
+                     "string"
+                    ]
+                   },
+                   "organization": {
+                    "type": "string"
+                   },
+                   "publication_date": {
+                    "type": [
+                     "null",
+                     "string"
+                    ]
+                   },
+                   "review_status": {
+                    "type": "string"
+                   },
+                   "section": {
+                    "type": [
+                     "null",
+                     "string"
+                    ]
+                   },
+                   "title": {
+                    "type": "string"
+                   },
+                   "url": {
+                    "type": [
+                     "null",
+                     "string"
+                    ]
+                   }
+                  },
+                  "required": [
+                   "chunk_id",
+                   "doc_key",
+                   "license",
+                   "organization",
+                   "publication_date",
+                   "review_status",
+                   "section",
+                   "title",
+                   "url"
+                  ]
+                 }
+                },
+                "required": [
+                 "quote",
+                 "source"
+                ]
+               },
+               "sentence_status": {
+                "type": "string"
+               },
+               "x": {
+                "type": "number"
+               },
+               "y": {
+                "type": "number"
+               }
+              },
+              "required": [
+               "id",
+               "name",
+               "number",
+               "review_state",
+               "sentence",
+               "sentence_status",
+               "x",
+               "y"
+              ]
+             }
+            }
+           },
+           "required": [
+            "drawing",
+            "places"
+           ]
+          },
           "conditions": {
            "type": "array",
            "items": {
@@ -35975,6 +36801,7 @@
           }
          },
          "required": [
+          "anatomy",
           "conditions",
           "function",
           "function_status",
@@ -38343,7 +39170,10 @@
               "type": "string"
              },
              "last_recorded": {
-              "type": "null"
+              "type": [
+               "null",
+               "string"
+              ]
              },
              "pending_confirmation": {
               "type": "integer"
@@ -40341,7 +41171,7 @@
     "operationId": "get_vitals_trends",
     "summary": "Vitals trends.",
     "x-access": {
-     "signed_in": true
+     "signed_in": false
     },
     "parameters": [
      {
@@ -40895,6 +41725,9 @@
            "type": "integer"
           },
           "total": {
+           "type": "integer"
+          },
+          "page_size": {
            "type": "integer"
           }
          },
@@ -44430,6 +45263,9 @@
              "confirmed_at": {
               "type": "string"
              },
+             "counted": {
+              "type": "boolean"
+             },
              "loinc": {
               "type": [
                "null",
@@ -44490,6 +45326,7 @@
              "canonical_value",
              "comparator",
              "confirmed_at",
+             "counted",
              "loinc",
              "observation_id",
              "printed_flag",
@@ -44513,6 +45350,9 @@
            "type": "integer"
           },
           "total": {
+           "type": "integer"
+          },
+          "page_size": {
            "type": "integer"
           }
          },
@@ -47385,6 +48225,9 @@
           "page": {
            "type": "integer"
           },
+          "page_size": {
+           "type": "integer"
+          },
           "per_page": {
            "type": "integer"
           },
@@ -47429,6 +48272,24 @@
              "processed_at": {
               "type": "string"
              },
+             "same_file": {
+              "type": [
+               "null",
+               "object"
+              ],
+              "properties": {
+               "copies": {
+                "type": "integer"
+               },
+               "counted_report_id": {
+                "type": "string"
+               }
+              },
+              "required": [
+               "copies",
+               "counted_report_id"
+              ]
+             },
              "sample_date": {
               "type": "string"
              },
@@ -47451,6 +48312,7 @@
              "original_filename",
              "page_count",
              "processed_at",
+             "same_file",
              "sample_date",
              "size_bytes",
              "status"
@@ -47472,6 +48334,9 @@
       "$ref": "#/components/responses/Error"
      },
      "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "400": {
       "$ref": "#/components/responses/Error"
      }
     }
@@ -47768,6 +48633,24 @@
             "processed_at": {
              "type": "string"
             },
+            "same_file": {
+             "type": [
+              "null",
+              "object"
+             ],
+             "properties": {
+              "copies": {
+               "type": "integer"
+              },
+              "counted_report_id": {
+               "type": "string"
+              }
+             },
+             "required": [
+              "copies",
+              "counted_report_id"
+             ]
+            },
             "sample_date": {
              "type": [
               "null",
@@ -47943,6 +48826,7 @@
             "original_filename",
             "page_count",
             "processed_at",
+            "same_file",
             "sample_date",
             "size_bytes",
             "stats",
@@ -48884,7 +49768,19 @@
              "corrections": {
               "type": "object",
               "properties": {
+               "printed_name": {
+                "type": [
+                 "null",
+                 "string"
+                ]
+               },
                "reference_range": {
+                "type": [
+                 "null",
+                 "string"
+                ]
+               },
+               "test_id": {
                 "type": [
                  "null",
                  "string"
@@ -49432,6 +50328,12 @@
              "status": {
               "type": "string"
              },
+             "unsure_fields": {
+              "type": "array",
+              "items": {
+               "type": "string"
+              }
+             },
              "warnings": {
               "type": "array",
               "items": {
@@ -49468,6 +50370,7 @@
              "scorable",
              "source_page",
              "status",
+             "unsure_fields",
              "warnings"
             ]
            }
@@ -49820,7 +50723,10 @@
                   }
                  },
                  "decision": {
-                  "type": "string"
+                  "type": [
+                   "null",
+                   "string"
+                  ]
                  },
                  "id": {
                   "type": "string"
@@ -50348,7 +51254,10 @@
                   }
                  },
                  "decision": {
-                  "type": "string"
+                  "type": [
+                   "null",
+                   "string"
+                  ]
                  },
                  "id": {
                   "type": "string"
@@ -50574,6 +51483,24 @@
              "corrections": {
               "type": "object",
               "properties": {
+               "printed_name": {
+                "type": [
+                 "null",
+                 "string"
+                ]
+               },
+               "reference_range": {
+                "type": [
+                 "null",
+                 "string"
+                ]
+               },
+               "test_id": {
+                "type": [
+                 "null",
+                 "string"
+                ]
+               },
                "unit": {
                 "type": "string"
                },
@@ -51124,6 +52051,12 @@
              "status": {
               "type": "string"
              },
+             "unsure_fields": {
+              "type": "array",
+              "items": {
+               "type": "string"
+              }
+             },
              "warnings": {
               "type": "array",
               "items": {
@@ -51160,6 +52093,7 @@
              "scorable",
              "source_page",
              "status",
+             "unsure_fields",
              "warnings"
             ]
            }
@@ -51248,7 +52182,38 @@
             },
             "corrections": {
              "type": "object",
-             "properties": {}
+             "properties": {
+              "printed_name": {
+               "type": [
+                "null",
+                "string"
+               ]
+              },
+              "reference_range": {
+               "type": [
+                "null",
+                "string"
+               ]
+              },
+              "test_id": {
+               "type": [
+                "null",
+                "string"
+               ]
+              },
+              "unit": {
+               "type": [
+                "null",
+                "string"
+               ]
+              },
+              "value": {
+               "type": [
+                "null",
+                "string"
+               ]
+              }
+             }
             },
             "effective": {
              "type": "object",
@@ -51503,6 +52468,12 @@
             "status": {
              "type": "string"
             },
+            "unsure_fields": {
+             "type": "array",
+             "items": {
+              "type": "string"
+             }
+            },
             "warnings": {
              "type": "array",
              "items": {
@@ -51539,6 +52510,7 @@
             "scorable",
             "source_page",
             "status",
+            "unsure_fields",
             "warnings"
            ]
           },
@@ -52059,6 +53031,12 @@
             "corrections": {
              "type": "object",
              "properties": {
+              "printed_name": {
+               "type": [
+                "null",
+                "string"
+               ]
+              },
               "reference_range": {
                "type": [
                 "null",
@@ -52606,6 +53584,12 @@
             "status": {
              "type": "string"
             },
+            "unsure_fields": {
+             "type": "array",
+             "items": {
+              "type": "string"
+             }
+            },
             "warnings": {
              "type": "array",
              "items": {
@@ -52642,6 +53626,7 @@
             "scorable",
             "source_page",
             "status",
+            "unsure_fields",
             "warnings"
            ]
           },
@@ -54489,7 +55474,11 @@
               },
               "corrections": {
                "type": "object",
-               "properties": {}
+               "properties": {
+                "sample_date": {
+                 "type": "string"
+                }
+               }
               },
               "effective": {
                "type": "object",
@@ -54672,7 +55661,10 @@
                   }
                  },
                  "decision": {
-                  "type": "string"
+                  "type": [
+                   "null",
+                   "string"
+                  ]
                  },
                  "id": {
                   "type": "string"
@@ -54815,6 +55807,9 @@
            "items": {
             "type": "object",
             "properties": {
+             "comparable": {
+              "type": "integer"
+             },
              "results": {
               "type": "integer"
              },
@@ -54826,6 +55821,7 @@
              }
             },
             "required": [
+             "comparable",
              "results",
              "test_id",
              "test_name"
@@ -55723,6 +56719,70 @@
    }
   },
   "/api/v1/me/deletion-requests": {
+   "get": {
+    "operationId": "get_my_deletions",
+    "summary": "The person's own requests, newest first, so that a waiting one can be seen and cancelled on any device.",
+    "x-access": {
+     "signed_in": true
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "deletion_requests": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "completed_at": {
+              "type": [
+               "null",
+               "string"
+              ]
+             },
+             "id": {
+              "type": "string"
+             },
+             "requested_at": {
+              "type": "string"
+             },
+             "scheduled_for": {
+              "type": "string"
+             },
+             "scope": {
+              "type": "string"
+             },
+             "status": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "completed_at",
+             "id",
+             "requested_at",
+             "scheduled_for",
+             "scope",
+             "status"
+            ]
+           }
+          }
+         },
+         "required": [
+          "deletion_requests"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   },
    "post": {
     "operationId": "post_request_deletion",
     "summary": "Request deletion.",
@@ -56298,6 +57358,9 @@
                "record": {
                 "type": "object",
                 "properties": {
+                 "default_kept_observation_id": {
+                  "type": "string"
+                 },
                  "detector": {
                   "type": "string"
                  },
@@ -56574,6 +57637,9 @@
              "items": {
               "type": "object",
               "properties": {
+               "application": {
+                "type": "string"
+               },
                "capability_id": {
                 "type": "null"
                },
@@ -57416,7 +58482,21 @@
                 "type": "string"
                },
                "user_values": {
-                "type": "null"
+                "type": [
+                 "null",
+                 "object"
+                ],
+                "properties": {
+                 "verified_fields": {
+                  "type": "array",
+                  "items": {
+                   "type": "string"
+                  }
+                 }
+                },
+                "required": [
+                 "verified_fields"
+                ]
                },
                "warnings": {
                 "type": "array",
@@ -57854,11 +58934,27 @@
                    "from",
                    "to"
                   ]
+                 },
+                 "verified_fields": {
+                  "type": "object",
+                  "properties": {
+                   "from": {
+                    "type": "array",
+                    "items": {}
+                   },
+                   "to": {
+                    "type": "array",
+                    "items": {
+                     "type": "string"
+                    }
+                   }
+                  },
+                  "required": [
+                   "from",
+                   "to"
+                  ]
                  }
-                },
-                "required": [
-                 "sample_date"
-                ]
+                }
                },
                "created_at": {
                 "type": "string"
@@ -57870,7 +58966,10 @@
                 "type": "string"
                },
                "observation_id": {
-                "type": "null"
+                "type": [
+                 "null",
+                 "string"
+                ]
                },
                "reason": {
                 "type": "null"
@@ -58010,6 +59109,12 @@
                  "response": {
                   "type": "object",
                   "properties": {
+                   "answer_state": {
+                    "type": [
+                     "null",
+                     "string"
+                    ]
+                   },
                    "assistant": {
                     "type": "object",
                     "properties": {
@@ -58311,6 +59416,212 @@
     }
    }
   },
+  "/api/v1/me/home": {
+   "get": {
+    "operationId": "get_me_home",
+    "summary": "Me home.",
+    "x-access": {
+     "signed_in": true
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "care": {
+           "type": "object",
+           "properties": {
+            "body": {},
+            "status": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "body",
+            "status"
+           ]
+          },
+          "consents": {
+           "type": "object",
+           "properties": {
+            "body": {},
+            "status": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "body",
+            "status"
+           ]
+          },
+          "data_quality": {
+           "type": "object",
+           "properties": {
+            "body": {},
+            "status": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "body",
+            "status"
+           ]
+          },
+          "enrollments": {
+           "type": "object",
+           "properties": {
+            "body": {},
+            "status": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "body",
+            "status"
+           ]
+          },
+          "goals": {
+           "type": "object",
+           "properties": {
+            "body": {},
+            "status": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "body",
+            "status"
+           ]
+          },
+          "latest_report": {
+           "type": [
+            "null",
+            "object"
+           ],
+           "properties": {
+            "body": {},
+            "report_id": {
+             "type": "string"
+            },
+            "status": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "body",
+            "report_id",
+            "status"
+           ]
+          },
+          "program_readiness": {
+           "type": "object",
+           "properties": {
+            "body": {},
+            "status": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "body",
+            "status"
+           ]
+          },
+          "reports": {
+           "type": "object",
+           "properties": {
+            "body": {},
+            "status": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "body",
+            "status"
+           ]
+          },
+          "risk_readiness": {
+           "type": "object",
+           "properties": {
+            "body": {},
+            "status": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "body",
+            "status"
+           ]
+          },
+          "score_readiness": {
+           "type": "object",
+           "properties": {
+            "body": {},
+            "status": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "body",
+            "status"
+           ]
+          },
+          "vita": {
+           "type": "object",
+           "properties": {
+            "body": {},
+            "status": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "body",
+            "status"
+           ]
+          },
+          "vitals": {
+           "type": "object",
+           "properties": {
+            "body": {},
+            "status": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "body",
+            "status"
+           ]
+          }
+         },
+         "required": [
+          "care",
+          "consents",
+          "data_quality",
+          "enrollments",
+          "goals",
+          "latest_report",
+          "program_readiness",
+          "reports",
+          "risk_readiness",
+          "score_readiness",
+          "vita",
+          "vitals"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
   "/api/v1/me/profile": {
    "get": {
     "operationId": "get_get_profile",
@@ -58576,6 +59887,85 @@
     }
    }
   },
+  "/api/v1/me/trends": {
+   "get": {
+    "operationId": "get_me_trends",
+    "summary": "`tests`: further test ids beside those with confirmed results. `kinds`: readings (default: the two of Heart Health). `days`: as for /health/trends.",
+    "x-access": {
+     "signed_in": true
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "list": {
+           "type": "object",
+           "properties": {
+            "status": {
+             "type": "integer"
+            },
+            "body": {}
+           },
+           "required": [
+            "body",
+            "status"
+           ]
+          },
+          "labs": {
+           "type": "object",
+           "additionalProperties": {
+            "type": "object",
+            "properties": {
+             "status": {
+              "type": "integer"
+             },
+             "body": {}
+            },
+            "required": [
+             "body",
+             "status"
+            ]
+           }
+          },
+          "vitals": {
+           "type": "object",
+           "additionalProperties": {
+            "type": "object",
+            "properties": {
+             "status": {
+              "type": "integer"
+             },
+             "body": {}
+            },
+            "required": [
+             "body",
+             "status"
+            ]
+           }
+          }
+         },
+         "required": [
+          "labs",
+          "list",
+          "vitals"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
   "/api/v1/pilot/enrolment": {
    "post": {
     "operationId": "post_pilot_enrol",
@@ -58659,6 +60049,12 @@
         "schema": {
          "type": "object",
          "properties": {
+          "contact": {
+           "type": [
+            "null",
+            "string"
+           ]
+          },
           "eligibility": {
            "type": "null"
           },
@@ -58666,10 +60062,49 @@
            "type": "string"
           },
           "participation": {
-           "type": "null"
+           "type": [
+            "null",
+            "string"
+           ]
+          },
+          "record": {
+           "type": "object",
+           "properties": {
+            "consent_version": {
+             "type": "string"
+            },
+            "criteria_version": {
+             "type": "string"
+            },
+            "ended_at": {
+             "type": [
+              "null",
+              "string"
+             ]
+            },
+            "ended_by": {
+             "type": [
+              "null",
+              "string"
+             ]
+            },
+            "enrolled_at": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "consent_version",
+            "criteria_version",
+            "ended_at",
+            "ended_by",
+            "enrolled_at"
+           ]
           },
           "study_number": {
-           "type": "null"
+           "type": [
+            "null",
+            "string"
+           ]
           }
          },
          "required": [
@@ -63637,6 +65072,9 @@
           },
           "total": {
            "type": "integer"
+          },
+          "page_size": {
+           "type": "integer"
           }
          },
          "required": [
@@ -63804,6 +65242,12 @@
              "response": {
               "type": "object",
               "properties": {
+               "answer_state": {
+                "type": [
+                 "null",
+                 "string"
+                ]
+               },
                "assistant": {
                 "type": "object",
                 "properties": {
@@ -64596,6 +66040,12 @@
         "schema": {
          "type": "object",
          "properties": {
+          "answer_state": {
+           "type": [
+            "null",
+            "string"
+           ]
+          },
           "assistant": {
            "type": "object",
            "properties": {
@@ -65422,6 +66872,7 @@
           }
          },
          "required": [
+          "answer_state",
           "assistant",
           "blocks",
           "citations",

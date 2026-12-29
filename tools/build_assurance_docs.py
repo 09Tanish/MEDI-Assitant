@@ -85,7 +85,7 @@ def hazards_doc() -> str:
     d = _j("hazards.json")
     out = [HEAD.format(src="governance/hazards.json"), "# Hazard register (Phase 9B)\n\n", LEGEND, "\nEmergency figures: configuration, date and earlier uses are in "
            "[EMERGENCY_FIGURES.md](../evaluation/EMERGENCY_FIGURES.md) (AUD-08-002).\n", "\n",
-           f"Register version `{d['version']}`. {d['standard_basis']}\n\n**{d['acceptability_note']}**\n\n",
+           f"Register version `{d['version']}`. {d['standard_basis']}\n\n**{d['acceptability_note']}**\n\n{d['application_note']}\n\n",
            "## Verified facts\n\n* Every control and verification reference below resolves to a file or test in this "
            "repository (`tools/check_traceability.py`, run in CI).\n" + _hazard_facts(d["hazards"]) +
            "\n## Summary\n\n| ID | Hazard | Capability | Severity | Probability | Residual risk | "
@@ -96,7 +96,7 @@ def hazards_doc() -> str:
     out.append("\n## Detail\n")
     for h in d["hazards"]:
         out.append(f"\n### {h['id']} — {h['hazard']}\n\n* Hazardous situation: {h['hazardous_situation']}\n"
-                   f"* Harm: {h['harm']}\n* Causes: {h['causes']}\n* Capability: `{h['capability']}`\n"
+                   f"* Harm: {h['harm']}\n* Causes: {h['causes']}\n* Capability: `{h['capability']}`{''.join(f', `{x}`' for x in h.get('further_capabilities', []))}\n"
                    "* Existing controls:\n" + "".join(f"  * {c['control']} (`{c['ref']}`)\n"
                                                       for c in h["existing_controls"]) +
                    "* Verification: " + ", ".join(f"`{v}`" for v in h["verification"]) + "\n"

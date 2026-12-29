@@ -7,7 +7,7 @@ const { login } = require("./login"), axe = fs.readFileSync(require.resolve("axe
 const base = process.env.BASE || "http://127.0.0.1:5000", out = process.env.OUT;
 const [, email, password] = fs.readFileSync(process.env.ACCESS || "../../database/demo/ACCESS.txt", "utf8").match(/^(patient@\S+)\t(\S+)\t/m);
 const PAGES = ["/overview", "/labs", "/trends", "/heart", "/care-plan", "/health-profile", "/data-quality", "/vital-score", "/risks", "/programs",
-  "/body", "/knowledge", "/settings", "/vita", "/labs/no-such-page"];
+  "/body", "/knowledge", "/settings", "/my-data", "/vita", "/labs/no-such-page"];
 const failed = []; let count = 0;
 const check = (name, ok, why) => { count++; if (!ok) failed.push({ name, why }); };
 

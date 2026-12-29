@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-27. **Examined:** `f1cb468` ([#44](https://github.com/09Tanish/MEDI-Assitant/pull/44)). **Authorization:** [owner's requirement](../../governance/application_separation_authorization_2026-12-27.json), research and planning only.
 
-> **State on 2026-12-27: way A approved by the owner; SEP-1 (section 17), SEP-2 (section 18), SEP-3 (section 19) and SEP-4 (section 20) built; SEP-5 to SEP-7 not started.** Sections 1 to 16 describe the state before SEP-1.
+> **State on 2026-12-28: way A approved by the owner; SEP-1 (section 17), SEP-2 (section 18), SEP-3 (section 19), SEP-4 (section 20), SEP-5 (section 21) and SEP-6 (section 22) built. SEP-7 waits until the pull requests are reviewed and merged.** Sections 1 to 16 describe the state before SEP-1.
 
 > **A proposal. Nothing was moved, renamed or changed in either application** by the study itself. Written by the AI system that built the software; no second engineer has checked it. Both applications stay restricted research prototypes.
 
@@ -419,3 +419,42 @@ The list with a reason for each entry is [`governance/database_access.json`](../
 * A MediBot with a **database of its own** is still not offered: that would move chats and needs its own approved plan (section 7).
 
 **Way back:** give MediBot PreventVital's database address again only with the joint start (`START_APPLICATION=both`). `DROP OWNED BY medibot; DROP ROLE medibot;` removes the role; it owns no data. There is no migration to undo.
+
+## 21. SEP-5 as built, and F11
+
+**Every entry of the governance now names its application.** Nothing was approved, closed or removed.
+
+| Entry | State |
+|---|---|
+| Capabilities, gates | Each capability belongs to PreventVital, MediBot or both. Saved MediBot chats have gates of their own (`medibot_conversation_memory`); before, one release opened the saved chats of both |
+| Intended use | Two drafts: [PreventVital](../../governance/intended_use.json), [MediBot](../../governance/intended_use_medibot.json). A new version of one makes only the decisions of that application out of date, and of what both share |
+| Claims | Each names its application |
+| Hazards | All 83 stay open and say `not_assigned`. Dividing them is a safety officer's work |
+| Emergency stop | Can be set for PreventVital, MediBot or both. Without a choice it means both, as before; so does the server setting. Entries from before count for both |
+| Starting again | A second administrator, for each application on its own |
+| Restore | Only while both are stopped |
+
+* **Emergency help answers during every stop** and needs no gate, in both applications.
+* All gate decisions made before this step are out of date, so everything stays closed. No real decision existed.
+* **Way back:** migration 0025 can be undone. It refuses while only one application is stopped, because the old table could not say so.
+
+**F11, decided by the owner:** PreventVital and VITA no longer search, list, open or cite the 78 entries of MediBot. They stay complete in the database for MediBot and for their clinical review. An answer VITA saved with such a source is withheld in production. The tools that measure the shared search still include the entries, so that older results stay comparable; production ignores that switch.
+
+## 22. SEP-6 as built
+
+**Each application now has its own image, version, tag and release list. Neither is released, and nobody has authorized a release.**
+
+| | PreventVital | MediBot |
+|---|---|---|
+| Image | `docker build --target preventvital` | `docker build --target medibot` |
+| Pages of the other application | not in the image | not in the image |
+| Version today | `0.13.0-R1-rc.1` | the same number, from here on its own |
+| Tag, once a release is authorized | `preventvital-v…` | `medibot-v…` |
+| Release list | [release_eligibility.json](../../governance/release_eligibility.json): 8 open points | 8 open points |
+
+* **An image of one application refuses to start the other.** Without `--target` the image holds both, for development; it can never carry a release tag.
+* `python tools/release_check.py medibot --commit <sha>` says why an application may not be released. An authorization counts for one application, one version and one commit. The **test release** of one leaves the other locked (`tests/assurance/test_two_releases.py`).
+* **Tests by group:** `python tools/split_tests.py --group medibot` (4 files), `preventvital`, `shared`, `joint`.
+* **What a change runs:** everything, with one exception. A stacked request that changes nothing but MediBot's own files leaves out the tests that are PreventVital's alone. Every push, every request into `main` and every doubt runs everything. No required check was removed.
+
+**Still in both images:** the Python packages `preventvital/` and `chatbot/`, because the two share one database description and one emergency decision, and the 78 entries, from which that decision reads names of medicines. Their addresses are not served.

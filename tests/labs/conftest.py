@@ -37,6 +37,15 @@ def consented(client: Api, email: str | None = None) -> dict:
     return user
 
 
+def verify_unsure(client: Api, rid: str, exclude: list[str] | tuple = ()) -> None:
+    """What the check page asks of a person before saving: compare every unsure value with the report (UX-03)."""
+    base = f"/api/v1/labs/reports/{rid}/observations"
+    for o in client.get(base).get_json()["observations"]:
+        if o["unsure_fields"] and o["id"] not in exclude and o["status"] == "pending":
+            r = client.patch(f"{base}/{o['id']}", {"verified_fields": o["unsure_fields"]})
+            assert r.status_code == 200, r.get_json()
+
+
 @pytest.fixture()
 def lab_api(api):  # noqa: F811 - pytest fixture injection
     consented(api)

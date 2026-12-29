@@ -8,13 +8,9 @@
 .vite
 **/.DS_Store
 frontend/node_modules
-database/*.db
-database/*.lock
-database/lab_files
-database/knowledge_index
-database/.secret_key
-database/.medibot_secret_key
-database/.data_key
+# Local data, keys and the demonstration never go into an image: only the files of the repository.
+database/*
+!database/medical_knowledge.json
 .env
 .env.*
 *.pem
