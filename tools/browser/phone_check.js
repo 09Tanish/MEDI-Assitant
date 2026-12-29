@@ -24,7 +24,10 @@ const check = (name, ok, detail) => checks.push({ name, ok: !!ok, ...(ok ? {} : 
       const inText = (e) => e.tagName === "A" && getComputedStyle(e).display === "inline";
       const all = [...document.querySelectorAll("button, a[href], input, select, textarea, [role=tab]")].filter(seen).filter((e) => !inText(e) && !(e.type && ["checkbox", "radio", "hidden", "file"].includes(e.type)));
       return { wide: document.documentElement.scrollWidth,
-        small: all.filter((e) => { const q = e.getBoundingClientRect(); return q.width < 24 || q.height < 24; }).map((e) => `${name(e)} ${Math.round(e.getBoundingClientRect().width)}x${Math.round(e.getBoundingClientRect().height)}`),
+        small: all.filter((e) => { const q = e.getBoundingClientRect(); if (q.width >= 24 && q.height >= 24) return false;
+          e.scrollIntoView({ block: "center" });       // a small switch may have a larger area around it that reacts
+          const c = e.getBoundingClientRect(), x = c.x + c.width / 2, y = c.y + c.height / 2;
+          return ![[x - 11, y], [x + 11, y], [x, y - 11], [x, y + 11]].every(([a, d]) => { const h = document.elementFromPoint(a, d); return h && (h === e || e.contains(h)); }); }).map((e) => `${name(e)} ${Math.round(e.getBoundingClientRect().width)}x${Math.round(e.getBoundingClientRect().height)}`),
         zoom: [...document.querySelectorAll("input:not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea")].filter(seen).filter((e) => parseFloat(getComputedStyle(e).fontSize) < 16).map((e) => name(e) || e.id) };
     });
     check(`${path}: no sideways scrolling`, r.wide <= 361, r.wide);

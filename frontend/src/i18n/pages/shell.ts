@@ -11,4 +11,6 @@ export const shell = area("shell", {
   notExplain: "You do not have to explain it here.",
   call112: "Call 112",
   teleManas: "Tele-MANAS 14416",
+  offline: "No connection. Other pages open again when you are online.",
+  offlineHelp: "Phone calls may still work. Emergency: {call}. Mental health support: {manas}.",
 })

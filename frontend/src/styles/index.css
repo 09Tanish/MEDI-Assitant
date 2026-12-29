@@ -91,3 +91,8 @@
   .pv-nav-scroll { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
   .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
 }
+
+/* UX-09: a phone zooms into a field with smaller letters and does not zoom back. */
+@media (pointer: coarse) {
+  select, textarea, input:not([type="checkbox"], [type="radio"]) { font-size: max(1rem, 16px); }
+}
