@@ -4,6 +4,9 @@
 // a range band is drawn only when every plotted report printed the same limits in the unit of the chart (lib/rangeBand).
 // PO-01: the band of a one-sided range reaches to the edge of the chart; a limit that is itself outside is dashed.
 import { CartesianGrid, ReferenceArea, ReferenceLine, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis } from "recharts"
+import { useTexts } from "@/i18n/page"
+import { healthCharts } from "@/i18n/pages/healthCharts"
+import { healthStatus } from "@/i18n/pages/healthStatus"
 import type { RangeUsed, Trend } from "@/lib/health"
 import { rangeBand, sharedRange } from "@/lib/rangeBand"
 import { AccessibleChartTable } from "./AccessibleChartTable"
@@ -13,52 +16,53 @@ const pct = (v?: string | null) => (v ? ` (${fmtDelta(v)}%)` : "")
 const day = (d: string) => Date.parse(d + "T00:00:00Z")
 
 // The state comes from the server (range_comparison); these are only its words.
-const PLACE: Record<string, string> = { within_reference_range: "Within", below_reference_range: "Below",
-  above_reference_range: "Above", outside_reference_range: "Outside" }
-const NO_BAND = { none_printed: "The reports printed no range for this test, so no band is drawn.",
-  different: "Reports printed different ranges, so no band is drawn; each report's own range is in the table.",
-  other_unit: "Some reports printed their range in another unit than this chart, so no band is drawn; each report's own range is in the table.",
-  not_usable: "The printed range cannot be drawn, so there is no band; its text is in the table." }
-// Being inside a printed range is a comparison with one laboratory's numbers, never a statement about a person's health.
-const CAUTION = "A value inside a laboratory's printed range does not by itself mean good health."
+const PLACE = { within_reference_range: "within", below_reference_range: "below",
+  above_reference_range: "above", outside_reference_range: "outside" } as const
+const COUNT = { within: "countWithin", below: "countBelow", above: "countAbove", outside: "countOutside" } as const
+const placeOf = (state: string | null | undefined) => PLACE[(state ?? "") as keyof typeof PLACE]
 
-function edgeText(r: RangeUsed, unit: string): string {
-  const out = [r.low != null && !r.low_inclusive ? r.low : null, r.high != null && !r.high_inclusive ? r.high : null].filter(Boolean)
-  return out.length ? ` ${out.join(" and ")} ${unit} ${out.length > 1 ? "themselves are" : "itself is"} not inside it (dashed line).` : ""
+type T = (key: keyof typeof healthCharts.texts, values?: Record<string, string | number>) => string
+function edgeText(r: RangeUsed, unit: string, t: T): string {
+  const out = [r.low != null && !r.low_inclusive ? r.low : null, r.high != null && !r.high_inclusive ? r.high : null].filter((x): x is string => !!x)
+  return out.length > 1 ? ` ${t("edgeTwo", { low: out[0], high: out[1], unit })}` : out.length ? ` ${t("edgeOne", { limit: out[0], unit })}` : ""
 }
 
 export function HistoricalTrendChart({ trend, height = 240 }: { trend: Trend; height?: number }) {
+  const { t } = useTexts(healthCharts)
+  const { t: st } = useTexts(healthStatus)
   const pts = trend.points.filter((p) => p.plotted && p.sample_date && p.plot_value != null)
     .map((p) => ({ t: day(p.sample_date!), v: Number(p.plot_value), p }))
   const { range, why } = sharedRange(trend.points)
   const axis = rangeBand(pts.map((p) => p.v), range)
   const unit = trend.plot_unit ?? ""
   const compared = trend.points.some((p) => p.range_comparison !== undefined)
-  const placed = pts.map((x) => PLACE[x.p.range_comparison ?? ""]).filter(Boolean)
-  const places = ["Within", "Below", "Above", "Outside"].map((k) => [placed.filter((x) => x === k).length, k.toLowerCase()] as const).filter(([c]) => c)
-  const summary = pts.length === 0 ? `${trend.test_name}: ${trend.points.length ? `${trend.points.length} recorded, none can be put on one chart. ${excludedText(trend.points[trend.points.length - 1].excluded_reason)}.` : "no values recorded."}`
-    : `${trend.test_name}: ${pts.length} confirmed value${pts.length > 1 ? "s" : ""} in ${unit}, from ` +
-      `${fmtDate(pts[0].p.sample_date)} to ${fmtDate(pts[pts.length - 1].p.sample_date)}.` +
-      (trend.excluded_count ? ` ${trend.excluded_count} not plotted (see table).` : "") +
-      (places.length ? ` Compared with the range printed on each report: ${places.map(([c, k]) => `${c} ${k}`).join(", ")}.` : "") +
-      (range ? ` The shaded band is the range printed on these reports: ${rangeText(range)} ${unit}.${edgeText(range, unit)}` : "")
+  const placed = pts.map((x) => placeOf(x.p.range_comparison)).filter(Boolean)
+  const places = (["within", "below", "above", "outside"] as const).map((k) => [placed.filter((x) => x === k).length, k] as const).filter(([c]) => c)
+  const name = trend.test_name
+  const summary = pts.length === 0 ? trend.points.length ? t("noneOnChart", { name, count: trend.points.length,
+    reason: excludedText(trend.points[trend.points.length - 1].excluded_reason, st) }) : t("noValues", { name })
+    : t(pts.length > 1 ? "summaryMany" : "summaryOne", { name, count: pts.length, unit,
+      from: fmtDate(pts[0].p.sample_date), to: fmtDate(pts[pts.length - 1].p.sample_date) }) +
+      (trend.excluded_count ? ` ${t("summaryExcluded", { count: trend.excluded_count })}` : "") +
+      (places.length ? ` ${t("summaryPlaces", { places: places.map(([count, k]) => t(COUNT[k], { count })).join(", ") })}` : "") +
+      (range ? ` ${t("summaryBand", { range: rangeText(range, st), unit })}${edgeText(range, unit, t)}` : "")
   return (
-    <AccessibleChartTable caption={`${trend.test_name} history`} summary={summary}
-      note={pts.length === 0 ? null : [why ? NO_BAND[why] : null, placed.length ? CAUTION : null].filter(Boolean).join(" ") || null}
-      columns={["Sample date", "Value as reported", "Range printed on that report", ...(compared ? ["Compared with that range"] : []),
-        "Plotted", "Change from previous plotted value", "Note"]}
+    <AccessibleChartTable caption={t("historyCaption", { name })} summary={summary}
+      note={pts.length === 0 ? null : [why ? t(`noBand.${why}`) : null, placed.length ? t("caution") : null].filter(Boolean).join(" ") || null}
+      columns={[t("sampleDate"), t("colValue"), t("colRange"), ...(compared ? [t("colCompared")] : []),
+        t("colPlotted"), t("colChange"), t("note")]}
       rows={trend.points.map((p) => [fmtDate(p.sample_date), fmtValue(p.value_as_reported, p.comparator, p.unit_as_reported),
-        p.reported_range ?? "None printed", ...(compared ? [PLACE[p.range_comparison ?? ""] ?? "Not compared"] : []),
-        p.plotted ? `${p.plot_value} ${unit}` : "Not plotted",
+        p.reported_range ?? t("nonePrinted"), ...(compared ? [placeOf(p.range_comparison) ? t(placeOf(p.range_comparison)) : t("notCompared")] : []),
+        p.plotted ? `${p.plot_value} ${unit}` : t("notPlotted"),
         p.change_from_previous ? fmtDelta(p.change_from_previous.delta, p.change_from_previous.unit) + pct(p.change_from_previous.percent?.value) : "—",
-        p.excluded_reason ? excludedText(p.excluded_reason) : ""])}>
+        p.excluded_reason ? excludedText(p.excluded_reason, st) : ""])}>
       {pts.length > 0 ? (
         <div style={{ height }}>
           <ResponsiveContainer width="100%" height="100%">
             <ScatterChart margin={{ top: 10, right: 16, bottom: 4, left: 0 }}>
               <CartesianGrid stroke="var(--chart-grid)" strokeDasharray="3 3" />
               <XAxis dataKey="t" type="number" scale="time" domain={["dataMin - 1296000000", "dataMax + 1296000000"]}
-                tickFormatter={(t) => new Date(t).toLocaleDateString(undefined, { month: "short", year: "2-digit", timeZone: "UTC" })}
+                tickFormatter={(at) => new Date(at).toLocaleDateString(undefined, { month: "short", year: "2-digit", timeZone: "UTC" })}
                 tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} />
               <YAxis dataKey="v" type="number" domain={axis!.domain} ticks={axis!.ticks} interval={0} width={52}
                 tick={{ fontSize: 11, fill: "var(--muted-foreground)" }}
@@ -76,9 +80,9 @@ export function HistoricalTrendChart({ trend, height = 240 }: { trend: Trend; he
                   <div className="rounded-lg border bg-popover px-3 py-2 text-xs text-popover-foreground shadow">
                     <p className="font-semibold">{fmtDate(d.p.sample_date)}</p>
                     <p>{d.p.plot_value} {unit}</p>
-                    {d.p.change_from_previous && <p>Change: {fmtDelta(d.p.change_from_previous.delta, d.p.change_from_previous.unit)}{pct(d.p.change_from_previous.percent?.value)}</p>}
-                    <p className="text-muted-foreground">Printed range: {d.p.reported_range ?? "none"}
-                      {PLACE[d.p.range_comparison ?? ""] ? ` (${PLACE[d.p.range_comparison!].toLowerCase()})` : ""}</p>
+                    {d.p.change_from_previous && <p>{t("change", { change: fmtDelta(d.p.change_from_previous.delta, d.p.change_from_previous.unit) + pct(d.p.change_from_previous.percent?.value) })}</p>}
+                    <p className="text-muted-foreground">{t("tooltipRange", { range: d.p.reported_range ?? t("noRange") })}
+                      {placeOf(d.p.range_comparison) ? ` (${t(placeOf(d.p.range_comparison)).toLowerCase()})` : ""}</p>
                   </div>
                 )
               }} />

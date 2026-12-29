@@ -10,15 +10,18 @@ import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { api } from "@/lib/api"
 import type { User } from "@/lib/types"
+import { useTexts } from "@/i18n/page"
+import { dataQuality } from "@/i18n/pages/dataQuality"
 
 function Questions({ all }: { all: boolean }) {
+  const { t } = useTexts(dataQuality)
   const sq = useQuery({ queryKey: ["dq", "summary"], queryFn: () => api<Summary>("GET", "/data-quality/summary") })
   const lab = sq.data?.laboratory
   const gq = useQuery({ queryKey: ["dq", "review"], enabled: lab?.status === "ok",
     queryFn: () => api<{ groups: Group[] }>("GET", "/data-quality/review") })
   if (sq.isLoading || gq.isLoading) return <Skeleton className="h-40" />
-  if (sq.isError) return <ErrorState error={sq.error} what="Your data-quality summary" />
-  if (gq.isError) return <ErrorState error={gq.error} what="The review list" />
+  if (sq.isError) return <ErrorState error={sq.error} what={t("summaryWhat")} />
+  if (gq.isError) return <ErrorState error={gq.error} what={t("reviewWhat")} />
   const s = sq.data!
   const open = (gq.data?.groups ?? []).filter((g) => g.review_status !== "resolved")
   const { unconfirmed = 0, needing_correction = 0 } = s.laboratory
@@ -26,30 +29,31 @@ function Questions({ all }: { all: boolean }) {
   const link = "font-medium text-primary underline"
   return (
     <div className="flex flex-col gap-3">
-      {s.laboratory.status !== "ok" ? <Locked name="Checking of lab records" as="h2" reason="You have not given the permission it needs."
-        action={<a className={link} href="/my-data">See what you allow</a>} /> : <>
-        <h2 className="text-lg font-semibold">{open.length === 0 ? "No open question to answer here" : `${open.length} open question${open.length > 1 ? "s" : ""}`}</h2>
+      {s.laboratory.status !== "ok" ? <Locked name={t("checkingName")} as="h2" reason={t("noPermission")}
+        action={<a className={link} href="/my-data">{t("seeAllowed")}</a>} /> : <>
+        <h2 className="text-lg font-semibold">{open.length === 0 ? t("noQuestion") : t(open.length > 1 ? "openMany" : "openOne", { count: open.length })}</h2>
         {!all && open.length > 0 && <ReviewGroup g={open[0]} />}
       </>}
       {(unconfirmed > 0 || needing_correction > 0 || devices > 0) && <Panel className="text-sm"><ul className="flex flex-col gap-2">
-        {unconfirmed > 0 && <li>{unconfirmed} result{unconfirmed > 1 ? "s wait" : " waits"} for your confirmation. <a className={link} href="/labs">Open My Reports</a></li>}
-        {devices > 0 && <li>{devices} device reading{devices > 1 ? "s wait" : " waits"} for your confirmation. <a className={link} href="/health-profile">Open Health Profile</a></li>}
-        {needing_correction > 0 && <li>{needing_correction} confirmed result{needing_correction > 1 ? "s need" : " needs"} a check. You can correct {needing_correction > 1 ? "them" : "it"} under all records.</li>}
+        {unconfirmed > 0 && <li>{t(unconfirmed > 1 ? "waitsMany" : "waitsOne", { count: unconfirmed })} <a className={link} href="/labs">{t("openReports")}</a></li>}
+        {devices > 0 && <li>{t(devices > 1 ? "deviceMany" : "deviceOne", { count: devices })} <a className={link} href="/health-profile">{t("openProfile")}</a></li>}
+        {needing_correction > 0 && <li>{t(needing_correction > 1 ? "checkMany" : "checkOne", { count: needing_correction })}</li>}
       </ul></Panel>}
-      <p className="text-sm text-muted-foreground">This is not a health score. It describes your records, not your health.</p>
+      <p className="text-sm text-muted-foreground">{t("notScore")}</p>
     </div>
   )
 }
 
 export function DataQualityPage({ user }: { user: User }) {
+  const { t } = useTexts(dataQuality)
   const [all, setAll] = React.useState(false)
   return (
-    <AppShell current="data-quality" title="Data Quality" user={user}>
+    <AppShell current="data-quality" title={t("title")} user={user}>
       <Page wide>
-        <PageHeader title="Data Quality" description="Questions about your own records: possible duplicates, conflicting values and results that need a check." />
+        <PageHeader title={t("title")} description={t("intro")} />
         <Questions all={all} />
         <div><Button variant="outline" className="min-h-11 whitespace-normal" aria-expanded={all} onClick={() => setAll(!all)}>
-          {all ? "Hide all records and tables" : "Show all records and tables"}</Button></div>
+          {all ? t("hideAll") : t("showAll")}</Button></div>
         {all && <DataQualityDashboard />}
       </Page>
     </AppShell>

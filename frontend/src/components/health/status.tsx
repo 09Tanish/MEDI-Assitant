@@ -5,6 +5,8 @@
 import { AlertOctagon, ArrowDown, ArrowUp, CircleDot, CircleHelp, Info, type LucideIcon, Shuffle } from "lucide-react"
 import type { Bucket } from "@/lib/health"
 import { medical } from "@/i18n/en"
+import { pageText, type Values } from "@/i18n/page"
+import { healthStatus } from "@/i18n/pages/healthStatus"
 import { useI18n } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
@@ -72,45 +74,35 @@ export function ToneNote({ tone, title, children, className, role }: {
   )
 }
 
-export const EXCLUDED_REASON: Record<string, string> = {
-  censored_value: "Reported as a limit (for example \"<0.5\"), so it is not a single point",
-  unit_not_comparable: "Different unit; never mixed with the other values",
-  unit_unknown: "Unit not recognised",
-  missing_sample_date: "No sample date",
-  // Phase 20 data quality
-  unit_conversion_not_verified: "Different unit whose conversion has not been verified; never mixed with the other values",
-  duplicate_record: "Same result as another record; counted once",
-  conflicting_records: "Conflicts with another record for the same day; review it on the Data quality page",
-  excluded_by_user_review: "You chose another record for this day",
-  not_a_quantitative_value: "Not a number (for example \"Positive\")",
-}
+type Key = keyof typeof healthStatus.texts
+/** `t` of useTexts(healthStatus); without it the words are English. */
+export type StatusT = (key: Key, values?: Values) => string
+const english: StatusT = (key, values) => pageText(healthStatus, key, "en").text.replace(/\{(\w+)\}/g,
+  (m, k: string) => values && k in values ? String(values[k]) : m)
+const has = (key: string): key is Key => Object.hasOwn(healthStatus.texts, key)
 
-const METHOD_FIELD: Record<string, string> = { assay: "test method", specimen: "type of sample", fasting_status: "fasting status" }
 /** Plain words for any exclusion code the server sends. An unknown code is never shown to the reader as a code. */
-export function excludedText(code: string | null | undefined): string {
-  if (!code) return "Not comparable"
-  if (EXCLUDED_REASON[code]) return EXCLUDED_REASON[code]
+export function excludedText(code: string | null | undefined, t: StatusT = english): string {
+  if (!code) return t("notComparable")
+  const known = `excluded.${code}`
+  if (has(known)) return t(known)
   const [kind, field] = code.split(":")
-  const what = METHOD_FIELD[field] ?? "method"
-  if (kind === "method_not_recorded") return `The report does not say which ${what} was used, so it is not compared with other results`
-  if (kind === "method_differs") return `Different ${what} from the other results`
-  if (kind === "method_differs_no_majority") return `The reports used different ${what}s, so none are compared`
-  return "Not comparable"
+  const named = `field.${field}`
+  const what = t(has(named) ? named : "field.other")
+  if (kind === "method_not_recorded") return t("methodNotRecorded", { what })
+  if (kind === "method_differs") return t("methodDiffers", { what })
+  if (kind === "method_differs_no_majority") return t("methodNoMajority", { what })
+  return t("notComparable")
 }
 
-export const COMPARISON_REASON: Record<string, string> = {
-  reference_range_missing: "No range printed",
-  reference_range_context_specific: "Range depends on age, sex or other context",
-  reference_range_ambiguous: "Range could not be read reliably",
-  reference_range_unit_mismatch: "Range is in a different unit",
-  result_unit_missing: "Result has no unit",
-  censored_value_straddles_limit: "Result is a limit on both sides of the range",
-  qualitative_comparison_unsupported: "Word result not supported",
-  numeric_qualitative_mismatch: "Number and word cannot be compared",
+/** Why a result was not compared with the printed range, or undefined for a code without words. */
+export function comparisonReason(code: string | null | undefined, t: StatusT = english): string | undefined {
+  const key = `comparison.${code}`
+  return has(key) ? t(key) : undefined
 }
 
 export function fmtDate(iso: string | null | undefined, withTime = false): string {
-  if (!iso) return "Date not recorded"
+  if (!iso) return english("dateNotRecorded")
   // Sample dates are calendar dates (no time zone): format them without shifting the day.
   if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
     const [y, m, d] = iso.split("-").map(Number)
@@ -124,7 +116,7 @@ export function fmtDate(iso: string | null | undefined, withTime = false): strin
 }
 
 export function fmtValue(value: string | null | undefined, comparator?: string | null, unit?: string | null): string {
-  if (value == null || value === "") return "Not recorded"
+  if (value == null || value === "") return english("notRecorded")
   const cmp = comparator === "<=" ? "≤" : comparator === ">=" ? "≥" : comparator ?? ""
   return `${cmp}${value}${unit ? " " + unit : ""}`
 }
@@ -136,10 +128,10 @@ export function fmtDelta(delta: string, unit?: string | null): string {
 }
 
 export function rangeText(r: { low: string | null; high: string | null; low_inclusive: boolean
-  high_inclusive: boolean } | null | undefined): string {
-  if (!r) return "No usable range"
-  if (r.low != null && r.high != null) return `${r.low} to ${r.high}`
-  if (r.high != null) return `${r.high_inclusive ? "at most" : "below"} ${r.high}`
-  if (r.low != null) return `${r.low_inclusive ? "at least" : "above"} ${r.low}`
-  return "No usable range"
+  high_inclusive: boolean } | null | undefined, t: StatusT = english): string {
+  if (!r) return t("noUsableRange")
+  if (r.low != null && r.high != null) return t("rangeBoth", { low: r.low, high: r.high })
+  if (r.high != null) return t(r.high_inclusive ? "atMost" : "below", { value: r.high })
+  if (r.low != null) return t(r.low_inclusive ? "atLeast" : "above", { value: r.low })
+  return t("noUsableRange")
 }
