@@ -18,10 +18,13 @@ import { api } from "@/lib/api"
 import type { Trend, VitalTrend } from "@/lib/health"
 import { MedicalText, useI18n, type Key } from "@/lib/i18n"
 import type { User } from "@/lib/types"
+import { useTexts } from "@/i18n/page"
+import { heart } from "@/i18n/pages/heart"
+import { inEnglish } from "@/i18n/pages/english"
 
-const FATS = [["cholesterol_total", "Total cholesterol"], ["ldl_cholesterol", "LDL cholesterol"], ["hdl_cholesterol", "HDL cholesterol"],
-  ["triglycerides", "Triglycerides"]] as const
-const SUGAR = [["glucose_fasting", "Fasting glucose"], ["hba1c", "HbA1c"]] as const
+const FATS = [["cholesterol_total", "cholesterolTotal"], ["ldl_cholesterol", "ldl"], ["hdl_cholesterol", "hdl"],
+  ["triglycerides", "triglycerides"]] as const
+const SUGAR = [["glucose_fasting", "glucoseFasting"], ["hba1c", "hba1c"]] as const
 const LABS = [...FATS, ...SUGAR]
 const VITALS = [["blood_pressure", "heart.bp"], ["heart_rate", "heart.hr"]] as const
 
@@ -40,6 +43,7 @@ export function latestResult(points: Trend["points"]): { values: string[]; date:
 
 function Recorded() {
   const { t } = useI18n()
+  const { t: word } = useTexts(heart)
   const consents = useConsents()
   const has = (k: string) => !!consents.data?.status[k]?.granted
   const mayVitals = has("health_data_storage") && has("health_tracking"), mayLabs = has("health_data_storage") && has("lab_report_processing")
@@ -64,7 +68,7 @@ function Recorded() {
           return latest.every(Boolean) ? <><span className="font-semibold">{latest.map((l) => l!.value).join("/")} {series[0]!.unit}</span>
             {", "}{fmtDate(latest[0]!.at)}</> : missing("heart.none.reading")
         })))}
-        {LABS.map(([, name], i) => row(name, state(mayLabs, labs[i], (d) => {
+        {LABS.map(([, name], i) => row(word(name), state(mayLabs, labs[i], (d) => {
           const r = latestResult(d.points)
           if (!r) return missing("heart.none.result")
           return <>{r.values.length > 1 ? <MedicalText k="heart.none.several" vars={{ values: r.values.join("; ") }} />
@@ -91,11 +95,13 @@ function Vital({ kind, name }: { kind: string; name: Key }) {
   )
 }
 
-function Lab({ id, name }: { id: string; name: string }) {
+function Lab({ id, name: key }: { id: string; name: Word }) {
+  const { t } = useTexts(heart)
+  const name = t(key)
   const q = useQuery(labQuery(id))
   return (
     <Panel className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold">{name}</h3><AskVitaActions name={name} compact /></div>
+      <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold">{name}</h3><AskVitaActions name={inEnglish(heart)(key)} compact /></div>
       {q.isLoading ? <Skeleton className="h-48" /> : q.isError ? <ErrorState error={q.error} what={name} />
         : !q.data!.points.length ? <p className="text-sm text-muted-foreground"><MedicalText k="heart.none.result" />.</p>
         : <HistoricalTrendChart trend={q.data!} height={190} />}
@@ -103,11 +109,14 @@ function Lab({ id, name }: { id: string; name: string }) {
   )
 }
 
-function Labs({ tests }: { tests: readonly (readonly [string, string])[] }) {
+type Word = keyof typeof heart.texts
+
+function Labs({ tests }: { tests: readonly (readonly [string, Word])[] }) {
+  const { t } = useTexts(heart)
   return (
     <div className="flex flex-col gap-3 pt-2">
       <p className="text-muted-foreground"><MedicalText k="heart.labs.note" /></p>
-      <ConsentGate need={["health_data_storage", "lab_report_processing"]} what="your laboratory results">
+      <ConsentGate need={["health_data_storage", "lab_report_processing"]} what={t("yourResults")}>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{tests.map(([id, name]) => <Lab key={id} id={id} name={name} />)}</div>
       </ConsentGate>
     </div>
@@ -117,38 +126,40 @@ function Labs({ tests }: { tests: readonly (readonly [string, string])[] }) {
 export interface Le8 { name: string; notice: string; recorded: number; metric_count: number; indian_applicability: string; blocked_by: string[]
   metrics: { metric: string; label: string; status: string; inputs: { key: string; label: string; status: string; date: string | null
     reasons: string[]; explanation?: string }[] }[] }
-const LE8: Record<string, { text: string; icon: typeof CircleCheck }> = {
-  recorded: { text: "Recorded", icon: CircleCheck }, partly_recorded: { text: "Partly recorded", icon: CircleDashed },
-  missing: { text: "Not recorded", icon: CircleDashed }, not_collected: { text: "Not collected by PreventVital", icon: CircleSlash } }
-const INPUT: Record<string, string> = { available: "recorded", missing: "not recorded", not_usable: "recorded, but cannot be used",
-  no_consent: "permission not given", not_collected: "not collected" }
+const LE8: Record<string, { text: Word; icon: typeof CircleCheck }> = {
+  recorded: { text: "recorded", icon: CircleCheck }, partly_recorded: { text: "partlyRecorded", icon: CircleDashed },
+  missing: { text: "missing", icon: CircleDashed }, not_collected: { text: "notCollected", icon: CircleSlash } }
+const INPUT: Record<string, Word> = { available: "inputAvailable", missing: "inputMissing", not_usable: "inputNotUsable",
+  no_consent: "inputNoConsent", not_collected: "inputNotCollected" }
 
 export function Le8Readiness({ d }: { d: Le8 }) {
+  const { t } = useTexts(heart)
   return (
     <Panel className="flex flex-col gap-4">
-      <h3 className="font-semibold">Life's Essential 8: what is recorded</h3>
-      <p className="text-sm text-muted-foreground">A published way to look at eight areas of heart health.</p>
-      <ToneNote tone="missing" title="No score is available">{d.notice}</ToneNote>
+      <h3 className="font-semibold">{t("le8Title")}</h3>
+      <p className="text-sm text-muted-foreground">{t("le8About")}</p>
+      <ToneNote tone="missing" title={t("noScoreTitle")}>{d.notice}</ToneNote>
       <ul className="grid gap-3 sm:grid-cols-2">{d.metrics.map((m) => {
         const s = LE8[m.status] ?? LE8.missing
         return (
           <li key={m.metric} className="rounded-xl border p-3 text-sm">
             <div className="flex items-start justify-between gap-2"><span className="font-medium">{m.label}</span>
-              <span className="inline-flex items-center gap-1 text-xs text-muted-foreground"><s.icon className="size-4" aria-hidden="true" />{s.text}</span></div>
-            <ul className="mt-1 text-sm text-muted-foreground">{m.inputs.map((i) => <li key={i.key}>{i.label}: {i.explanation ?? INPUT[i.status] ?? i.status}
+              <span className="inline-flex items-center gap-1 text-xs text-muted-foreground"><s.icon className="size-4" aria-hidden="true" />{t(s.text)}</span></div>
+            <ul className="mt-1 text-sm text-muted-foreground">{m.inputs.map((i) => <li key={i.key}>{i.label}: {i.explanation ?? (INPUT[i.status] ? t(INPUT[i.status]) : i.status)}
               {i.date && i.status === "available" ? `, ${fmtDate(i.date)}` : ""}</li>)}</ul>
           </li>)
       })}</ul>
-      <div className="text-sm"><h3 className="font-semibold">Why there is no score</h3><ul className="mt-1 list-disc pl-5">
+      <div className="text-sm"><h3 className="font-semibold">{t("whyNoScore")}</h3><ul className="mt-1 list-disc pl-5">
         {d.blocked_by.map((b) => <li key={b}>{b}</li>)}</ul>
-        <p className="mt-2 text-muted-foreground">For people in India: {d.indian_applicability}</p></div>
+        <p className="mt-2 text-muted-foreground">{t("forIndia", { text: d.indian_applicability })}</p></div>
     </Panel>
   )
 }
 
 function Le8Section() {
+  const { t } = useTexts(heart)
   const q = useQuery({ queryKey: ["le8-readiness"], queryFn: () => api<Le8>("GET", "/experience/le8-readiness") })
-  return q.isLoading ? <Skeleton className="h-64" /> : q.isError ? <ErrorState error={q.error} what="The list of inputs" /> : <Le8Readiness d={q.data!} />
+  return q.isLoading ? <Skeleton className="h-64" /> : q.isError ? <ErrorState error={q.error} what={t("inputsError")} /> : <Le8Readiness d={q.data!} />
 }
 
 function Fold({ label, children }: { label: string; children: React.ReactNode }) {
@@ -157,6 +168,7 @@ function Fold({ label, children }: { label: string; children: React.ReactNode })
 
 export function HeartPage({ user }: { user: User }) {
   const { t } = useI18n()
+  const { t: word } = useTexts(heart)
   const link = "inline-flex min-h-11 items-center gap-1.5 text-primary underline"
   return (
     <AppShell current="heart" title={t("heart.title")} user={user}>
@@ -167,7 +179,7 @@ export function HeartPage({ user }: { user: User }) {
           <a className="font-bold underline" href="tel:112">112</a> <MedicalText k="heart.warning.after" /></ToneNote>
         <Section title={t("heart.recorded")} id="recorded" description={<MedicalText k="heart.recorded.note" />}><Recorded /></Section>
         <Section title={t("heart.charts")} id="readings">
-          <ConsentGate need={["health_data_storage", "health_tracking"]} what="your readings">
+          <ConsentGate need={["health_data_storage", "health_tracking"]} what={word("yourReadings")}>
             <div className="grid gap-4 xl:grid-cols-2">{VITALS.map(([kind, name]) => <Vital key={kind} kind={kind} name={name} />)}</div>
           </ConsentGate>
         </Section>

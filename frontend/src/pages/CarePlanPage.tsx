@@ -17,6 +17,8 @@ import { Textarea } from "@/components/ui/textarea"
 import { api } from "@/lib/api"
 import { useI18n, type Key } from "@/lib/i18n"
 import type { User } from "@/lib/types"
+import { useTexts } from "@/i18n/page"
+import { care } from "@/i18n/pages/care"
 
 export interface CareItem { id: string; kind: "appointment" | "reminder" | "question"; status: "planned" | "done" | "cancelled"; due_at: string | null
   title: string; place: string | null; notes: string | null; past_due: boolean }
@@ -125,6 +127,7 @@ export function CareList({ items, onStatus, onDelete, onEdit, busy, empty }: { i
 
 function Notebook() {
   const { t } = useI18n()
+  const { t: word, rich } = useTexts(care)
   const qc = useQueryClient()
   const q = useQuery({ queryKey: ["care"], queryFn: () => api<{ items: CareItem[]; note: string }>("GET", "/experience/care") })
   const asked = new URLSearchParams(window.location.search).get("add") === "question"                    // link from VITA
@@ -159,15 +162,15 @@ function Notebook() {
   const others = planned.filter((i) => i.kind !== "question" && i !== next)
   return (
     <div className="flex flex-col gap-6">
-      {emergency && <ToneNote tone="critical" role="alert" title={emergency.title ?? "This may be an emergency"}>{emergency.message ?? "Get help now."} Call{" "}
-        <a className="font-bold underline" href="tel:112">112</a>.</ToneNote>}
+      {emergency && <ToneNote tone="critical" role="alert" title={emergency.title ?? word("emergencyTitle")}>{emergency.message ?? word("getHelp")}{" "}
+        {rich("call", { number: <a className="font-bold underline" href="tel:112">112</a> })}</ToneNote>}
       <p className="text-sm text-muted-foreground">{q.data?.note}</p>
       <div ref={status_} role="status" tabIndex={-1} className={said ? "flex flex-wrap items-center gap-3 rounded-xl border bg-card p-3 text-sm" : "sr-only"}>
         {said && <><span>{said.text}</span>{said.undo && <Button variant="outline" className="min-h-11" disabled={run.isPending}
           onClick={() => status(said.undo!, "planned")}>{t("care.undo")}</Button>}</>}
       </div>
       {run.isError && <p role="alert" className="text-sm text-status-critical">{(run.error as Error).message}</p>}
-      {q.isLoading ? <Skeleton className="h-40" /> : q.isError ? <ErrorState error={q.error} what="Your entries" /> : <>
+      {q.isLoading ? <Skeleton className="h-40" /> : q.isError ? <ErrorState error={q.error} what={word("entriesError")} /> : <>
         <Section title={t("care.next")} id="next"><CareList items={next ? [next] : []} {...list} empty={t("care.noNext")} /></Section>
         <Section title={t("care.questions")} id="questions"><CareList items={questions} {...list} empty={t("care.noQuestions")} /></Section>
       </>}
@@ -192,14 +195,15 @@ function Notebook() {
 
 export function CarePlanPage({ user }: { user: User }) {
   const { t } = useI18n()
+  const { t: word } = useTexts(care)
   return (
     <AppShell current="care-plan" title={t("care.title")} user={user}>
       <Page>
         <PageHeader title={t("care.title")} description={t("care.page")} />
-        <ConsentGate need={["health_data_storage", "care_planning"]} what="your care plan"><Notebook /></ConsentGate>
+        <ConsentGate need={["health_data_storage", "care_planning"]} what={word("yourPlan")}><Notebook /></ConsentGate>
         <Section title={t("care.more")} id="more"><div className="grid gap-4 sm:grid-cols-2">
-          <HealthCategoryCard title="Goals you set" icon={Target} href="/health-profile" detail="Set a goal and compare your readings with it." />
-          <HealthCategoryCard title="Preventive programs" icon={ListChecks} href="/programs" detail="Programs appear only after a clinician approves them." />
+          <HealthCategoryCard title={word("goalsTitle")} icon={Target} href="/health-profile" detail={word("goalsDetail")} />
+          <HealthCategoryCard title={word("programsTitle")} icon={ListChecks} href="/programs" detail={word("programsDetail")} />
         </div></Section>
       </Page>
     </AppShell>
