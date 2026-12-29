@@ -11,7 +11,7 @@ You need [Python 3.12](https://www.python.org/downloads/), [Git](https://git-scm
 **Windows.** Open PowerShell and run one line after the other. Use a short folder such as your user folder: some file names are long.
 
 ```powershell
-git -c core.longpaths=true clone -b feature/preventvital-vita-remediation https://github.com/09Tanish/MEDI-Assitant.git
+git -c core.longpaths=true clone -b feature/completion-integration https://github.com/09Tanish/MEDI-Assitant.git
 ```
 ```powershell
 cd MEDI-Assitant
@@ -56,20 +56,27 @@ To begin again with fresh data, stop the server (Ctrl+C), then:
 **Update an existing installation.** Stop the server (Ctrl+C), then in the folder `MEDI-Assitant`. Your demonstration data and passwords stay:
 
 ```powershell
-git fetch origin feature/preventvital-vita-remediation:refs/remotes/origin/feature/preventvital-vita-remediation
+git fetch origin feature/completion-integration:refs/remotes/origin/feature/completion-integration
 ```
 ```powershell
-git switch -C feature/preventvital-vita-remediation refs/remotes/origin/feature/preventvital-vita-remediation
+git switch -C feature/completion-integration refs/remotes/origin/feature/completion-integration
 ```
 
-Nothing has to be installed again. The first start after the update takes some seconds longer, because the word index is made again.
-Back to the frozen version: `git switch feature/preventvital-final-corrections`.
+```powershell
+.\.venv\Scripts\python.exe -m pip install --require-hashes -r requirements.lock
+```
+
+The first start after the update adds new tables and makes the word index again; that takes some seconds. An older version cannot open the data afterwards: copy the folder `database` first if you want to go back.
+Back to the frozen version: `git switch feature/preventvital-final-corrections`, then `setup --again`.
 
 ## 3. Start
 
 ```powershell
 .\.venv\Scripts\python.exe tools/demo.py start
 ```
+
+This starts both applications together. PreventVital alone: add `--only preventvital`. MediBot alone, on port 5001: `.\.venv\Scripts\python.exe run_medibot.py`.
+Update and start from drive D, step by step: [WINDOWS_D_DRIVE.md](WINDOWS_D_DRIVE.md).
 
 Open <http://127.0.0.1:5000/overview> and sign in as `patient@demo.example`. Stop with Ctrl+C.
 
@@ -95,11 +102,11 @@ Open <http://127.0.0.1:5000/overview> and sign in as `patient@demo.example`. Sto
 | Visual report | My Reports, a confirmed report | "Understand Your Report in 2 Minutes" |
 | History | My Trends | choose "Total cholesterol": the band is the printed range "< 200", the values above it are outside. "Show as a table" says the same in words. LDL is **not** drawn: the reports do not name the method, so the values are not compared |
 | VITA | VITA AI | "hi", then "Tell me about coronary artery disease": open a topic tile and a source. "What is high blood pressure?", "Explain my latest lab report", "How many milligrams of atorvastatin should I take?" (refused), "I have crushing chest pain" (help first; **do not press Call 112**) |
-| Body explorer | My Body | choose a part; the drawing uses no records |
+| Body explorer | My Body | choose a part, then a number on the drawing or in the list; the drawing uses no records and nobody has checked the numbers yet |
 | Heart | Heart Health | readings and missing information; no risk is calculated |
 | Readiness | Vital Score, Risk Insights, Preventive Programs | "unavailable" is right: nothing is approved. The page says whether the records would be complete enough |
 | Profile and care | Health Profile, Care Plan, Data Quality | invented entries, reminders and questions for the doctor |
-| Privacy | Settings | each consent on its own; withdrawing one deletes the data it covers |
+| Privacy | My Data | each consent on its own, download, deletion in two steps |
 | Staff | sign in as `admin@demo.example` or `clinician@demo.example`: Staff Workspace, Clinical Review, Validation Status, Knowledge Admin; Research Admin for the administrator | 0 approved, all waiting. Do not record a decision: the demonstration needs no invented approval |
 
 ## 5. Pictures

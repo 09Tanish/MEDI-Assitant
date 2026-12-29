@@ -8,7 +8,8 @@ detail and stay the reference.
 
 | Want to | Read |
 |---|---|
-| start it | [DEMONSTRATION.md](DEMONSTRATION.md) |
+| start it | [DEMONSTRATION.md](DEMONSTRATION.md); on drive D of a Windows computer: [WINDOWS_D_DRIVE.md](WINDOWS_D_DRIVE.md) |
+| see what was built last and what only people can do | [COMPLETION_REPORT.md](quality/COMPLETION_REPORT.md) |
 | present it | [DEMO_SCRIPT.md](DEMO_SCRIPT.md) |
 | judge it | [final evaluation](audit/FINAL_POST_OPTIMIZATION_EVALUATION.md), then the [corrections made after it](audit/FINAL_CORRECTIONS.md) |
 | review or merge it | [REVIEW_AND_MERGE_GUIDE.md](quality/REVIEW_AND_MERGE_GUIDE.md) |
@@ -20,9 +21,9 @@ The [governance correction](quality/CLINICAL_GOVERNANCE_CORRECTION.md) (#39) mak
 [Phase 16 papers](quality/PHASE16_REGULATORY_READINESS.md) prepare questions for regulatory, legal and quality professionals; nothing is approved.
 [Phase 17](quality/PHASE17_DEPLOYMENT_READINESS.md) prepares the installation on a server; **nothing is deployed**. A restored database stays closed until the
 [recovery runbook](operations/DISASTER_RECOVERY_RUNBOOK.md) is finished. The [final lifecycle assessment](quality/FINAL_LIFECYCLE_ASSESSMENT.md) says
-what is finished, what is only prepared and what comes first. The [PreventVital 2.0 plan](product/PREVENTVITAL_2_MASTER_PLAN.md) proposes the next
-version; nothing of it is built. **PreventVital and MediBot are two applications** that still run as one program; the
-[separation study](architecture/PREVENTVITAL_MEDIBOT_SEPARATION.md) says who owns what and how to part them. Steps 1 to 4 are built: each starts alone (`run_preventvital.py`, `run_medibot.py`) or both together (`app.py`), neither names, links or shows pages of the other, and both take the emergency decision from one
+what is finished, what is only prepared and what comes first. The [PreventVital 2.0 plan](product/PREVENTVITAL_2_MASTER_PLAN.md) describes the next
+version; its engineering part is built and nothing of it is approved ([completion report](quality/COMPLETION_REPORT.md)). **PreventVital and MediBot are two applications**; the
+[separation study](architecture/PREVENTVITAL_MEDIBOT_SEPARATION.md) says who owns what and how to part them. Steps 1 to 6 are built, step 7 (folders) waits for the merge: each starts alone (`run_preventvital.py`, `run_medibot.py`) or both together (`app.py`), neither names, links or shows pages of the other, and both take the emergency decision from one
 [shared part](architecture/MEDICAL_SAFETY_INTERFACE.md) that knows neither. This page describes the
 frozen baseline, whose commit does not move.
 
@@ -34,7 +35,7 @@ Detail: [intended use](clinical/INTENDED_USE.md), [roadmap](architecture/MASTER_
 
 ## 2. Architecture
 
-One program still serves two applications: PreventVital (React pages and API) and MediBot (its own chat page, [docs](medibot/README.md)). Everything is processed on the server; no cloud AI is used.
+Two applications, PreventVital (React pages and API) and MediBot (its own chat page, [docs](medibot/README.md)), start alone or together. Everything is processed on the server; no cloud AI is used.
 
 ```
 Browser: React pages (patient, staff) and MediBot

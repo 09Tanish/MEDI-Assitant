@@ -3534,6 +3534,56 @@
    ],
    "status": "implemented_technically_verified",
    "status_note": "No pilot is running and none can be started for real people. The study texts had no ethics review."
+  },
+  {
+   "id": "REQ-235",
+   "source_section": "UX-06",
+   "requirement": "Every answer of VITA carries exactly one visible state (answered, own record, not known, refused, emergency, locked); emergency outranks all others; the state changes no decision; a question from a link is not cut, is not sent by itself and is treated like a typed one; records switched off stay off.",
+   "implementation": [
+    "preventvital/vita/states.py",
+    "preventvital/vita/service.py",
+    "frontend/src/pages/VitaPage.tsx",
+    "frontend/src/components/vita/AnswerState.tsx",
+    "frontend/src/components/ExternalSource.tsx"
+   ],
+   "verification": [
+    "tests/vita",
+    "tools/browser/ux06_check.js"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "The words of the states had no clinical review."
+  },
+  {
+   "id": "REQ-236",
+   "source_section": "UX-09",
+   "requirement": "On a small phone every patient page keeps 112 and 14416, needs no sideways scrolling and has controls of at least 24 px; without a connection the open page stays, with both numbers, and says why.",
+   "implementation": [
+    "frontend/src/components/OfflineNotice.tsx",
+    "frontend/src/main.tsx",
+    "frontend/src/styles/index.css"
+   ],
+   "verification": [
+    "frontend/src/test/offline.test.tsx",
+    "tools/browser/phone_check.js"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "Imitated phone and network. No real phone and no person has tried it."
+  },
+  {
+   "id": "REQ-237",
+   "source_section": "UX-11",
+   "requirement": "No sentence that a person reads is fixed in a page; a medical, privacy or consent text appears in another language only after approval; every page has one first-level heading and skips no level.",
+   "implementation": [
+    "frontend/src/i18n/page.tsx",
+    "frontend/src/i18n/pages/translations.ts"
+   ],
+   "verification": [
+    "frontend/src/test/fixedText.test.ts",
+    "frontend/src/test/pageTexts.test.tsx",
+    "frontend/src/test/headings.test.tsx"
+   ],
+   "status": "implemented_technically_verified",
+   "status_note": "There are no translations of page texts yet; they need translators and clinicians. Texts from the server are English."
   }
  ]
 }
