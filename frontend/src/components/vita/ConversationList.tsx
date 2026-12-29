@@ -11,6 +11,8 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import type { Conversation } from "@/lib/types"
 import { cn } from "@/lib/utils"
+import { useTexts } from "@/i18n/page"
+import { vitaChat } from "@/i18n/pages/vita"
 
 export function ConversationList({ items, activeId, memory, retentionDays, onSelect, onNew, onRename, onDelete,
   onDeleteAll, loading }: {
@@ -18,26 +20,26 @@ export function ConversationList({ items, activeId, memory, retentionDays, onSel
   onSelect: (id: string) => void; onNew: () => void; onRename: (id: string, title: string) => void
   onDelete: (id: string) => void; onDeleteAll: () => void
 }) {
+  const { t, rich } = useTexts(vitaChat)
   const [renaming, setRenaming] = React.useState<Conversation | null>(null)
   const [title, setTitle] = React.useState("")
   const [confirm, setConfirm] = React.useState<{ id: string | null } | null>(null)
   return (
     <div className="flex h-full min-h-0 flex-col">
       <div className="p-3">
-        <Button className="min-h-11 w-full justify-start gap-2" onClick={onNew}><Plus aria-hidden="true" />New chat</Button>
+        <Button className="min-h-11 w-full justify-start gap-2" onClick={onNew}><Plus aria-hidden="true" />{t("newChat")}</Button>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3">
-        <h2 className="px-1 pb-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">History</h2>
+        <h2 className="px-1 pb-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">{t("history")}</h2>
         {!memory ? (
           <p className="rounded-lg bg-muted p-3 text-sm text-muted-foreground">
-            Conversations are not saved. To keep them, turn on <a className="font-medium text-primary underline"
-              href="/settings">“Save my VITA conversations”</a> in Settings.</p>
+            {rich("memoryOff", { setting: <a className="font-medium text-primary underline" href="/settings">{t("memorySetting")}</a> })}</p>
         ) : loading ? (
-          <p className="px-1 text-xs text-muted-foreground">Loading…</p>
+          <p className="px-1 text-xs text-muted-foreground">{t("loading")}</p>
         ) : items.length === 0 ? (
-          <p className="px-1 text-xs text-muted-foreground">No saved conversations yet.</p>
+          <p className="px-1 text-xs text-muted-foreground">{t("noneYet")}</p>
         ) : (
-          <ul className="flex flex-col gap-1" aria-label="Saved conversations">
+          <ul className="flex flex-col gap-1" aria-label={t("savedConversations")}>
             {items.map((c) => (
               <li key={c.id} className={cn("group flex items-center rounded-lg", c.id === activeId && "bg-accent")}>
                 <button type="button" onClick={() => onSelect(c.id)} aria-current={c.id === activeId ? "true" : undefined}
@@ -47,14 +49,14 @@ export function ConversationList({ items, activeId, memory, retentionDays, onSel
                 </button>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon" className="size-11 shrink-0" aria-label={`Options for ${c.title}`}>
+                    <Button variant="ghost" size="icon" className="size-11 shrink-0" aria-label={t("options", { title: c.title })}>
                       <MoreHorizontal aria-hidden="true" /></Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
                     <DropdownMenuItem onSelect={() => { setTitle(c.title); setRenaming(c) }}>
-                      <Pencil aria-hidden="true" />Rename</DropdownMenuItem>
+                      <Pencil aria-hidden="true" />{t("rename")}</DropdownMenuItem>
                     <DropdownMenuItem variant="destructive" onSelect={() => setConfirm({ id: c.id })}>
-                      <Trash2 aria-hidden="true" />Delete</DropdownMenuItem>
+                      <Trash2 aria-hidden="true" />{t("delete")}</DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               </li>
@@ -64,26 +66,26 @@ export function ConversationList({ items, activeId, memory, retentionDays, onSel
       </div>
       {memory && (
         <div className="border-t p-3 text-sm text-muted-foreground">
-          <p>Saved conversations are encrypted and deleted {retentionDays} days after their last message.</p>
+          <p>{t("retention", { days: retentionDays })}</p>
           {items.length > 0 && <Button variant="ghost" size="sm" className="mt-1 min-h-9 px-1 text-muted-foreground"
-            onClick={() => setConfirm({ id: null })}><Trash2 aria-hidden="true" />Delete all conversations</Button>}
+            onClick={() => setConfirm({ id: null })}><Trash2 aria-hidden="true" />{t("deleteAll")}</Button>}
         </div>
       )}
 
       <Dialog open={!!renaming} onOpenChange={(o) => !o && setRenaming(null)}>
         <DialogContent>
-          <DialogHeader><DialogTitle>Rename conversation</DialogTitle>
-            <DialogDescription>The title is stored encrypted with the conversation.</DialogDescription></DialogHeader>
+          <DialogHeader><DialogTitle>{t("renameTitle")}</DialogTitle>
+            <DialogDescription>{t("titleStored")}</DialogDescription></DialogHeader>
           <form onSubmit={(e) => {
             e.preventDefault()
             if (renaming && title.trim()) onRename(renaming.id, title.trim())
             setRenaming(null)
           }}>
-            <Label htmlFor="conv-title">Title</Label>
+            <Label htmlFor="conv-title">{t("titleLabel")}</Label>
             <Input id="conv-title" className="mt-1" value={title} maxLength={80} onChange={(e) => setTitle(e.target.value)} />
             <DialogFooter className="mt-4">
-              <DialogClose asChild><Button type="button" variant="outline">Cancel</Button></DialogClose>
-              <Button type="submit">Save</Button>
+              <DialogClose asChild><Button type="button" variant="outline">{t("cancel")}</Button></DialogClose>
+              <Button type="submit">{t("save")}</Button>
             </DialogFooter>
           </form>
         </DialogContent>
@@ -92,17 +94,16 @@ export function ConversationList({ items, activeId, memory, retentionDays, onSel
       <Dialog open={!!confirm} onOpenChange={(o) => !o && setConfirm(null)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>{confirm?.id ? "Delete this conversation?" : "Delete all conversations?"}</DialogTitle>
-            <DialogDescription>This permanently removes {confirm?.id ? "it" : "every saved conversation"} from
-              PreventVital. It cannot be undone.</DialogDescription>
+            <DialogTitle>{confirm?.id ? t("deleteOneTitle") : t("deleteAllTitle")}</DialogTitle>
+            <DialogDescription>{confirm?.id ? t("deleteOneText") : t("deleteAllText")}</DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <DialogClose asChild><Button variant="outline">Cancel</Button></DialogClose>
+            <DialogClose asChild><Button variant="outline">{t("cancel")}</Button></DialogClose>
             <Button variant="destructive" onClick={() => {
               if (confirm?.id) onDelete(confirm.id)
               else onDeleteAll()
               setConfirm(null)
-            }}>Delete</Button>
+            }}>{t("delete")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

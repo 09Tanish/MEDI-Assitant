@@ -7,10 +7,12 @@ import { Skeleton } from "@/components/ui/skeleton"
 import type { ContextPanel as Ctx, VitaTool } from "@/lib/types"
 import { cn } from "@/lib/utils"
 import { ToolAccessList } from "./RecordsUsed"
+import { useTexts } from "@/i18n/page"
+import { vitaChat } from "@/i18n/pages/vita"
 
-const VERIFY: Record<string, string> = {
-  not_verified: "not verified", user_reported_not_a_confirmed_diagnosis: "reported by you",
-  copied_from_report_confirmed_by_user: "confirmed by you", clinician_recorded: "clinician recorded",
+const VERIFY: Record<string, keyof typeof vitaChat.texts> = {
+  not_verified: "verifyNot", user_reported_not_a_confirmed_diagnosis: "verifyReported",
+  copied_from_report_confirmed_by_user: "verifyConfirmed", clinician_recorded: "verifyClinician",
 }
 const VITAL_KINDS = 6         // the measurements the server looks for (vita/context.py PANEL_KINDS)
 const EMPTY = new Set(["missing", "no_consent"])
@@ -38,16 +40,17 @@ function More({ icon: Icon, title, children }: { icon: typeof Lock; title: strin
 }
 
 export function ContextPanel({ data, loading, tools }: { data?: Ctx; loading: boolean; tools?: VitaTool[] }) {
+  const { t } = useTexts(vitaChat)
   const id = React.useId()
   const [open, setOpen] = React.useState<string | null>(null)
   if (loading) return <div className="flex flex-col gap-2 p-4">{[1, 2, 3].map((k) => <Skeleton key={k} className="h-16" />)}</div>
-  if (!data) return <p className="p-4 text-sm text-muted-foreground">Context is unavailable.</p>
+  if (!data) return <p className="p-4 text-sm text-muted-foreground">{t("contextUnavailable")}</p>
   if (data.status !== "ok")
     return (
       <div className="p-4 text-sm">
         <p className="rounded-lg bg-muted p-3">{data.message}</p>
         <a href="/settings" className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-primary underline">
-          Review privacy settings</a>
+          {t("reviewPrivacy")}</a>
       </div>
     )
   const vitals = data.vitals ?? [], reports = data.lab_reports ?? [], history = data.history ?? [], lifestyle = data.lifestyle ?? []
@@ -56,17 +59,17 @@ export function ContextPanel({ data, loading, tools }: { data?: Ctx; loading: bo
   const latest = (dates: (string | null | undefined)[]) => dates.filter(Boolean).map((x) => x!.slice(0, 10)).sort().at(-1)
   const lastVital = latest(vitals.map((v) => v.date)), lastReport = latest(reports.map((r) => r.sample_date))
   const groups = [
-    { id: "vitals", icon: Activity, title: "Vital signs", done: vitals.length, of: VITAL_KINDS, note: lastVital && `latest ${lastVital}`,
-      detail: vitals.map((v, k) => <Row key={k} label={v.label} value={`${v.date?.slice(0, 10) ?? "no date"} · ${VERIFY[v.verification_status]
-        ?? v.verification_status}`} />), none: "No confirmed readings." },
-    { id: "labs", icon: FileText, title: "Lab reports", done: reports.length, of: 0, note: lastReport && `latest ${lastReport}`,
-      detail: reports.map((r) => <Row key={r.report_id} label={r.sample_date ?? "Date not printed"} value={`${r.confirmed_results} results`} />),
-      none: "No confirmed lab report." },
-    { id: "history", icon: ClipboardList, title: "History", done: filled(history), of: history.length, note: "reported by you",
-      detail: history.map((h) => <Row key={h.id} label={h.label} value={h.state_text} />), none: "Nothing recorded." },
-    { id: "lifestyle", icon: Dumbbell, title: "Lifestyle", done: filled(lifestyle), of: lifestyle.length, note: "reported by you",
+    { id: "vitals", icon: Activity, title: t("vitalSigns"), done: vitals.length, of: VITAL_KINDS, note: lastVital && t("latest", { date: lastVital }),
+      detail: vitals.map((v, k) => <Row key={k} label={v.label} value={`${v.date?.slice(0, 10) ?? t("noDate")} · ${VERIFY[v.verification_status]
+        ? t(VERIFY[v.verification_status]) : v.verification_status}`} />), none: t("noReadings") },
+    { id: "labs", icon: FileText, title: t("labReports"), done: reports.length, of: 0, note: lastReport && t("latest", { date: lastReport }),
+      detail: reports.map((r) => <Row key={r.report_id} label={r.sample_date ?? t("dateNotPrinted")} value={t("resultCount", { count: r.confirmed_results })} />),
+      none: t("noReport") },
+    { id: "history", icon: ClipboardList, title: t("historyGroup"), done: filled(history), of: history.length, note: t("verifyReported"),
+      detail: history.map((h) => <Row key={h.id} label={h.label} value={h.state_text} />), none: t("nothingRecorded") },
+    { id: "lifestyle", icon: Dumbbell, title: t("lifestyle"), done: filled(lifestyle), of: lifestyle.length, note: t("verifyReported"),
       detail: lifestyle.map((h) => <Row key={h.id} label={h.label} value={h.value ? String(h.value).replace(/_/g, " ") : h.state_text} />),
-      none: "Nothing recorded." },
+      none: t("nothingRecorded") },
   ]
   const shown = groups.find((g) => g.id === open)
   return (
@@ -80,29 +83,29 @@ export function ContextPanel({ data, loading, tools }: { data?: Ctx; loading: bo
               <span className="flex items-center justify-between"><g.icon className="size-5 text-primary" aria-hidden="true" />
                 <ChevronDown className={cn("size-4 transition-transform", g.id === open && "rotate-180")} aria-hidden="true" /></span>
               <span className="font-semibold">{g.title}</span>
-              <span className="text-xs text-muted-foreground">{g.of ? `${g.done} of ${g.of} recorded` : `${g.done} confirmed`}</span>
+              <span className="text-xs text-muted-foreground">{g.of ? t("countRecorded", { done: g.done, total: g.of }) : t("countConfirmed", { done: g.done })}</span>
               {g.of > 0 && <Marks done={g.done} of={g.of} />}
               {g.note && g.done > 0 && <span className="text-xs text-muted-foreground">{g.note}</span>}
             </button>
           </li>))}
       </ul>
-      <div id={`${id}-detail`} role="region" aria-live="polite" aria-label={shown ? shown.title : "Details"}
+      <div id={`${id}-detail`} role="region" aria-live="polite" aria-label={shown ? shown.title : t("details")}
         className={cn(shown && "rounded-xl border bg-card p-3")}>
         {shown && (shown.detail.length ? <ul className="flex flex-col gap-2">{shown.detail}</ul>
           : <p className="text-xs text-muted-foreground">{shown.none}</p>)}
       </div>
-      <More icon={ListPlus} title={missing.length ? `${missing.length} not recorded` : "Nothing listed as missing"}>
+      <More icon={ListPlus} title={missing.length ? t("notRecorded", { count: missing.length }) : t("nothingMissing")}>
         {missing.length > 0 && <ul className="flex flex-wrap gap-1.5">{missing.map((m, k) => <li key={k}><Badge variant="outline">
-          {m.label}{m.state === "no_consent" ? " (no consent)" : ""}</Badge></li>)}</ul>}
+          {m.state === "no_consent" ? t("noConsent", { label: m.label }) : m.label}</Badge></li>)}</ul>}
         <a href="/health-profile" className="mt-2 inline-flex min-h-9 items-center text-xs font-medium text-primary underline">
-          Update your health profile</a>
+          {t("updateProfile")}</a>
       </More>
-      <More icon={Lock} title="Privacy and access">
+      <More icon={Lock} title={t("privacyAccess")}>
         <ul className="mb-3 flex flex-col gap-1.5 text-sm text-muted-foreground">
           {data.notes?.map((n, k) => <li key={k} className="flex gap-1.5"><ShieldCheck className="size-3.5 shrink-0
             text-primary" aria-hidden="true" />{n}</li>)}
         </ul>
-        {tools?.length ? <><h4 className="mb-1.5 text-xs font-semibold">What VITA can access</h4><ToolAccessList tools={tools} /></> : null}
+        {tools?.length ? <><h4 className="mb-1.5 text-xs font-semibold">{t("canAccess")}</h4><ToolAccessList tools={tools} /></> : null}
       </More>
     </div>
   )

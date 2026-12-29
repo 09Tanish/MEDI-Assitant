@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
+import { useTexts } from "@/i18n/page"
+import { vitaChat } from "@/i18n/pages/vita"
 
 export const MAX_CHARS = 1000
 
@@ -12,12 +14,13 @@ export function Composer({ onSend, busy, personal, setPersonal, personalAvailabl
   personalAvailable: boolean; offReason?: string | null; initialText?: string
 }) {
   // A contextual "Ask VITA" link (Phase 12) only PRE-FILLS the question; the person reads it and presses Send.
+  const { t } = useTexts(vitaChat)
   const [text, setText] = React.useState(initialText ?? "")
   const ref = React.useRef<HTMLTextAreaElement>(null)
   const send = () => {
-    const t = text.trim()
-    if (!t || busy || t.length > MAX_CHARS) return
-    onSend(t)
+    const q = text.trim()
+    if (!q || busy || q.length > MAX_CHARS) return
+    onSend(q)
     setText("")
     ref.current?.focus()
   }
@@ -27,9 +30,9 @@ export function Composer({ onSend, busy, personal, setPersonal, personalAvailabl
       e.preventDefault()
       send()
     }}>
-      <Label htmlFor="vita-input" className="sr-only">Message VITA</Label>
+      <Label htmlFor="vita-input" className="sr-only">{t("messageLabel")}</Label>
       <Textarea id="vita-input" ref={ref} value={text} onChange={(e) => setText(e.target.value)} rows={2}
-        placeholder="Ask about a health topic or your own records…" aria-describedby="vita-input-help"
+        placeholder={t("placeholder")} aria-describedby="vita-input-help"
         aria-invalid={over || undefined}
         className="max-h-48 min-h-12 resize-none border-0 bg-transparent text-base shadow-none focus-visible:ring-0
           dark:bg-transparent"
@@ -45,17 +48,15 @@ export function Composer({ onSend, busy, personal, setPersonal, personalAvailabl
           text-xs text-muted-foreground has-[:disabled]:cursor-not-allowed">
           <Switch id="vita-personal" checked={personal && personalAvailable} disabled={!personalAvailable}
             onCheckedChange={setPersonal} aria-describedby="vita-personal-help" />
-          <span>Use my records{!personalAvailable && (offReason?.startsWith("release_gate:")
-            ? " (not available yet)" : " (off: consent needed)")}</span>
-          <span id="vita-personal-help" className="sr-only">When on, VITA may read only the records your question needs.
-            When off, it does not read your records.</span>
+          <span>{t(personalAvailable ? "useRecords" : offReason?.startsWith("release_gate:") ? "useRecordsNotYet" : "useRecordsNoConsent")}</span>
+          <span id="vita-personal-help" className="sr-only">{t("useRecordsHelp")}</span>
         </label>
         <div className="ml-auto flex items-center gap-2">
           <span id="vita-input-help" className={over ? "text-xs font-medium text-destructive dark:text-emergency-strong"
             : "sr-only text-xs text-muted-foreground sm:not-sr-only"} aria-live="polite">
-            {over ? `${text.length}/${MAX_CHARS} — too long` : "Enter to send · Shift+Enter for a new line"}</span>
+            {over ? t("tooLong", { count: text.length, max: MAX_CHARS }) : t("enterToSend")}</span>
           <Button type="submit" size="icon" className="size-11 rounded-full" disabled={busy || !text.trim() || over}
-            aria-label={busy ? "VITA is answering" : "Send message"}>
+            aria-label={busy ? t("answering") : t("sendMessage")}>
             {busy ? <Loader2 className="animate-spin" aria-hidden="true" /> : <ArrowUp aria-hidden="true" />}
           </Button>
         </div>
