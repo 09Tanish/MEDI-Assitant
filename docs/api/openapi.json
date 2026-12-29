@@ -6279,6 +6279,12 @@
                "count": {
                 "type": "integer"
                },
+               "decision": {
+                "type": "string"
+               },
+               "error_code": {
+                "type": "string"
+               },
                "fields": {
                 "type": "array",
                 "items": {
@@ -29920,10 +29926,43 @@
           "by_server_setting": {
            "type": "boolean"
           },
+          "history": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "action": {
+              "type": "string"
+             },
+             "actor_email": {
+              "type": [
+               "null",
+               "string"
+              ]
+             },
+             "application": {
+              "type": "string"
+             },
+             "at": {
+              "type": "string"
+             },
+             "reason": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "action",
+             "actor_email",
+             "application",
+             "at",
+             "reason"
+            ]
+           }
+          },
           "last": {
            "type": [
-            "object",
-            "null"
+            "null",
+            "object"
            ],
            "properties": {
             "action": {
@@ -29950,42 +29989,6 @@
             "reason"
            ]
           },
-          "suspended": {
-           "type": "boolean"
-          },
-          "history": {
-           "type": "array",
-           "items": {
-            "type": "object",
-            "properties": {
-             "action": {
-              "type": "string"
-             },
-             "actor_email": {
-              "type": [
-               "string",
-               "null"
-              ]
-             },
-             "application": {
-              "type": "string"
-             },
-             "at": {
-              "type": "string"
-             },
-             "reason": {
-              "type": "string"
-             }
-            },
-            "required": [
-             "action",
-             "actor_email",
-             "application",
-             "at",
-             "reason"
-            ]
-           }
-          },
           "names": {
            "type": "object",
            "properties": {
@@ -30000,6 +30003,9 @@
             "medibot",
             "preventvital"
            ]
+          },
+          "suspended": {
+           "type": "boolean"
           }
          },
          "required": [
@@ -30077,10 +30083,43 @@
           "by_server_setting": {
            "type": "boolean"
           },
+          "history": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "action": {
+              "type": "string"
+             },
+             "actor_email": {
+              "type": [
+               "null",
+               "string"
+              ]
+             },
+             "application": {
+              "type": "string"
+             },
+             "at": {
+              "type": "string"
+             },
+             "reason": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "action",
+             "actor_email",
+             "application",
+             "at",
+             "reason"
+            ]
+           }
+          },
           "last": {
            "type": [
-            "object",
-            "null"
+            "null",
+            "object"
            ],
            "properties": {
             "action": {
@@ -30107,42 +30146,6 @@
             "reason"
            ]
           },
-          "suspended": {
-           "type": "boolean"
-          },
-          "history": {
-           "type": "array",
-           "items": {
-            "type": "object",
-            "properties": {
-             "action": {
-              "type": "string"
-             },
-             "actor_email": {
-              "type": [
-               "string",
-               "null"
-              ]
-             },
-             "application": {
-              "type": "string"
-             },
-             "at": {
-              "type": "string"
-             },
-             "reason": {
-              "type": "string"
-             }
-            },
-            "required": [
-             "action",
-             "actor_email",
-             "application",
-             "at",
-             "reason"
-            ]
-           }
-          },
           "names": {
            "type": "object",
            "properties": {
@@ -30157,6 +30160,9 @@
             "medibot",
             "preventvital"
            ]
+          },
+          "suspended": {
+           "type": "boolean"
           }
          },
          "required": [
@@ -32853,6 +32859,12 @@
              "all_passed": {
               "type": "boolean"
              },
+             "application": {
+              "type": [
+               "null",
+               "string"
+              ]
+             },
              "capability": {
               "type": "string"
              },
@@ -32892,12 +32904,6 @@
              },
              "name": {
               "type": "string"
-             },
-             "application": {
-              "type": [
-               "string",
-               "null"
-              ]
              }
             },
             "required": [
@@ -36521,8 +36527,8 @@
          "properties": {
           "anatomy": {
            "type": [
-            "object",
-            "null"
+            "null",
+            "object"
            ],
            "properties": {
             "drawing": {
@@ -36547,8 +36553,8 @@
                },
                "sentence": {
                 "type": [
-                 "object",
-                 "null"
+                 "null",
+                 "object"
                 ],
                 "properties": {
                  "quote": {
@@ -36565,8 +36571,8 @@
                    },
                    "license": {
                     "type": [
-                     "string",
-                     "null"
+                     "null",
+                     "string"
                     ]
                    },
                    "organization": {
@@ -36574,8 +36580,8 @@
                    },
                    "publication_date": {
                     "type": [
-                     "string",
-                     "null"
+                     "null",
+                     "string"
                     ]
                    },
                    "review_status": {
@@ -36583,8 +36589,8 @@
                    },
                    "section": {
                     "type": [
-                     "string",
-                     "null"
+                     "null",
+                     "string"
                     ]
                    },
                    "title": {
@@ -36592,8 +36598,8 @@
                    },
                    "url": {
                     "type": [
-                     "string",
-                     "null"
+                     "null",
+                     "string"
                     ]
                    }
                   },
@@ -48219,6 +48225,9 @@
           "page": {
            "type": "integer"
           },
+          "page_size": {
+           "type": "integer"
+          },
           "per_page": {
            "type": "integer"
           },
@@ -48265,8 +48274,8 @@
              },
              "same_file": {
               "type": [
-               "object",
-               "null"
+               "null",
+               "object"
               ],
               "properties": {
                "copies": {
@@ -48312,9 +48321,6 @@
           },
           "total": {
            "type": "integer"
-          },
-          "page_size": {
-           "type": "integer"
           }
          },
          "required": [
@@ -48328,6 +48334,9 @@
       "$ref": "#/components/responses/Error"
      },
      "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "400": {
       "$ref": "#/components/responses/Error"
      }
     }
@@ -48626,8 +48635,8 @@
             },
             "same_file": {
              "type": [
-              "object",
-              "null"
+              "null",
+              "object"
              ],
              "properties": {
               "copies": {
@@ -55465,7 +55474,11 @@
               },
               "corrections": {
                "type": "object",
-               "properties": {}
+               "properties": {
+                "sample_date": {
+                 "type": "string"
+                }
+               }
               },
               "effective": {
                "type": "object",
@@ -57653,7 +57666,6 @@
                }
               },
               "required": [
-               "application",
                "capability_id",
                "category",
                "created_at",
@@ -58470,7 +58482,21 @@
                 "type": "string"
                },
                "user_values": {
-                "type": "null"
+                "type": [
+                 "null",
+                 "object"
+                ],
+                "properties": {
+                 "verified_fields": {
+                  "type": "array",
+                  "items": {
+                   "type": "string"
+                  }
+                 }
+                },
+                "required": [
+                 "verified_fields"
+                ]
                },
                "warnings": {
                 "type": "array",
@@ -58908,11 +58934,27 @@
                    "from",
                    "to"
                   ]
+                 },
+                 "verified_fields": {
+                  "type": "object",
+                  "properties": {
+                   "from": {
+                    "type": "array",
+                    "items": {}
+                   },
+                   "to": {
+                    "type": "array",
+                    "items": {
+                     "type": "string"
+                    }
+                   }
+                  },
+                  "required": [
+                   "from",
+                   "to"
+                  ]
                  }
-                },
-                "required": [
-                 "sample_date"
-                ]
+                }
                },
                "created_at": {
                 "type": "string"
@@ -58924,7 +58966,10 @@
                 "type": "string"
                },
                "observation_id": {
-                "type": "null"
+                "type": [
+                 "null",
+                 "string"
+                ]
                },
                "reason": {
                 "type": "null"
@@ -59386,65 +59431,26 @@
         "schema": {
          "type": "object",
          "properties": {
-          "consents": {
-           "type": "object",
-           "properties": {
-            "status": {
-             "type": "integer"
-            },
-            "body": {}
-           },
-           "required": [
-            "body",
-            "status"
-           ]
-          },
-          "reports": {
-           "type": "object",
-           "properties": {
-            "status": {
-             "type": "integer"
-            },
-            "body": {}
-           },
-           "required": [
-            "body",
-            "status"
-           ]
-          },
-          "goals": {
-           "type": "object",
-           "properties": {
-            "status": {
-             "type": "integer"
-            },
-            "body": {}
-           },
-           "required": [
-            "body",
-            "status"
-           ]
-          },
-          "enrollments": {
-           "type": "object",
-           "properties": {
-            "status": {
-             "type": "integer"
-            },
-            "body": {}
-           },
-           "required": [
-            "body",
-            "status"
-           ]
-          },
           "care": {
            "type": "object",
            "properties": {
+            "body": {},
             "status": {
              "type": "integer"
-            },
-            "body": {}
+            }
+           },
+           "required": [
+            "body",
+            "status"
+           ]
+          },
+          "consents": {
+           "type": "object",
+           "properties": {
+            "body": {},
+            "status": {
+             "type": "integer"
+            }
            },
            "required": [
             "body",
@@ -59454,36 +59460,82 @@
           "data_quality": {
            "type": "object",
            "properties": {
+            "body": {},
             "status": {
              "type": "integer"
-            },
-            "body": {}
+            }
            },
            "required": [
             "body",
             "status"
            ]
           },
-          "vita": {
+          "enrollments": {
            "type": "object",
            "properties": {
+            "body": {},
             "status": {
              "type": "integer"
-            },
-            "body": {}
+            }
            },
            "required": [
             "body",
             "status"
            ]
           },
-          "score_readiness": {
+          "goals": {
            "type": "object",
            "properties": {
+            "body": {},
             "status": {
              "type": "integer"
+            }
+           },
+           "required": [
+            "body",
+            "status"
+           ]
+          },
+          "latest_report": {
+           "type": [
+            "null",
+            "object"
+           ],
+           "properties": {
+            "body": {},
+            "report_id": {
+             "type": "string"
             },
-            "body": {}
+            "status": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "body",
+            "report_id",
+            "status"
+           ]
+          },
+          "program_readiness": {
+           "type": "object",
+           "properties": {
+            "body": {},
+            "status": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "body",
+            "status"
+           ]
+          },
+          "reports": {
+           "type": "object",
+           "properties": {
+            "body": {},
+            "status": {
+             "type": "integer"
+            }
            },
            "required": [
             "body",
@@ -59493,23 +59545,36 @@
           "risk_readiness": {
            "type": "object",
            "properties": {
+            "body": {},
             "status": {
              "type": "integer"
-            },
-            "body": {}
+            }
            },
            "required": [
             "body",
             "status"
            ]
           },
-          "program_readiness": {
+          "score_readiness": {
            "type": "object",
            "properties": {
+            "body": {},
             "status": {
              "type": "integer"
-            },
-            "body": {}
+            }
+           },
+           "required": [
+            "body",
+            "status"
+           ]
+          },
+          "vita": {
+           "type": "object",
+           "properties": {
+            "body": {},
+            "status": {
+             "type": "integer"
+            }
            },
            "required": [
             "body",
@@ -59519,33 +59584,13 @@
           "vitals": {
            "type": "object",
            "properties": {
+            "body": {},
             "status": {
              "type": "integer"
-            },
-            "body": {}
+            }
            },
            "required": [
             "body",
-            "status"
-           ]
-          },
-          "latest_report": {
-           "type": [
-            "object",
-            "null"
-           ],
-           "properties": {
-            "report_id": {
-             "type": "string"
-            },
-            "status": {
-             "type": "integer"
-            },
-            "body": {}
-           },
-           "required": [
-            "body",
-            "report_id",
             "status"
            ]
           }
@@ -59569,6 +59614,9 @@
       }
      },
      "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "400": {
       "$ref": "#/components/responses/Error"
      }
     }
@@ -59911,6 +59959,9 @@
      },
      "401": {
       "$ref": "#/components/responses/Error"
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
      }
     }
    }
@@ -60000,8 +60051,8 @@
          "properties": {
           "contact": {
            "type": [
-            "string",
-            "null"
+            "null",
+            "string"
            ]
           },
           "eligibility": {
@@ -60012,8 +60063,8 @@
           },
           "participation": {
            "type": [
-            "string",
-            "null"
+            "null",
+            "string"
            ]
           },
           "record": {
@@ -60027,14 +60078,14 @@
             },
             "ended_at": {
              "type": [
-              "string",
-              "null"
+              "null",
+              "string"
              ]
             },
             "ended_by": {
              "type": [
-              "string",
-              "null"
+              "null",
+              "string"
              ]
             },
             "enrolled_at": {
@@ -60051,8 +60102,8 @@
           },
           "study_number": {
            "type": [
-            "string",
-            "null"
+            "null",
+            "string"
            ]
           }
          },

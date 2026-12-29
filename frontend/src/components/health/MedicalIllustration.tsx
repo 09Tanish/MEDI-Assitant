@@ -5,6 +5,8 @@
 import * as React from "react"
 import registry from "@/illustrations/registry.json"
 import { cn } from "@/lib/utils"
+import { useTexts } from "@/i18n/page"
+import { illustration } from "@/i18n/pages/body"
 
 export interface IllustrationAsset {
   id: string; title: string; kind: "anatomical" | "procedural" | "decorative" | "icon"; path: string; alt: string
@@ -38,6 +40,7 @@ export function illustrationShown(id: string): boolean {
 // `overlay` (UX-05) is placed over the whole image, so that positions in percent of the drawing stay right at any width.
 export function MedicalIllustration({ id, size = "md", className, caption, overlay, onError }: { id: string; size?: "sm" | "md" | "lg"
   className?: string; caption?: string; overlay?: React.ReactNode; onError?: () => void }) {
+  const { t } = useTexts(illustration)
   const a = BY_ID.get(id)
   if (!a) return null
   const decorative = a.kind === "decorative" || a.kind === "icon"
@@ -56,11 +59,11 @@ export function MedicalIllustration({ id, size = "md", className, caption, overl
       <figcaption className="text-sm text-muted-foreground">
         {caption && <span className="block text-foreground">{caption}</span>}
         {!reviewed && <span className="mr-1 inline-flex rounded-full border border-status-missing/30 bg-status-missing-soft
-          px-1.5 font-semibold text-status-missing">Illustration only: not clinically reviewed</span>}
+          px-1.5 font-semibold text-status-missing">{t("notReviewed")}</span>}
         <span>{a.creator}. </span>
         <a className="underline" href={a.license_url} target="_blank" rel="noopener noreferrer">{a.license}</a>
-        {" · "}<a className="underline" href={a.source_page} target="_blank" rel="noopener noreferrer">Source</a>
-        {a.modified && <span title={a.modifications}> · Adapted for this app</span>}
+        {" · "}<a className="underline" href={a.source_page} target="_blank" rel="noopener noreferrer">{t("source")}</a>
+        {a.modified && <span title={a.modifications}> · {t("adapted")}</span>}
       </figcaption>
     </figure>
   )

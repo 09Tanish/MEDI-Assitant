@@ -1162,6 +1162,8 @@ export interface Answers {
       actor_user_id: null | string
       details: null | {
         count?: number
+        decision?: string
+        error_code?: string
         fields?: Array<string>
         notice_version?: string
         purpose?: string
@@ -6142,25 +6144,25 @@ export interface Answers {
       preventvital: boolean
     }
     by_server_setting: boolean
-    last: {
+    history: Array<{
+      action: string
+      actor_email: null | string
+      application: string
+      at: string
+      reason: string
+    }>
+    last: null | {
       action: string
       actor_user_id: string
       application: string
       at: string
       reason: string
-    } | null
-    suspended: boolean
-    history: Array<{
-      action: string
-      actor_email: string | null
-      application: string
-      at: string
-      reason: string
-    }>
+    }
     names: {
       medibot: string
       preventvital: string
     }
+    suspended: boolean
   }
   "POST /api/v1/admin/service/suspension": {
     applications: {
@@ -6168,25 +6170,25 @@ export interface Answers {
       preventvital: boolean
     }
     by_server_setting: boolean
-    last: {
+    history: Array<{
+      action: string
+      actor_email: null | string
+      application: string
+      at: string
+      reason: string
+    }>
+    last: null | {
       action: string
       actor_user_id: string
       application: string
       at: string
       reason: string
-    } | null
-    suspended: boolean
-    history: Array<{
-      action: string
-      actor_email: string | null
-      application: string
-      at: string
-      reason: string
-    }>
+    }
     names: {
       medibot: string
       preventvital: string
     }
+    suspended: boolean
   }
   "GET /api/v1/admin/users": {
     page: number
@@ -6723,6 +6725,7 @@ export interface Answers {
   "GET /api/v1/assurance/release-status": {
     capabilities: Array<{
       all_passed: boolean
+      application?: null | string
       capability: string
       category: string
       cleared_for_clinical_use: boolean
@@ -6734,7 +6737,6 @@ export interface Answers {
       }>
       known: boolean
       name: string
-      application?: string | null
     }>
     environment: string
     note: string
@@ -7368,32 +7370,32 @@ export interface Answers {
     version: string
   }
   "GET /api/v1/experience/body-systems/{system_id}": {
-    anatomy: {
+    anatomy: null | {
       drawing: string
       places: Array<{
         id: string
         name: string
         number: number
         review_state: string
-        sentence: {
+        sentence: null | {
           quote: string
           source: {
             chunk_id: string
             doc_key: string
-            license: string | null
+            license: null | string
             organization: string
-            publication_date: string | null
+            publication_date: null | string
             review_status: string
-            section: string | null
+            section: null | string
             title: string
-            url: string | null
+            url: null | string
           }
-        } | null
+        }
         sentence_status: string
         x: number
         y: number
       }>
-    } | null
+    }
     conditions: Array<{
       condition_id: string
       name: string
@@ -9564,6 +9566,7 @@ export interface Answers {
   }
   "GET /api/v1/labs/reports": {
     page?: number
+    page_size?: number
     per_page?: number
     reports: Array<{
       confirmed_at: null | string
@@ -9577,16 +9580,15 @@ export interface Answers {
       original_filename: string
       page_count: number
       processed_at: string
-      same_file: {
+      same_file: null | {
         copies: number
         counted_report_id: string
-      } | null
+      }
       sample_date: string
       size_bytes: number
       status: string
     }>
     total?: number
-    page_size?: number
   }
   "GET /api/v1/labs/reports/{report_id}": {
     report: {
@@ -9655,10 +9657,10 @@ export interface Answers {
       original_filename: string
       page_count: number
       processed_at: string
-      same_file: {
+      same_file: null | {
         copies: number
         counted_report_id: string
-      } | null
+      }
       sample_date: null | string
       size_bytes: number
       stats: {
@@ -11017,7 +11019,9 @@ export interface Answers {
       lab_name: null | string
       metadata: {
         confirmed: null
-        corrections: Record<string, never>
+        corrections: {
+          sample_date?: string
+        }
         effective: {
           lab_name?: string
           patient_age: number
@@ -11418,7 +11422,7 @@ export interface Answers {
         observation_id: string
       }>
       incident_reports: Array<{
-        application: string
+        application?: string
         capability_id: null
         category: string
         created_at: string
@@ -11617,7 +11621,9 @@ export interface Answers {
         source_page: number
         status: string
         updated_at: string
-        user_values: null
+        user_values: null | {
+          verified_fields: Array<string>
+        }
         warnings: Array<string>
       }>
       lab_reports: Array<{
@@ -11714,15 +11720,19 @@ export interface Answers {
       }>
       lab_revisions: Array<{
         changes: {
-          sample_date: {
+          sample_date?: {
             from: string
             to: string
+          }
+          verified_fields?: {
+            from: Array<unknown>
+            to: Array<string>
           }
         }
         created_at: string
         id: string
         kind: string
-        observation_id: null
+        observation_id: null | string
         reason: null
         report_id: string
         sequence: number
@@ -11818,55 +11828,55 @@ export interface Answers {
     }
   }
   "GET /api/v1/me/home": {
-    consents: {
-      status: number
-      body: unknown
-    }
-    reports: {
-      status: number
-      body: unknown
-    }
-    goals: {
-      status: number
-      body: unknown
-    }
-    enrollments: {
-      status: number
-      body: unknown
-    }
     care: {
-      status: number
       body: unknown
+      status: number
+    }
+    consents: {
+      body: unknown
+      status: number
     }
     data_quality: {
-      status: number
       body: unknown
-    }
-    vita: {
       status: number
-      body: unknown
     }
-    score_readiness: {
+    enrollments: {
+      body: unknown
       status: number
-      body: unknown
     }
-    risk_readiness: {
+    goals: {
+      body: unknown
       status: number
-      body: unknown
     }
-    program_readiness: {
-      status: number
+    latest_report: null | {
       body: unknown
-    }
-    vitals: {
-      status: number
-      body: unknown
-    }
-    latest_report: {
       report_id: string
       status: number
+    }
+    program_readiness: {
       body: unknown
-    } | null
+      status: number
+    }
+    reports: {
+      body: unknown
+      status: number
+    }
+    risk_readiness: {
+      body: unknown
+      status: number
+    }
+    score_readiness: {
+      body: unknown
+      status: number
+    }
+    vita: {
+      body: unknown
+      status: number
+    }
+    vitals: {
+      body: unknown
+      status: number
+    }
   }
   "GET /api/v1/me/profile": {
     profile: {
@@ -11925,18 +11935,18 @@ export interface Answers {
     study_number: string
   }
   "GET /api/v1/pilot/status": {
-    contact?: string | null
+    contact?: null | string
     eligibility: null
     mode: string
-    participation: string | null
+    participation: null | string
     record?: {
       consent_version: string
       criteria_version: string
-      ended_at: string | null
-      ended_by: string | null
+      ended_at: null | string
+      ended_by: null | string
       enrolled_at: string
     }
-    study_number: string | null
+    study_number: null | string
   }
   "POST /api/v1/pilot/withdrawal": {
     message: string

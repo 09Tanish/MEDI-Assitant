@@ -3,6 +3,9 @@ import * as React from "react"
 import { AlertTriangle, Check, Copy, Info, Lock, RotateCcw, Sparkles } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { useI18n } from "@/lib/i18n"
+import { useTexts } from "@/i18n/page"
+import { inEnglish } from "@/i18n/pages/english"
+import { vitaAnswer } from "@/i18n/pages/vita"
 import { Button } from "@/components/ui/button"
 import type { Block, PersonalItem, VitaResponse } from "@/lib/types"
 import { cn } from "@/lib/utils"
@@ -14,29 +17,29 @@ import { HistoryChart } from "./HistoryChart"
 import { ResponseBlocks } from "./ResponseBlocks"
 import { RecordsUsed } from "./RecordsUsed"
 
-const VERIFY: Record<string, string> = {
-  not_verified: "Not clinically verified", clinician_recorded: "Recorded by a clinician",
-  copied_from_report_confirmed_by_user: "From your lab report, confirmed by you",
-  user_reported_not_a_confirmed_diagnosis: "Reported by you; not a confirmed diagnosis",
+const VERIFY: Record<string, keyof typeof vitaAnswer.texts> = {
+  not_verified: "verifyNot", clinician_recorded: "verifyClinician", copied_from_report_confirmed_by_user: "verifyReport",
+  user_reported_not_a_confirmed_diagnosis: "verifyReported",
 }
 
 // AI-04: a question about taking, changing or stopping a medicine is not answered; this says who can answer it.
 const MEDICINE_REFUSALS = new Set(["dosage", "stop_medication", "prescribe"])
 function MedicineNextStep() {
+  const { t, rich } = useTexts(vitaAnswer)
   return (
-    <section aria-label="Who can answer this" className="mt-3 rounded-lg border-2 border-primary/40 bg-card p-3 text-sm">
-      <h3 className="font-semibold">Ask the doctor who prescribed it, or a pharmacist</h3>
-      <p className="mt-1">VITA did not answer. Nothing shown here is a reason to start, stop or change a medicine.</p>
-      <p className="mt-1">Took too much, or feel very unwell? Call <a className="font-bold underline" href="tel:112">112</a>.</p>
+    <section aria-label={t("medicineLabel")} className="mt-3 rounded-lg border-2 border-primary/40 bg-card p-3 text-sm">
+      <h3 className="font-semibold">{t("medicineTitle")}</h3>
+      <p className="mt-1">{t("medicineNoAnswer")}</p>
+      <p className="mt-1">{rich("medicineTooMuch", { number: <a className="font-bold underline" href="tel:112">112</a> })}</p>
       <a href="/care-plan?add=question" className="mt-2 inline-flex min-h-11 items-center rounded-full border px-4 font-medium
-        hover:border-primary/50">Write it down for my doctor</a>
+        hover:border-primary/50">{t("medicineNote")}</a>
     </section>
   )
 }
 
-export function plainText(r: VitaResponse): string {
+export function plainText(r: VitaResponse, say = inEnglish(vitaAnswer)): string {
   const out: string[] = []
-  if (r.emergency) out.push(`Emergency: call ${r.emergency.call}. ${r.emergency.mental_health.name} ${r.emergency.mental_health.number}.`)
+  if (r.emergency) out.push(say("copyEmergency", { call: r.emergency.call, name: r.emergency.mental_health.name, number: r.emergency.mental_health.number }))
   if (r.response?.blocks) for (const b of r.response.blocks) out.push([b.title, b.text, ...(b.items ?? []).filter((t) => typeof t === "string")].filter(Boolean).join("\n"))
   for (const b of r.blocks) {
     if (b.type === "notice") out.push(b.text)
@@ -46,7 +49,7 @@ export function plainText(r: VitaResponse): string {
     }
     else if (b.type === "conversation") out.push([b.text, b.emergency].filter(Boolean).join("\n"))
     else if (b.type === "personal_values" || b.type === "history")
-      out.push(b.title + "\n" + b.items.map((i) => `${i.label}: ${i.value ?? "—"} ${i.unit ?? ""} (${i.date ?? "no date"})`).join("\n"))
+      out.push(b.title + "\n" + b.items.map((i) => `${i.label}: ${i.value ?? "—"} ${i.unit ?? ""} (${i.date ?? say("noDateCopy")})`).join("\n"))
     else if (b.type === "assessment_status") out.push(`${b.title}: ${b.text}`)
     else if (b.type === "profile_gaps") out.push(b.title + "\n" + b.items.map((i) => i.label).join("\n"))
     else if (b.type === "generated_answer") out.push(b.label + "\n" + b.sentences.map((s) => s.text).join(" "))
@@ -68,17 +71,19 @@ function Notice({ tone, text }: { tone: "info" | "warning"; text: string }) {
 }
 
 function ValueRow({ i }: { i: PersonalItem }) {
+  const { t } = useTexts(vitaAnswer)
+  const verify = VERIFY[i.verification_status]
   return (
     <li className="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
       <div className="min-w-0">
         <div className="font-medium">{i.label}</div>
         <div className="text-xs text-muted-foreground">
-          {[i.date ? i.date.slice(0, 10) : "No date", i.source, VERIFY[i.verification_status] ?? i.verification_status]
+          {[i.date ? i.date.slice(0, 10) : t("noDate"), i.source, verify ? t(verify) : i.verification_status]
             .filter(Boolean).join(" · ")}
         </div>
         {i.reference_range_text && <div className="text-sm text-muted-foreground">
-          Laboratory's printed range: {i.reference_range_text}
-          {i.printed_flag_text ? ` · Printed flag: ${i.printed_flag_text}` : ""}</div>}
+          {t("printedRange", { range: i.reference_range_text })}
+          {i.printed_flag_text ? ` · ${t("printedFlag", { flag: i.printed_flag_text })}` : ""}</div>}
       </div>
       <div className="shrink-0 text-base font-semibold tabular-nums">
         {i.comparator ?? ""}{i.value ?? "—"} <span className="text-sm font-normal text-muted-foreground">{i.unit}</span>
@@ -89,16 +94,17 @@ function ValueRow({ i }: { i: PersonalItem }) {
 
 function BlockView({ b, idPrefix, openCite, onAsk, after }: { b: Block; idPrefix: string; openCite: (n: number) => void
   onAsk?: (text: string) => void; after?: React.ReactNode }) {
+  const { t } = useTexts(vitaAnswer)
   switch (b.type) {
     case "conversation":
       return (
         <div className="flex flex-col gap-3">
           <p className="text-[15px] leading-relaxed">{b.text}</p>
           {b.emergency && <Notice tone="warning" text={b.emergency} />}
-          {onAsk && b.suggestions.length > 0 && <ul className="flex flex-wrap gap-2" aria-label="Questions you can ask">
+          {onAsk && b.suggestions.length > 0 && <ul className="flex flex-wrap gap-2" aria-label={t("questionsYouCanAsk")}>
             {b.suggestions.map((x) => <li key={x.text}><button type="button" onClick={() => onAsk(x.text)} className="inline-flex min-h-11
               items-center gap-1.5 rounded-full border bg-card px-4 text-left text-sm font-medium hover:border-primary/50">
-              {x.personal && <Lock className="size-3.5 shrink-0 text-primary" aria-label="Uses your records" />}{x.text}</button></li>)}</ul>}
+              {x.personal && <Lock className="size-3.5 shrink-0 text-primary" aria-label={t("usesRecords")} />}{x.text}</button></li>)}</ul>}
         </div>
       )
     case "notice":
@@ -125,7 +131,7 @@ function BlockView({ b, idPrefix, openCite, onAsk, after }: { b: Block; idPrefix
         <section className="rounded-lg border bg-card p-3" aria-label={b.title}>
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-sm font-semibold">{b.title}</h3>
-            <a href={b.link} className="text-xs font-medium text-primary hover:underline">Open records</a>
+            <a href={b.link} className="text-xs font-medium text-primary hover:underline">{t("openRecords")}</a>
           </div>
           <ul className="divide-y">{b.items.map((i, k) => <ValueRow key={k} i={i} />)}</ul>
         </section>
@@ -135,24 +141,25 @@ function BlockView({ b, idPrefix, openCite, onAsk, after }: { b: Block; idPrefix
         <section className="rounded-lg border bg-card p-3" aria-label={b.title}>
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-sm font-semibold">{b.title}</h3>
-            <a href={b.link} className="text-xs font-medium text-primary hover:underline">Open records</a>
+            <a href={b.link} className="text-xs font-medium text-primary hover:underline">{t("openRecords")}</a>
           </div>
-          <p className="text-xs text-muted-foreground">{b.total_confirmed} confirmed reading(s)
-            {b.pending_confirmation ? `; ${b.pending_confirmation} awaiting your confirmation (not shown)` : ""}</p>
+          <p className="text-xs text-muted-foreground">{b.pending_confirmation
+            ? t("confirmedAndPending", { count: b.total_confirmed, pending: b.pending_confirmation })
+            : t("confirmedReadings", { count: b.total_confirmed })}</p>
           <HistoryChart items={b.items} />
           {b.changes.length > 0 && (
             <ul className="my-2 flex flex-col gap-1 text-sm">
               {b.changes.map((c, k) => (
                 <li key={k} className="rounded-md bg-muted px-3 py-2">
-                  <span className="font-medium capitalize">{c.component === "value" ? "Change" : c.component}</span>:{" "}
+                  <span className="font-medium capitalize">{c.component === "value" ? t("change") : c.component}</span>:{" "}
                   {c.from} → {c.to} {c.unit} (<span className="tabular-nums">{c.difference} {c.unit}</span>),{" "}
-                  {c.from_date?.slice(0, 10)} to {c.to_date?.slice(0, 10)}
+                  {t("dateRange", { from: c.from_date?.slice(0, 10) ?? "", to: c.to_date?.slice(0, 10) ?? "" })}
                 </li>
               ))}
             </ul>
           )}
           <details className="mt-1">
-            <summary className="min-h-9 cursor-pointer py-2 text-xs font-medium text-primary">All readings (table)</summary>
+            <summary className="min-h-9 cursor-pointer py-2 text-xs font-medium text-primary">{t("allReadings")}</summary>
             <ul className="divide-y">{b.items.map((i, k) => <ValueRow key={k} i={i} />)}</ul>
           </details>
         </section>
@@ -162,7 +169,7 @@ function BlockView({ b, idPrefix, openCite, onAsk, after }: { b: Block; idPrefix
         <section className="rounded-lg border bg-card p-3" aria-label={b.title}>
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-sm font-semibold">{b.title}</h3>
-            <a href={b.link} className="text-xs font-medium text-primary hover:underline">Open page</a>
+            <a href={b.link} className="text-xs font-medium text-primary hover:underline">{t("openPage")}</a>
           </div>
           <p className="mt-1 text-sm">{b.text}</p>
           {b.items.length > 0 && <dl className="mt-2 grid grid-cols-1 gap-1 text-xs sm:grid-cols-2">
@@ -176,11 +183,11 @@ function BlockView({ b, idPrefix, openCite, onAsk, after }: { b: Block; idPrefix
         <section className="rounded-lg border bg-card p-3" aria-label={b.title}>
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-sm font-semibold">{b.title}</h3>
-            <a href={b.link} className="text-sm font-medium text-primary hover:underline">Add information</a>
+            <a href={b.link} className="text-sm font-medium text-primary hover:underline">{t("addInformation")}</a>
           </div>
-          <p className="text-sm text-muted-foreground">{b.recorded_count} of {b.item_count} items recorded. {b.note}</p>
-          {b.consents_missing.length > 0 && <p className="mt-1 text-sm">Not shown because consent is not given:{" "}
-            {b.consents_missing.join(", ").replace(/_/g, " ")}</p>}
+          <p className="text-sm text-muted-foreground">{t("itemsRecorded", { recorded: b.recorded_count, total: b.item_count })} {b.note}</p>
+          {b.consents_missing.length > 0 && <p className="mt-1 text-sm">{t("notShownNoConsent",
+            { names: b.consents_missing.join(", ").replace(/_/g, " ") })}</p>}
           <ul className="mt-2 flex flex-wrap gap-1.5">
             {b.items.map((x, k) => <li key={k}><Badge variant="outline">{x.label}</Badge></li>)}
           </ul>
@@ -188,10 +195,10 @@ function BlockView({ b, idPrefix, openCite, onAsk, after }: { b: Block; idPrefix
       )
     case "generated_answer":
       return (
-        <section className="rounded-lg border border-dashed bg-card p-3" aria-label="Research preview">
+        <section className="rounded-lg border border-dashed bg-card p-3" aria-label={t("researchPreview")}>
           <div className="mb-1 flex flex-wrap items-center gap-1.5">
-            <Badge variant="outline">Research preview</Badge>
-            <span className="text-xs text-muted-foreground">Checked sentence by sentence</span>
+            <Badge variant="outline">{t("researchPreview")}</Badge>
+            <span className="text-xs text-muted-foreground">{t("checkedSentences")}</span>
           </div>
           <p className="text-[15px] leading-relaxed">
             {b.sentences.map((s, i) => (
@@ -218,10 +225,11 @@ export function AssistantMessage({ r, idPrefix, onRetry, onAsk }: { r: VitaRespo
   onAsk?: (text: string) => void }) {
   const [openN, setOpenN] = React.useState<number | null>(null)
   const [copied, setCopied] = React.useState(false)
-  const { t } = useI18n()
+  const { t: word } = useI18n()
+  const { t } = useTexts(vitaAnswer)
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(plainText(r))
+      await navigator.clipboard.writeText(plainText(r, t))
       setCopied(true)
       setTimeout(() => setCopied(false), 1500)
     } catch { /* clipboard unavailable */ }
@@ -235,7 +243,7 @@ export function AssistantMessage({ r, idPrefix, onRetry, onAsk }: { r: VitaRespo
   const view = (b: Block, i: number) => <BlockView key={i} b={b} idPrefix={idPrefix} openCite={setOpenN} onAsk={onAsk}
     after={inside && i === 0 && r.answer_state ? state : undefined} />
   return (
-    <article className="flex gap-3" aria-label="VITA response">
+    <article className="flex gap-3" aria-label={t("response")}>
       <span className="mt-1 hidden size-8 shrink-0 items-center justify-center rounded-full bg-brand-gradient text-white
         sm:flex" aria-hidden="true"><Sparkles className="size-4" /></span>
       <div className="min-w-0 flex-1">
@@ -259,18 +267,18 @@ export function AssistantMessage({ r, idPrefix, onRetry, onAsk }: { r: VitaRespo
         {!talk && <CitationList citations={r.citations} idPrefix={idPrefix} openN={openN} setOpenN={setOpenN} />}
         {!r.emergency && !talk && <RecordsUsed records={r.records_used} tools={r.tools_used} />}
         {!r.emergency && !talk && (r.unreviewed || r.disclaimer) && (
-          <div role="note" aria-label="Limits of this answer" className="mt-3 text-sm text-muted-foreground">
+          <div role="note" aria-label={t("limitsLabel")} className="mt-3 text-sm text-muted-foreground">
             {r.unreviewed && <p className="flex gap-2 font-medium text-foreground"><AlertTriangle className="mt-0.5 size-4 shrink-0"
-              aria-hidden="true" />{t("vita.unreviewed")}</p>}
+              aria-hidden="true" />{word("vita.unreviewed")}</p>}
             {r.disclaimer && <p>{r.disclaimer}</p>}
           </div>
         )}
         <div className="mt-2 flex items-center gap-1 text-muted-foreground">
-          <Button variant="ghost" size="sm" className="min-h-9" onClick={copy} aria-label="Copy response">
-            {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}{copied ? "Copied" : "Copy"}
+          <Button variant="ghost" size="sm" className="min-h-9" onClick={copy} aria-label={t("copyResponse")}>
+            {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}{copied ? t("copied") : t("copy")}
           </Button>
           {onRetry && r.mode !== "conversation" && <Button variant="ghost" size="sm" className="min-h-9" onClick={onRetry}>
-            <RotateCcw aria-hidden="true" />Ask again</Button>}
+            <RotateCcw aria-hidden="true" />{t("askAgain")}</Button>}
         </div>
       </div>
     </article>
